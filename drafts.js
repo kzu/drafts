@@ -125,6 +125,36 @@ window.DRAFTS = {
       ]
     },
     {
+      "path": "frontier.html",
+      "title": "Frontier AI Models: Astra, Sol, Fable & Neon — Intelligence vs. Cost & Time",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Frontier Model Efficiency: Astra, Sol, Fable & Neon"
+        },
+        {
+          "level": 2,
+          "text": "Intelligence Index vs. Cost per Task",
+          "id": "intelligence-vs-cost"
+        },
+        {
+          "level": 2,
+          "text": "Intelligence Index vs. Time per Task",
+          "id": "intelligence-vs-time"
+        },
+        {
+          "level": 2,
+          "text": "Exact High & Xhigh Metrics",
+          "id": "metrics-table"
+        },
+        {
+          "level": 2,
+          "text": "Component Evaluations (Intelligence Index v5.0.2)",
+          "id": "component-benchmarks"
+        }
+      ]
+    },
+    {
       "path": "jobs-api.html",
       "title": "Jobs API — Design",
       "headings": [
