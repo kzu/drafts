@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Size of the State in the 33 Freest Economies — 2026 Economic Freedom Index</title>
+  <meta name="description" content="Government spending as a share of GDP across the top 33 freest economies in the 2026 Heritage Index of Economic Freedom (from #1 Singapore through #33 Austria), with interactive country cards showing Population, GDP per Capita, and Human Development Index.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ea580c'/%3E%3Crect x='6' y='18' width='5' height='8' rx='1' fill='%23fff'/%3E%3Crect x='13.5' y='12' width='5' height='14' rx='1' fill='%23fff'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --radius: 0.75rem;
+      --bg: #ffffff;
+      --fg: #18181b;
+      --card: #ffffff;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --border: #e4e4e7;
+      --accent: #ea580c;
+      --good: #059669;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --rose: #dc2626;
+      --blue: #2563eb;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      color-scheme: light;
+    }
+    html.dark {
+      --bg: #0b0b0d;
+      --fg: #fafafa;
+      --card: #16161a;
+      --muted: #232328;
+      --muted-fg: #a1a1aa;
+      --border: #2c2c33;
+      --accent: #fb923c;
+      --good: #34d399;
+      --teal: #2dd4bf;
+      --amber: #fbbf24;
+      --rose: #f87171;
+      --blue: #60a5fa;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    header.top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    header.top h1 {
+      font-size: 1.65rem;
+      line-height: 1.2;
+      margin: 0 0 6px;
+      letter-spacing: -0.025em;
+    }
+    header.top .lead {
+      margin: 0;
+      color: var(--muted-fg);
+      max-width: 52rem;
+      font-size: 0.94rem;
+    }
+    .top-tools {
+      display: flex;
+      gap: 8px;
+      flex: none;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover { background: var(--muted); }
+    .btn.active {
+      background: color-mix(in srgb, var(--accent) 12%, var(--card));
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .icon-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      flex: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--muted); }
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    html.dark .i-moon, html:not(.dark) .i-sun { display: none; }
+
+    /* KPI Strip */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .kpis { grid-template-columns: minmax(0, 1fr); } }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+    }
+    .kpi.hero {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: color-mix(in srgb, var(--accent) 6%, var(--card));
+    }
+    .kpi .k {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-fg);
+      font-weight: 600;
+    }
+    .kpi .v {
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+    .kpi.hero .v { color: var(--accent); }
+    .kpi .d {
+      font-size: 0.78rem;
+      color: var(--muted-fg);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Controls Bar */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      background: color-mix(in srgb, var(--card) 94%, transparent);
+      backdrop-filter: blur(8px);
+    }
+    @media (max-width: 900px) { .controls { position: static; } }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-fg);
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted-fg);
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      border-right: 1px solid var(--border);
+    }
+    .seg button:last-child { border-right: 0; }
+    .seg button:hover { color: var(--fg); background: var(--muted); }
+    .seg button.active {
+      background: var(--muted);
+      color: var(--fg);
+      font-weight: 600;
+    }
+    select, input[type="search"] {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--fg);
+      font: inherit;
+      font-size: 0.83rem;
+      padding: 5px 10px;
+      height: 31px;
+    }
+    input[type="search"] { width: 175px; }
+    select:focus, input[type="search"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Chart Section */
+    .chart-section { margin-bottom: 22px; }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .chart-head h2 {
+      font-size: 1.08rem;
+      margin: 0 0 2px;
+      letter-spacing: -0.015em;
+    }
+    .chart-head .sub {
+      margin: 0;
+      color: var(--muted-fg);
+      font-size: 0.84rem;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted-fg);
+      margin-bottom: 10px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .chart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1060px) {
+      .chart-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+    }
+    .chart-box.bar-mode { height: 920px; }
+    .chart-box.scatter-mode { height: 540px; }
+
+    /* Spotlight Sidebar */
+    .spotlight {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      position: sticky;
+      top: 72px;
+    }
+    @media (max-width: 1060px) { .spotlight { position: static; } }
+    .spot-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .spot-title { min-width: 0; flex: 1; }
+    .spot-title h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .spot-title .spot-sub {
+      font-size: 0.78rem;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
+    .flag-img {
+      width: 28px;
+      height: 20px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid rgba(127, 127, 127, 0.25);
+      flex: none;
+      background: var(--card);
+    }
+    .flag-sm {
+      width: 24px;
+      height: 17px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid rgba(127, 127, 127, 0.25);
+      flex: none;
+    }
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .spot-stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .spot-stat .sl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-fg);
+      font-weight: 600;
+    }
+    .spot-stat .sv {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+    .spot-stat .sd {
+      font-size: 0.72rem;
+      color: var(--muted-fg);
+      font-variant-numeric: tabular-nums;
+    }
+    .pillar-group { margin-top: 10px; }
+    .pillar-title {
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-fg);
+      margin: 8px 0 4px;
+    }
+    .comp-row {
+      display: grid;
+      grid-template-columns: 1fr 78px 34px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      padding: 2px 0;
+    }
+    .comp-bar-bg {
+      height: 6px;
+      background: var(--card);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .comp-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .comp-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .spot-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Section Header for Cards */
+    .cards-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin: 26px 0 14px;
+    }
+    .cards-header h2 {
+      font-size: 1.2rem;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .cards-header .sub {
+      margin: 0;
+      color: var(--muted-fg);
+      font-size: 0.85rem;
+    }
+
+    /* Country Cards Grid */
+    #chartAnchor, .cards-header, .c-card { scroll-margin-top: 112px; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1060px) { .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 660px) { .cards-grid { grid-template-columns: minmax(0, 1fr); } }
+
+    .c-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+    .c-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+    .c-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .c-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+    }
+    .c-card.austria-card {
+      background: color-mix(in srgb, var(--accent) 4%, var(--card));
+    }
+
+    .c-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .c-id {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .c-name {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .c-region {
+      font-size: 0.76rem;
+      color: var(--muted-fg);
+      margin-top: 1px;
+    }
+
+    .rank-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--muted);
+    }
+    .cat-free {
+      color: var(--good);
+      border-color: color-mix(in srgb, var(--good) 40%, var(--border));
+      background: color-mix(in srgb, var(--good) 10%, var(--card));
+    }
+    .cat-mostly {
+      color: var(--blue);
+      border-color: color-mix(in srgb, var(--blue) 35%, var(--border));
+      background: color-mix(in srgb, var(--blue) 9%, var(--card));
+    }
+    .cat-mod {
+      color: var(--amber);
+      border-color: color-mix(in srgb, var(--amber) 45%, var(--border));
+      background: color-mix(in srgb, var(--amber) 11%, var(--card));
+    }
+
+    .c-hero {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--muted);
+    }
+    .ef-box .lbl, .state-box .lbl {
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-fg);
+      font-weight: 600;
+    }
+    .ef-box .num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+    .ef-box .cat-txt {
+      font-size: 0.72rem;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
+    .state-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .state-pct {
+      font-size: 1.18rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .meter-wrap {
+      position: relative;
+      height: 8px;
+      background: var(--card);
+      border-radius: 99px;
+      overflow: visible;
+      border: 1px solid var(--border);
+      margin-top: 6px;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .meter-avg {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      background: var(--fg);
+      opacity: 0.55;
+      border-radius: 1px;
+    }
+    .state-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted-fg);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .metric {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+    .metric .ml {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-fg);
+      font-weight: 600;
+    }
+    .metric .mv {
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+    .metric .md {
+      font-size: 0.71rem;
+      color: var(--muted-fg);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Expanded inline drawer inside card */
+    .c-details {
+      display: none;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      font-size: 0.8rem;
+    }
+    .c-card.expanded .c-details { display: block; }
+    .c-toggle-hint {
+      font-size: 0.74rem;
+      color: var(--muted-fg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: -2px;
+    }
+    .c-toggle-hint span.link-like {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .detail-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .detail-meta div span {
+      display: block;
+      font-size: 0.69rem;
+      color: var(--muted-fg);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .detail-meta div b { font-size: 0.84rem; }
+
+    .mini-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+    }
+    @media (max-width: 460px) { .mini-pillars { grid-template-columns: 1fr; } }
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+      font-variant-numeric: tabular-nums;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    }
+    .mini-row span { color: var(--muted-fg); }
+    .mini-row b { font-weight: 600; }
+
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted-fg);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Footer / Methodology */
+    section.notes {
+      margin-top: 28px;
+    }
+    section.notes h2 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+    section.notes h3 {
+      font-size: 0.9rem;
+      margin: 14px 0 5px;
+    }
+    section.notes p, section.notes li {
+      font-size: 0.85rem;
+      color: var(--muted-fg);
+      margin: 4px 0;
+    }
+    section.notes ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+    section.notes a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    section.notes a:hover { text-decoration: underline; }
+    code {
+      font-family: "Geist Mono", ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+      font-size: 0.82em;
+      background: var(--muted);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--fg);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Size of the State in the 33 Freest Economies</h1>
+      <p class="lead">
+        Government spending as a percentage of GDP across the top 33 economies in the
+        <strong>2026 Index of Economic Freedom</strong> (#1 Singapore through #33 Austria),
+        paired with Population, GDP per Capita, and the Human Development Index (HDI).
+      </p>
+    </div>
+    <div class="top-tools">
+      <button type="button" class="btn" id="exportCsv" title="Download merged dataset as CSV">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        CSV
+      </button>
+      <button type="button" id="theme" class="icon-btn" aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpiStrip" aria-label="Summary metrics"></section>
+
+  <section class="card controls" aria-label="Chart and card controls">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Plot</span>
+      <div class="seg" id="viewSeg" role="tablist" aria-label="Chart view">
+        <button type="button" data-view="bar" class="active">State size (% GDP)</button>
+        <button type="button" data-view="freedom">State vs. Freedom</button>
+        <button type="button" data-view="hdi">State vs. HDI</button>
+        <button type="button" data-view="gdp">State vs. GDP/cap</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Sort</span>
+      <select id="sortSelect" aria-label="Sort countries">
+        <option value="state-desc" selected>State size (largest → smallest)</option>
+        <option value="state-asc">State size (smallest → largest)</option>
+        <option value="rank-asc">Economic Freedom (#1 → #33)</option>
+        <option value="gdp-desc">GDP / Capita (highest → lowest)</option>
+        <option value="hdi-desc">HDI (highest → lowest)</option>
+        <option value="pop-desc">Population (largest → smallest)</option>
+      </select>
+
+      <select id="regionSelect" aria-label="Filter by region">
+        <option value="all" selected>All regions (33)</option>
+      </select>
+
+      <div class="seg" id="gdpSeg" aria-label="GDP per capita basis">
+        <button type="button" data-gdp="ppp" class="active" title="Purchasing Power Parity (international $)">PPP</button>
+        <button type="button" data-gdp="nominal" title="Nominal current US$">Nominal</button>
+      </div>
+
+      <input type="search" id="searchInput" placeholder="Filter country..." aria-label="Filter country by name">
+    </div>
+  </section>
+
+  <section class="card chart-section" id="chartAnchor">
+    <div class="chart-head">
+      <div>
+        <h2 id="chartTitle">Government Spending as % of GDP — Top 33 Freest Economies</h2>
+        <p class="sub" id="chartSub">3-year average general government expenditure relative to GDP (2026 Heritage Index). Click any bar or point to inspect its full profile.</p>
+      </div>
+      <div class="ctrl-group">
+        <button type="button" class="btn" id="focusAustria" title="Highlight Austria (#33)">Highlight Austria (#33)</button>
+      </div>
+    </div>
+
+    <div class="legend" aria-label="State size color legend">
+      <span class="legend-item"><span class="swatch" style="background:#059669"></span>Lean (&lt; 25% GDP)</span>
+      <span class="legend-item"><span class="swatch" style="background:#0d9488"></span>Moderate (25–35%)</span>
+      <span class="legend-item"><span class="swatch" style="background:#d97706"></span>Substantial (35–45%)</span>
+      <span class="legend-item"><span class="swatch" style="background:#ea580c"></span>Large (&ge; 45% GDP)</span>
+      <span class="legend-item"><span style="display:inline-block;width:16px;border-top:2px dashed var(--muted-fg)"></span>Group average</span>
+    </div>
+
+    <div class="chart-layout">
+      <div class="chart-box bar-mode" id="chartBox">
+        <canvas id="mainChart"></canvas>
+      </div>
+      <aside class="spotlight" id="spotlight" aria-label="Selected country spotlight"></aside>
+    </div>
+  </section>
+
+  <div class="cards-header">
+    <div>
+      <h2 id="cardsHeading">Interactive Country Cards (33)</h2>
+      <p class="sub">Click any card to expand all 12 Economic Freedom components and sync with the chart above.</p>
+    </div>
+    <div class="ctrl-group">
+      <button type="button" class="btn" id="expandAllBtn">Expand all</button>
+    </div>
+  </div>
+
+  <section class="cards-grid" id="cardsGrid" aria-label="Country cards"></section>
+
+  <section class="card notes">
+    <h2>Methodology &amp; Data Sources</h2>
+    <p>
+      All figures are compiled from primary international datasets downloaded for the 33 top-ranked economies in the
+      <strong>2026 Index of Economic Freedom</strong> (32nd Edition, published February 2026), stopping at <strong>#33 Austria</strong>
+      (tied with #32 Uruguay at 69.8, ordered by Heritage's unrounded 12-component mean: Uruguay 69.84 vs. Austria 69.77).
+    </p>
+
+    <h3>Size of the State (% of GDP)</h3>
+    <ul>
+      <li>
+        <strong>Source:</strong> The Heritage Foundation,
+        <a href="https://static.heritage.org/index/data/2026/2026_indexofeconomicfreedom_data.xlsx" target="_blank" rel="noopener">2026 Index of Economic Freedom Dataset</a>.
+      </li>
+      <li>
+        Heritage scores the <em>Government Spending</em> component from each country's 3-year average total government expenditure as a percentage of GDP
+        (state consumption plus transfer payments) using the quadratic formula <code>Score = 100 − 0.03 × (Spending % GDP)²</code>.
+        Because all 33 countries score above the <code>0.0</code> floor (which begins at 57.7% of GDP), inverting the formula recovers Heritage's exact
+        3-year average spending percentage to 0.1 percentage points (verified directly against Heritage 2026 profiles: Singapore 14.8%, Switzerland 31.9%,
+        United States 37.5%, Denmark 46.6%, Austria 53.9%, Finland 55.4%).
+      </li>
+    </ul>
+
+    <h3>Population, GDP per Capita &amp; Human Development Index</h3>
+    <ul>
+      <li>
+        <strong>Population &amp; GDP per Capita:</strong> World Bank Open Data API — <code>SP.POP.TOTL</code> (2025),
+        <code>NY.GDP.PCAP.PP.CD</code> (GDP per capita, PPP, current international $, 2025; UAE 2024), and
+        <code>NY.GDP.PCAP.CD</code> (GDP per capita, nominal current US$, 2025; UAE 2024).
+      </li>
+      <li>
+        <strong>Human Development Index (HDI):</strong> UNDP
+        <a href="https://hdr.undp.org/data-center/documentation-and-downloads" target="_blank" rel="noopener">Human Development Report 2025</a>
+        (<code>HDR25_Composite_indices_complete_time_series.csv</code>, 2023 data covering 193 countries/territories — latest published global release).
+      </li>
+      <li>
+        <strong>Taiwan (R.O.C.):</strong> Not listed in World Bank or UNDP tables; figures use official
+        <strong>DGBAS</strong> statistics (2025 mid-year population 23.35M; 2025 nominal GDP/capita US$39,580; June 2025 HDI 0.934 computed using the
+        identical UNDP 2025 HDR methodology, placing 21st among 194 economies) and <strong>IMF World Economic Outlook</strong> (Oct 2026) for 2025 PPP GDP/capita (Int$90,256).
+      </li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const COUNTRIES = [{"rank":1,"country":"Singapore","iso3":"SGP","region":"Asia-Pacific","overall":84.4,"govSpendingPctGdp":14.8,"govSpendingScore":93.4,"taxBurdenScore":89.5,"fiscalHealthScore":80,"propertyRights":89.2,"judicialEffectiveness":58.3,"governmentIntegrity":86.1,"businessFreedom":90.6,"laborFreedom":77,"monetaryFreedom":83.5,"tradeFreedom":95,"investmentFreedom":90,"financialFreedom":80,"population":6111175,"popYear":"2025","gdpPerCapitaPpp":163354,"gdpPppYear":"2025","gdpPerCapitaNominal":98814,"gdpNomYear":"2025","hdi":0.946,"hdiRank":13,"lifeExpectancy":83.736,"flag":"🇸🇬","hdiNote":"UNDP 2025 HDR (#13 of 193)","category":"Free","iso2":"sg"},{"rank":2,"country":"Switzerland","iso3":"CHE","region":"Europe","overall":83.7,"govSpendingPctGdp":31.9,"govSpendingScore":69.5,"taxBurdenScore":70.9,"fiscalHealthScore":97.2,"propertyRights":94.4,"judicialEffectiveness":98.3,"governmentIntegrity":93.3,"businessFreedom":86.3,"laborFreedom":60,"monetaryFreedom":82.3,"tradeFreedom":87,"investmentFreedom":85,"financialFreedom":80,"population":9092436,"popYear":"2025","gdpPerCapitaPpp":102513,"gdpPppYear":"2025","gdpPerCapitaNominal":114769,"gdpNomYear":"2025","hdi":0.97,"hdiRank":2,"lifeExpectancy":83.954,"flag":"🇨🇭","hdiNote":"UNDP 2025 HDR (#2 of 193)","category":"Free","iso2":"ch"},{"rank":3,"country":"Ireland","iso3":"IRL","region":"Europe","overall":83.3,"govSpendingPctGdp":21.7,"govSpendingScore":85.9,"taxBurdenScore":77.7,"fiscalHealthScore":97,"propertyRights":94.4,"judicialEffectiveness":95.4,"governmentIntegrity":84,"businessFreedom":85.5,"laborFreedom":61.3,"monetaryFreedom":79.3,"tradeFreedom":79.4,"investmentFreedom":90,"financialFreedom":70,"population":5484367,"popYear":"2025","gdpPerCapitaPpp":155089,"gdpPppYear":"2025","gdpPerCapitaNominal":131592,"gdpNomYear":"2025","hdi":0.949,"hdiRank":11,"lifeExpectancy":82.412,"flag":"🇮🇪","hdiNote":"UNDP 2025 HDR (#11 of 193)","category":"Free","iso2":"ie"},{"rank":4,"country":"Australia","iso3":"AUS","region":"Asia-Pacific","overall":80.1,"govSpendingPctGdp":38.0,"govSpendingScore":56.6,"taxBurdenScore":61.8,"fiscalHealthScore":89,"propertyRights":88.2,"judicialEffectiveness":96.3,"governmentIntegrity":88.1,"businessFreedom":92.3,"laborFreedom":61.5,"monetaryFreedom":77.2,"tradeFreedom":89.8,"investmentFreedom":80,"financialFreedom":80,"population":27614411,"popYear":"2025","gdpPerCapitaPpp":71934,"gdpPppYear":"2025","gdpPerCapitaNominal":65130,"gdpNomYear":"2025","hdi":0.958,"hdiRank":7,"lifeExpectancy":83.923,"flag":"🇦🇺","hdiNote":"UNDP 2025 HDR (#7 of 193)","category":"Free","iso2":"au"},{"rank":5,"country":"Taiwan","iso3":"TWN","region":"Asia-Pacific","overall":79.8,"govSpendingPctGdp":18.3,"govSpendingScore":90,"taxBurdenScore":78.9,"fiscalHealthScore":92.9,"propertyRights":83.4,"judicialEffectiveness":94.3,"governmentIntegrity":74.3,"businessFreedom":78.6,"laborFreedom":69,"monetaryFreedom":80.3,"tradeFreedom":86,"investmentFreedom":70,"financialFreedom":60,"population":23349676,"popYear":"2025","gdpPerCapitaPpp":90256,"gdpPppYear":"2025","gdpPerCapitaNominal":39580,"gdpNomYear":"2025","hdi":0.934,"hdiRank":21,"lifeExpectancy":80.2,"flag":"🇹🇼","hdiNote":"DGBAS (UNDP methodology, 21st of 194)","category":"Mostly Free","iso2":"tw"},{"rank":6,"country":"Luxembourg","iso3":"LUX","region":"Europe","overall":79.7,"govSpendingPctGdp":45.9,"govSpendingScore":36.9,"taxBurdenScore":62.3,"fiscalHealthScore":98.6,"propertyRights":96.6,"judicialEffectiveness":99.1,"governmentIntegrity":88.7,"businessFreedom":89.5,"laborFreedom":56.7,"monetaryFreedom":74.1,"tradeFreedom":79.4,"investmentFreedom":95,"financialFreedom":80,"population":686970,"popYear":"2025","gdpPerCapitaPpp":156542,"gdpPppYear":"2025","gdpPerCapitaNominal":147252,"gdpNomYear":"2025","hdi":0.922,"hdiRank":25,"lifeExpectancy":82.229,"flag":"🇱🇺","hdiNote":"UNDP 2025 HDR (#25 of 193)","category":"Mostly Free","iso2":"lu"},{"rank":7,"country":"Denmark","iso3":"DNK","region":"Europe","overall":79,"govSpendingPctGdp":46.6,"govSpendingScore":34.8,"taxBurdenScore":43.4,"fiscalHealthScore":98,"propertyRights":99.9,"judicialEffectiveness":89.3,"governmentIntegrity":98,"businessFreedom":90.4,"laborFreedom":65,"monetaryFreedom":80.1,"tradeFreedom":79.4,"investmentFreedom":90,"financialFreedom":80,"population":6009169,"popYear":"2025","gdpPerCapitaPpp":83218,"gdpPppYear":"2025","gdpPerCapitaNominal":76970,"gdpNomYear":"2025","hdi":0.962,"hdiRank":4,"lifeExpectancy":81.933,"flag":"🇩🇰","hdiNote":"UNDP 2025 HDR (#4 of 193)","category":"Mostly Free","iso2":"dk"},{"rank":8,"country":"Norway","iso3":"NOR","region":"Europe","overall":78.8,"govSpendingPctGdp":44.0,"govSpendingScore":42,"taxBurdenScore":63.3,"fiscalHealthScore":96.4,"propertyRights":99.6,"judicialEffectiveness":96.4,"governmentIntegrity":94.3,"businessFreedom":91.2,"laborFreedom":69.3,"monetaryFreedom":72.4,"tradeFreedom":85.6,"investmentFreedom":75,"financialFreedom":60,"population":5610870,"popYear":"2025","gdpPerCapitaPpp":104044,"gdpPppYear":"2025","gdpPerCapitaNominal":94594,"gdpNomYear":"2025","hdi":0.97,"hdiRank":2,"lifeExpectancy":83.308,"flag":"🇳🇴","hdiNote":"UNDP 2025 HDR (#2 of 193)","category":"Mostly Free","iso2":"no"},{"rank":9,"country":"Estonia","iso3":"EST","region":"Europe","overall":78.7,"govSpendingPctGdp":42.4,"govSpendingScore":46,"taxBurdenScore":77.9,"fiscalHealthScore":93.1,"propertyRights":93.6,"judicialEffectiveness":92.4,"governmentIntegrity":86.3,"businessFreedom":82.8,"laborFreedom":59,"monetaryFreedom":73.9,"tradeFreedom":79.4,"investmentFreedom":90,"financialFreedom":70,"population":1366475,"popYear":"2025","gdpPerCapitaPpp":52106,"gdpPppYear":"2025","gdpPerCapitaNominal":34418,"gdpNomYear":"2025","hdi":0.905,"hdiRank":36,"lifeExpectancy":79.153,"flag":"🇪🇪","hdiNote":"UNDP 2025 HDR (#36 of 193)","category":"Mostly Free","iso2":"ee"},{"rank":10,"country":"Netherlands","iso3":"NLD","region":"Europe","overall":78.5,"govSpendingPctGdp":43.9,"govSpendingScore":42.2,"taxBurdenScore":54,"fiscalHealthScore":95.9,"propertyRights":96,"judicialEffectiveness":96.1,"governmentIntegrity":86.8,"businessFreedom":85,"laborFreedom":59.3,"monetaryFreedom":77,"tradeFreedom":79.4,"investmentFreedom":90,"financialFreedom":80,"population":18087633,"popYear":"2025","gdpPerCapitaPpp":87320,"gdpPppYear":"2025","gdpPerCapitaNominal":73684,"gdpNomYear":"2025","hdi":0.955,"hdiRank":8,"lifeExpectancy":82.158,"flag":"🇳🇱","hdiNote":"UNDP 2025 HDR (#8 of 193)","category":"Mostly Free","iso2":"nl"},{"rank":11,"country":"Sweden","iso3":"SWE","region":"Europe","overall":77.8,"govSpendingPctGdp":48.9,"govSpendingScore":28.4,"taxBurdenScore":51.6,"fiscalHealthScore":97.5,"propertyRights":96.2,"judicialEffectiveness":95.6,"governmentIntegrity":91.6,"businessFreedom":84.8,"laborFreedom":65.8,"monetaryFreedom":78.1,"tradeFreedom":79.4,"investmentFreedom":85,"financialFreedom":80,"population":10596620,"popYear":"2025","gdpPerCapitaPpp":72529,"gdpPppYear":"2025","gdpPerCapitaNominal":63133,"gdpNomYear":"2025","hdi":0.959,"hdiRank":5,"lifeExpectancy":83.262,"flag":"🇸🇪","hdiNote":"UNDP 2025 HDR (#5 of 193)","category":"Mostly Free","iso2":"se"},{"rank":12,"country":"New Zealand","iso3":"NZL","region":"Asia-Pacific","overall":77.8,"govSpendingPctGdp":41.6,"govSpendingScore":48,"taxBurdenScore":66.1,"fiscalHealthScore":72.2,"propertyRights":85.4,"judicialEffectiveness":95.9,"governmentIntegrity":90,"businessFreedom":89.1,"laborFreedom":68.6,"monetaryFreedom":77.4,"tradeFreedom":90.6,"investmentFreedom":70,"financialFreedom":80,"population":5324700,"popYear":"2025","gdpPerCapitaPpp":57350,"gdpPppYear":"2025","gdpPerCapitaNominal":49591,"gdpNomYear":"2025","hdi":0.938,"hdiRank":17,"lifeExpectancy":82.088,"flag":"🇳🇿","hdiNote":"UNDP 2025 HDR (#17 of 193)","category":"Mostly Free","iso2":"nz"},{"rank":13,"country":"Finland","iso3":"FIN","region":"Europe","overall":76.6,"govSpendingPctGdp":55.4,"govSpendingScore":7.9,"taxBurdenScore":68.4,"fiscalHealthScore":76.3,"propertyRights":99.9,"judicialEffectiveness":96.4,"governmentIntegrity":95.4,"businessFreedom":85.3,"laborFreedom":65.4,"monetaryFreedom":80.3,"tradeFreedom":79.4,"investmentFreedom":85,"financialFreedom":80,"population":5646436,"popYear":"2025","gdpPerCapitaPpp":65884,"gdpPppYear":"2025","gdpPerCapitaNominal":56149,"gdpNomYear":"2025","hdi":0.948,"hdiRank":12,"lifeExpectancy":81.91,"flag":"🇫🇮","hdiNote":"UNDP 2025 HDR (#12 of 193)","category":"Mostly Free","iso2":"fi"},{"rank":14,"country":"Canada","iso3":"CAN","region":"Americas","overall":75.6,"govSpendingPctGdp":42.5,"govSpendingScore":45.9,"taxBurdenScore":74.7,"fiscalHealthScore":79.7,"propertyRights":85.9,"judicialEffectiveness":96,"governmentIntegrity":85.5,"businessFreedom":84.2,"laborFreedom":68.3,"monetaryFreedom":73.8,"tradeFreedom":83.2,"investmentFreedom":60,"financialFreedom":70,"population":41651653,"popYear":"2025","gdpPerCapitaPpp":66746,"gdpPppYear":"2025","gdpPerCapitaNominal":55698,"gdpNomYear":"2025","hdi":0.939,"hdiRank":16,"lifeExpectancy":82.63,"flag":"🇨🇦","hdiNote":"UNDP 2025 HDR (#16 of 193)","category":"Mostly Free","iso2":"ca"},{"rank":15,"country":"Lithuania","iso3":"LTU","region":"Europe","overall":75.3,"govSpendingPctGdp":37.7,"govSpendingScore":57.3,"taxBurdenScore":76.2,"fiscalHealthScore":95.8,"propertyRights":91.8,"judicialEffectiveness":73.2,"governmentIntegrity":71.4,"businessFreedom":84.2,"laborFreedom":58.1,"monetaryFreedom":76.7,"tradeFreedom":79.4,"investmentFreedom":70,"financialFreedom":70,"population":2888774,"popYear":"2025","gdpPerCapitaPpp":56838,"gdpPppYear":"2025","gdpPerCapitaNominal":32959,"gdpNomYear":"2025","hdi":0.895,"hdiRank":39,"lifeExpectancy":76.025,"flag":"🇱🇹","hdiNote":"UNDP 2025 HDR (#39 of 193)","category":"Mostly Free","iso2":"lt"},{"rank":16,"country":"Iceland","iso3":"ISL","region":"Europe","overall":75,"govSpendingPctGdp":45.8,"govSpendingScore":37,"taxBurdenScore":72.2,"fiscalHealthScore":76.2,"propertyRights":94.9,"judicialEffectiveness":95.2,"governmentIntegrity":85,"businessFreedom":86.8,"laborFreedom":59.3,"monetaryFreedom":73.5,"tradeFreedom":79.8,"investmentFreedom":70,"financialFreedom":70,"population":392404,"popYear":"2025","gdpPerCapitaPpp":83431,"gdpPppYear":"2025","gdpPerCapitaNominal":98323,"gdpNomYear":"2025","hdi":0.972,"hdiRank":1,"lifeExpectancy":82.691,"flag":"🇮🇸","hdiNote":"UNDP 2025 HDR (#1 of 193)","category":"Mostly Free","iso2":"is"},{"rank":17,"country":"Chile","iso3":"CHL","region":"Americas","overall":74.3,"govSpendingPctGdp":27.0,"govSpendingScore":78.2,"taxBurdenScore":72.5,"fiscalHealthScore":94.1,"propertyRights":69.7,"judicialEffectiveness":90.3,"governmentIntegrity":67.8,"businessFreedom":78.5,"laborFreedom":56.8,"monetaryFreedom":75.1,"tradeFreedom":78,"investmentFreedom":60,"financialFreedom":70,"population":19859921,"popYear":"2025","gdpPerCapitaPpp":37774,"gdpPppYear":"2025","gdpPerCapitaNominal":17995,"gdpNomYear":"2025","hdi":0.878,"hdiRank":45,"lifeExpectancy":81.167,"flag":"🇨🇱","hdiNote":"UNDP 2025 HDR (#45 of 193)","category":"Mostly Free","iso2":"cl"},{"rank":18,"country":"Cyprus","iso3":"CYP","region":"Europe","overall":74.1,"govSpendingPctGdp":40.0,"govSpendingScore":52.1,"taxBurdenScore":80.8,"fiscalHealthScore":91.5,"propertyRights":85.1,"judicialEffectiveness":89.8,"governmentIntegrity":59.7,"businessFreedom":82.3,"laborFreedom":60.3,"monetaryFreedom":78.7,"tradeFreedom":79.4,"investmentFreedom":70,"financialFreedom":60,"population":1370754,"popYear":"2025","gdpPerCapitaPpp":64575,"gdpPppYear":"2025","gdpPerCapitaNominal":41783,"gdpNomYear":"2025","hdi":0.913,"hdiRank":32,"lifeExpectancy":81.648,"flag":"🇨🇾","hdiNote":"UNDP 2025 HDR (#32 of 193)","category":"Mostly Free","iso2":"cy"},{"rank":19,"country":"South Korea","iso3":"KOR","region":"Asia-Pacific","overall":73.7,"govSpendingPctGdp":24.1,"govSpendingScore":82.6,"taxBurdenScore":61.5,"fiscalHealthScore":93.5,"propertyRights":89.6,"judicialEffectiveness":77.5,"governmentIntegrity":70.9,"businessFreedom":81.5,"laborFreedom":55,"monetaryFreedom":79.3,"tradeFreedom":73,"investmentFreedom":60,"financialFreedom":60,"population":51684564,"popYear":"2025","gdpPerCapitaPpp":63125,"gdpPppYear":"2025","gdpPerCapitaNominal":36227,"gdpNomYear":"2025","hdi":0.937,"hdiRank":20,"lifeExpectancy":84.329,"flag":"🇰🇷","hdiNote":"UNDP 2025 HDR (#20 of 193)","category":"Mostly Free","iso2":"kr"},{"rank":20,"country":"Czech Republic","iso3":"CZE","region":"Europe","overall":73.2,"govSpendingPctGdp":43.1,"govSpendingScore":44.2,"taxBurdenScore":78.8,"fiscalHealthScore":82.5,"propertyRights":89.8,"judicialEffectiveness":92.1,"governmentIntegrity":64.7,"businessFreedom":76.8,"laborFreedom":55.1,"monetaryFreedom":75,"tradeFreedom":79.4,"investmentFreedom":70,"financialFreedom":70,"population":10886878,"popYear":"2025","gdpPerCapitaPpp":60487,"gdpPppYear":"2025","gdpPerCapitaNominal":35917,"gdpNomYear":"2025","hdi":0.915,"hdiRank":29,"lifeExpectancy":79.834,"flag":"🇨🇿","hdiNote":"UNDP 2025 HDR (#29 of 193)","category":"Mostly Free","iso2":"cz"},{"rank":21,"country":"Mauritius","iso3":"MUS","region":"Sub-Saharan Africa","overall":73,"govSpendingPctGdp":29.6,"govSpendingScore":73.8,"taxBurdenScore":89.6,"fiscalHealthScore":45.5,"propertyRights":83.9,"judicialEffectiveness":80.7,"governmentIntegrity":53.4,"businessFreedom":81.5,"laborFreedom":69.6,"monetaryFreedom":70.7,"tradeFreedom":87,"investmentFreedom":70,"financialFreedom":70,"population":1243741,"popYear":"2025","gdpPerCapitaPpp":33667,"gdpPppYear":"2025","gdpPerCapitaNominal":12991,"gdpNomYear":"2025","hdi":0.806,"hdiRank":73,"lifeExpectancy":74.926,"flag":"🇲🇺","hdiNote":"UNDP 2025 HDR (#73 of 193)","category":"Mostly Free","iso2":"mu"},{"rank":22,"country":"United States","iso3":"USA","region":"Americas","overall":72.8,"govSpendingPctGdp":37.5,"govSpendingScore":57.9,"taxBurdenScore":75.3,"fiscalHealthScore":18.5,"propertyRights":91.6,"judicialEffectiveness":76.4,"governmentIntegrity":77.1,"businessFreedom":88.6,"laborFreedom":76.3,"monetaryFreedom":84.2,"tradeFreedom":67.6,"investmentFreedom":80,"financialFreedom":80,"population":341784857,"popYear":"2025","gdpPerCapitaPpp":90027,"gdpPppYear":"2025","gdpPerCapitaNominal":90027,"gdpNomYear":"2025","hdi":0.938,"hdiRank":17,"lifeExpectancy":79.304,"flag":"🇺🇸","hdiNote":"UNDP 2025 HDR (#17 of 193)","category":"Mostly Free","iso2":"us"},{"rank":23,"country":"United Arab Emirates","iso3":"ARE","region":"Middle East / North Africa","overall":71.9,"govSpendingPctGdp":22.3,"govSpendingScore":85.1,"taxBurdenScore":99.9,"fiscalHealthScore":97.6,"propertyRights":62.9,"judicialEffectiveness":34.4,"governmentIntegrity":65.3,"businessFreedom":84.5,"laborFreedom":63.2,"monetaryFreedom":81.2,"tradeFreedom":78.6,"investmentFreedom":50,"financialFreedom":60,"population":11513149,"popYear":"2025","gdpPerCapitaPpp":79344,"gdpPppYear":"2024","gdpPerCapitaNominal":50274,"gdpNomYear":"2024","hdi":0.94,"hdiRank":15,"lifeExpectancy":82.909,"flag":"🇦🇪","hdiNote":"UNDP 2025 HDR (#15 of 193)","category":"Mostly Free","iso2":"ae"},{"rank":24,"country":"Germany","iso3":"DEU","region":"Europe","overall":71.7,"govSpendingPctGdp":48.7,"govSpendingScore":28.8,"taxBurdenScore":60.5,"fiscalHealthScore":83.1,"propertyRights":95.5,"judicialEffectiveness":94.6,"governmentIntegrity":84.5,"businessFreedom":79.8,"laborFreedom":52.2,"monetaryFreedom":72.5,"tradeFreedom":79.4,"investmentFreedom":60,"financialFreedom":70,"population":83491249,"popYear":"2025","gdpPerCapitaPpp":75407,"gdpPppYear":"2025","gdpPerCapitaNominal":60496,"gdpNomYear":"2025","hdi":0.959,"hdiRank":5,"lifeExpectancy":81.378,"flag":"🇩🇪","hdiNote":"UNDP 2025 HDR (#5 of 193)","category":"Mostly Free","iso2":"de"},{"rank":25,"country":"Latvia","iso3":"LVA","region":"Europe","overall":71.6,"govSpendingPctGdp":43.7,"govSpendingScore":42.7,"taxBurdenScore":70.9,"fiscalHealthScore":80.8,"propertyRights":88.8,"judicialEffectiveness":70.9,"governmentIntegrity":67.7,"businessFreedom":80.7,"laborFreedom":60.5,"monetaryFreedom":76.3,"tradeFreedom":79.4,"investmentFreedom":80,"financialFreedom":60,"population":1847785,"popYear":"2025","gdpPerCapitaPpp":46137,"gdpPppYear":"2025","gdpPerCapitaNominal":26312,"gdpNomYear":"2025","hdi":0.889,"hdiRank":41,"lifeExpectancy":76.19,"flag":"🇱🇻","hdiNote":"UNDP 2025 HDR (#41 of 193)","category":"Mostly Free","iso2":"lv"},{"rank":26,"country":"Cabo Verde","iso3":"CPV","region":"Sub-Saharan Africa","overall":71.4,"govSpendingPctGdp":26.1,"govSpendingScore":79.5,"taxBurdenScore":84.4,"fiscalHealthScore":74.4,"propertyRights":72.7,"judicialEffectiveness":77.1,"governmentIntegrity":63.3,"businessFreedom":78.9,"laborFreedom":59.5,"monetaryFreedom":80.4,"tradeFreedom":66.6,"investmentFreedom":60,"financialFreedom":60,"population":527326,"popYear":"2025","gdpPerCapitaPpp":12165,"gdpPppYear":"2025","gdpPerCapitaNominal":5796,"gdpNomYear":"2025","hdi":0.668,"hdiRank":135,"lifeExpectancy":76.059,"flag":"🇨🇻","hdiNote":"UNDP 2025 HDR (#135 of 193)","category":"Mostly Free","iso2":"cv"},{"rank":27,"country":"Portugal","iso3":"PRT","region":"Europe","overall":71.2,"govSpendingPctGdp":43.0,"govSpendingScore":44.6,"taxBurdenScore":60.6,"fiscalHealthScore":82,"propertyRights":88.9,"judicialEffectiveness":90.1,"governmentIntegrity":63.4,"businessFreedom":83.1,"laborFreedom":54.8,"monetaryFreedom":77.7,"tradeFreedom":79.4,"investmentFreedom":70,"financialFreedom":60,"population":10804871,"popYear":"2025","gdpPerCapitaPpp":53146,"gdpPppYear":"2025","gdpPerCapitaNominal":32082,"gdpNomYear":"2025","hdi":0.89,"hdiRank":40,"lifeExpectancy":82.36,"flag":"🇵🇹","hdiNote":"UNDP 2025 HDR (#40 of 193)","category":"Mostly Free","iso2":"pt"},{"rank":28,"country":"Barbados","iso3":"BRB","region":"Americas","overall":70.4,"govSpendingPctGdp":29.2,"govSpendingScore":74.5,"taxBurdenScore":83.2,"fiscalHealthScore":76.5,"propertyRights":76.4,"judicialEffectiveness":87.3,"governmentIntegrity":71.3,"businessFreedom":72.3,"laborFreedom":54.3,"monetaryFreedom":80.8,"tradeFreedom":48.2,"investmentFreedom":60,"financialFreedom":60,"population":282623,"popYear":"2025","gdpPerCapitaPpp":25894,"gdpPppYear":"2025","gdpPerCapitaNominal":28365,"gdpNomYear":"2025","hdi":0.811,"hdiRank":69,"lifeExpectancy":76.178,"flag":"🇧🇧","hdiNote":"UNDP 2025 HDR (#69 of 193)","category":"Mostly Free","iso2":"bb"},{"rank":29,"country":"United Kingdom","iso3":"GBR","region":"Europe","overall":70.4,"govSpendingPctGdp":44.3,"govSpendingScore":41.1,"taxBurdenScore":61.7,"fiscalHealthScore":32.4,"propertyRights":93.6,"judicialEffectiveness":83.1,"governmentIntegrity":83,"businessFreedom":83.6,"laborFreedom":61.2,"monetaryFreedom":71.9,"tradeFreedom":82.8,"investmentFreedom":70,"financialFreedom":80,"population":69487000,"popYear":"2025","gdpPerCapitaPpp":64606,"gdpPppYear":"2025","gdpPerCapitaNominal":57602,"gdpNomYear":"2025","hdi":0.946,"hdiRank":13,"lifeExpectancy":81.302,"flag":"🇬🇧","hdiNote":"UNDP 2025 HDR (#13 of 193)","category":"Mostly Free","iso2":"gb"},{"rank":30,"country":"Japan","iso3":"JPN","region":"Asia-Pacific","overall":70.3,"govSpendingPctGdp":40.0,"govSpendingScore":52,"taxBurdenScore":63,"fiscalHealthScore":41.7,"propertyRights":94.2,"judicialEffectiveness":97.9,"governmentIntegrity":81.1,"businessFreedom":77.8,"laborFreedom":65.9,"monetaryFreedom":74.3,"tradeFreedom":76.2,"investmentFreedom":60,"financialFreedom":60,"population":123366734,"popYear":"2025","gdpPerCapitaPpp":55422,"gdpPppYear":"2025","gdpPerCapitaNominal":35951,"gdpNomYear":"2025","hdi":0.925,"hdiRank":23,"lifeExpectancy":84.712,"flag":"🇯🇵","hdiNote":"UNDP 2025 HDR (#23 of 193)","category":"Mostly Free","iso2":"jp"},{"rank":31,"country":"Qatar","iso3":"QAT","region":"Middle East / North Africa","overall":70.2,"govSpendingPctGdp":25.9,"govSpendingScore":79.9,"taxBurdenScore":99.9,"fiscalHealthScore":96.6,"propertyRights":66.2,"judicialEffectiveness":41.5,"governmentIntegrity":53.5,"businessFreedom":68,"laborFreedom":58.5,"monetaryFreedom":76,"tradeFreedom":81.8,"investmentFreedom":60,"financialFreedom":60,"population":2972215,"popYear":"2025","gdpPerCapitaPpp":128883,"gdpPppYear":"2025","gdpPerCapitaNominal":72525,"gdpNomYear":"2025","hdi":0.886,"hdiRank":43,"lifeExpectancy":82.368,"flag":"🇶🇦","hdiNote":"UNDP 2025 HDR (#43 of 193)","category":"Mostly Free","iso2":"qa"},{"rank":32,"country":"Uruguay","iso3":"URY","region":"Americas","overall":69.8,"govSpendingPctGdp":30.6,"govSpendingScore":72,"taxBurdenScore":73.3,"fiscalHealthScore":76.6,"propertyRights":87.4,"judicialEffectiveness":80.9,"governmentIntegrity":79,"businessFreedom":83.8,"laborFreedom":61.7,"monetaryFreedom":70.2,"tradeFreedom":73.2,"investmentFreedom":50,"financialFreedom":30,"population":3384688,"popYear":"2025","gdpPerCapitaPpp":38315,"gdpPppYear":"2025","gdpPerCapitaNominal":25216,"gdpNomYear":"2025","hdi":0.862,"hdiRank":48,"lifeExpectancy":78.138,"flag":"🇺🇾","hdiNote":"UNDP 2025 HDR (#48 of 193)","category":"Moderately Free","iso2":"uy"},{"rank":33,"country":"Austria","iso3":"AUT","region":"Europe","overall":69.8,"govSpendingPctGdp":53.9,"govSpendingScore":12.8,"taxBurdenScore":45.7,"fiscalHealthScore":67.1,"propertyRights":95.7,"judicialEffectiveness":94.8,"governmentIntegrity":75,"businessFreedom":78.7,"laborFreedom":81.6,"monetaryFreedom":76.4,"tradeFreedom":79.4,"investmentFreedom":60,"financialFreedom":70,"population":9208163,"popYear":"2025","gdpPerCapitaPpp":76778,"gdpPppYear":"2025","gdpPerCapitaNominal":62930,"gdpNomYear":"2025","hdi":0.93,"hdiRank":22,"lifeExpectancy":81.956,"flag":"🇦🇹","hdiNote":"UNDP 2025 HDR (#22 of 193)","category":"Moderately Free","iso2":"at"}];
+
+const state = {
+  view: "bar",
+  sort: "state-desc",
+  region: "all",
+  gdpMode: "ppp",
+  query: "",
+  selectedIso: "AUT",
+  expanded: new Set(),
+  allExpanded: false,
+};
+
+let chart = null;
+
+// Formatting helpers
+const fmtInt = (n) => n.toLocaleString("en-US");
+const fmtUsd = (n) => "$" + Math.round(n).toLocaleString("en-US");
+const fmtUsdShort = (n) => n >= 1000 ? "$" + (n / 1000).toFixed(1) + "k" : fmtUsd(n);
+const fmtPop = (n) => {
+  if (n >= 1e9) return (n / 1e9).toFixed(2) + "B";
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e8 ? 1 : 2) + "M";
+  if (n >= 1e3) return Math.round(n / 1e3).toLocaleString("en-US") + "k";
+  return String(n);
+};
+const fmtHdi = (n) => n.toFixed(3);
+const getGdp = (c) => state.gdpMode === "ppp" ? c.gdpPerCapitaPpp : c.gdpPerCapitaNominal;
+const getGdpYear = (c) => state.gdpMode === "ppp" ? c.gdpPppYear : c.gdpNomYear;
+
+function stateColor(pct, dark) {
+  if (pct < 25) return dark ? "#34d399" : "#059669";
+  if (pct < 35) return dark ? "#2dd4bf" : "#0d9488";
+  if (pct < 45) return dark ? "#fbbf24" : "#d97706";
+  return dark ? "#fb923c" : "#ea580c";
+}
+
+function stateTierLabel(pct) {
+  if (pct < 25) return "Lean state";
+  if (pct < 35) return "Moderate state";
+  if (pct < 45) return "Substantial state";
+  return "Large state";
+}
+
+function catClass(cat) {
+  if (cat === "Free") return "cat-free";
+  if (cat === "Mostly Free") return "cat-mostly";
+  return "cat-mod";
+}
+
+function isDark() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function flagUrl(iso2) {
+  return `https://flagcdn.com/w40/${iso2}.png`;
+}
+
+function getFilteredSorted() {
+  const q = state.query.trim().toLowerCase();
+  let list = COUNTRIES.filter((c) => {
+    if (state.region !== "all" && c.region !== state.region) return false;
+    if (q && !c.country.toLowerCase().includes(q) && !c.iso3.toLowerCase().includes(q) && !c.region.toLowerCase().includes(q)) {
+      return false;
+    }
+    return true;
+  });
+
+  const cmp = {
+    "state-desc": (a, b) => b.govSpendingPctGdp - a.govSpendingPctGdp || a.rank - b.rank,
+    "state-asc": (a, b) => a.govSpendingPctGdp - b.govSpendingPctGdp || a.rank - b.rank,
+    "rank-asc": (a, b) => a.rank - b.rank,
+    "gdp-desc": (a, b) => getGdp(b) - getGdp(a),
+    "hdi-desc": (a, b) => b.hdi - a.hdi || a.rank - b.rank,
+    "pop-desc": (a, b) => b.population - a.population,
+  }[state.sort];
+
+  return list.slice().sort(cmp);
+}
+
+function statsFor(list) {
+  if (!list.length) return null;
+  const states = list.map((c) => c.govSpendingPctGdp).sort((a, b) => a - b);
+  const gdps = list.map((c) => getGdp(c)).sort((a, b) => a - b);
+  const hdis = list.map((c) => c.hdi).sort((a, b) => a - b);
+  const avg = (arr) => arr.reduce((s, x) => s + x, 0) / arr.length;
+  const med = (arr) => arr.length % 2 ? arr[(arr.length - 1) / 2] : (arr[arr.length / 2 - 1] + arr[arr.length / 2]) / 2;
+  const minState = list.reduce((a, b) => a.govSpendingPctGdp < b.govSpendingPctGdp ? a : b);
+  const maxState = list.reduce((a, b) => a.govSpendingPctGdp > b.govSpendingPctGdp ? a : b);
+  const over40 = list.filter((c) => c.govSpendingPctGdp >= 40).length;
+  const veryHighHdi = list.filter((c) => c.hdi >= 0.8).length;
+  return {
+    count: list.length,
+    avgState: avg(states),
+    medState: med(states),
+    minState,
+    maxState,
+    over40,
+    medGdp: med(gdps),
+    minGdp: gdps[0],
+    maxGdp: gdps[gdps.length - 1],
+    avgHdi: avg(hdis),
+    veryHighHdi,
+  };
+}
+
+function renderKpis(list) {
+  const el = document.getElementById("kpiStrip");
+  const s = statsFor(list);
+  if (!s) {
+    el.innerHTML = `<div class="kpi"><div class="k">Matches</div><div class="v">0</div><div class="d">Clear filter to view all 33 countries</div></div>`;
+    return;
+  }
+  const gdpLbl = state.gdpMode === "ppp" ? "PPP" : "Nominal";
+  el.innerHTML = `
+    <div class="kpi hero">
+      <div class="k">Average State Size (${s.count})</div>
+      <div class="v">${s.avgState.toFixed(1)}% <span style="font-size:0.85rem;font-weight:500">of GDP</span></div>
+      <div class="d">Median ${s.medState.toFixed(1)}% · ${s.over40} of ${s.count} spend &ge; 40%</div>
+    </div>
+    <div class="kpi">
+      <div class="k">State Size Range</div>
+      <div class="v">${s.minState.govSpendingPctGdp.toFixed(1)}% – ${s.maxState.govSpendingPctGdp.toFixed(1)}%</div>
+      <div class="d">${s.minState.country} (#${s.minState.rank}) to ${s.maxState.country} (#${s.maxState.rank})</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Median GDP / Capita (${gdpLbl})</div>
+      <div class="v">${fmtUsd(s.medGdp)}</div>
+      <div class="d">Range ${fmtUsdShort(s.minGdp)} – ${fmtUsdShort(s.maxGdp)}</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Average HDI</div>
+      <div class="v">${s.avgHdi.toFixed(3)}</div>
+      <div class="d">${s.veryHighHdi} of ${s.count} in Very High (&ge; 0.800)</div>
+    </div>
+  `;
+}
+
+// Inline Chart.js plugin: dashed average line + bar value labels + scatter point labels
+const overlayPlugin = {
+  id: "estadoOverlay",
+  afterDatasetsDraw(chartInstance) {
+    const { ctx, chartArea, scales } = chartInstance;
+    const opts = chartInstance.options.plugins.estadoOverlay;
+    if (!opts) return;
+    const dark = isDark();
+    const fg = dark ? "#fafafa" : "#18181b";
+    const muted = dark ? "#a1a1aa" : "#71717a";
+
+    ctx.save();
+    // Vertical average line for state size (% GDP)
+    if (typeof opts.avgState === "number" && scales.x) {
+      const x = scales.x.getPixelForValue(opts.avgState);
+      if (x >= chartArea.left && x <= chartArea.right) {
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(x, chartArea.top);
+        ctx.lineTo(x, chartArea.bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = '600 11px Geist, ui-sans-serif, system-ui, sans-serif';
+        ctx.fillStyle = muted;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(`Avg ${opts.avgState.toFixed(1)}%`, x, chartArea.top - 4);
+      }
+    }
+
+    // Bar value labels at right end of each bar
+    if (opts.mode === "bar") {
+      const meta = chartInstance.getDatasetMeta(0);
+      const list = opts.list || [];
+      ctx.font = '600 11.5px Geist, ui-sans-serif, system-ui, sans-serif';
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      meta.data.forEach((bar, i) => {
+        const c = list[i];
+        if (!c) return;
+        const isSel = c.iso3 === state.selectedIso;
+        ctx.fillStyle = isSel ? (dark ? "#fb923c" : "#ea580c") : fg;
+        ctx.font = (isSel ? "700 " : "500 ") + '11.5px Geist, ui-sans-serif, system-ui, sans-serif';
+        ctx.fillText(`${c.govSpendingPctGdp.toFixed(1)}%`, bar.x + 6, bar.y);
+      });
+    }
+
+    // Scatter labels for notable / selected countries with collision avoidance
+    if (opts.mode === "scatter") {
+      const meta = chartInstance.getDatasetMeta(0);
+      const list = opts.list || [];
+      const alwaysShow = new Set(["SGP", "CHE", "IRL", "TWN", "FIN", "AUT", "DNK", "NOR", "SWE", "USA", "ISL", "LUX", "CPV", "QAT", "DEU", "JPN", "URY"]);
+      const placed = [];
+      const overlaps = (box) => placed.some((b) => !(box.r < b.l || box.l > b.r || box.b < b.t || box.t > b.b));
+
+      const order = list.map((c, i) => ({ c, i, pt: meta.data[i], isSel: c.iso3 === state.selectedIso }))
+        .filter((x) => x.pt && (x.isSel || alwaysShow.has(x.c.iso3) || list.length <= 16))
+        .sort((a, b) => (b.isSel ? 1 : 0) - (a.isSel ? 1 : 0));
+
+      ctx.textBaseline = "middle";
+      order.forEach(({ c, pt, isSel }) => {
+        const text = isSel ? `${c.country} (#${c.rank})` : c.country;
+        ctx.font = (isSel ? "700 " : "500 ") + '11px Geist, ui-sans-serif, system-ui, sans-serif';
+        const w = ctx.measureText(text).width + 4;
+        const h = 13;
+        const r = (pt.options && pt.options.radius) ? pt.options.radius + 4 : 10;
+        const candidates = [
+          { x: pt.x + r, y: pt.y, align: "left", l: pt.x + r, r: pt.x + r + w, t: pt.y - h / 2, b: pt.y + h / 2 },
+          { x: pt.x - r, y: pt.y, align: "right", l: pt.x - r - w, r: pt.x - r, t: pt.y - h / 2, b: pt.y + h / 2 },
+          { x: pt.x, y: pt.y - r - 4, align: "center", l: pt.x - w / 2, r: pt.x + w / 2, t: pt.y - r - 4 - h / 2, b: pt.y - r - 4 + h / 2 },
+          { x: pt.x, y: pt.y + r + 5, align: "center", l: pt.x - w / 2, r: pt.x + w / 2, t: pt.y + r + 5 - h / 2, b: pt.y + r + 5 + h / 2 },
+        ];
+        const fits = (b) => b.l >= chartArea.left - 2 && b.r <= chartArea.right + 16 && b.t >= chartArea.top && b.b <= chartArea.bottom;
+        const chosen = candidates.find((b) => fits(b) && !overlaps(b)) || (isSel ? candidates[0] : null);
+        if (!chosen) return;
+        placed.push(chosen);
+        ctx.fillStyle = isSel ? (dark ? "#fb923c" : "#ea580c") : fg;
+        ctx.textAlign = chosen.align;
+        ctx.fillText(text, chosen.x, chosen.y);
+      });
+    }
+    ctx.restore();
+  },
+};
+
+function renderChart(list) {
+  const box = document.getElementById("chartBox");
+  const titleEl = document.getElementById("chartTitle");
+  const subEl = document.getElementById("chartSub");
+  const dark = isDark();
+  const gridColor = dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)";
+  const tickColor = dark ? "#d4d4d8" : "#27272a";
+  const mutedTick = dark ? "#a1a1aa" : "#71717a";
+  const stats = statsFor(list);
+  const avgState = stats ? stats.avgState : null;
+
+  if (chart) {
+    chart.destroy();
+    chart = null;
+  }
+
+  const canvas = document.getElementById("mainChart");
+
+  if (state.view === "bar") {
+    box.className = "chart-box bar-mode";
+    const dynamicHeight = Math.max(260, list.length * 26 + 70);
+    box.style.height = dynamicHeight + "px";
+
+    titleEl.textContent = `Government Spending as % of GDP — ${state.region === "all" ? `Top ${list.length} Freest Economies` : `${state.region} (${list.length})`}`;
+    subEl.textContent = "3-year average total government spending relative to GDP (2026 Heritage Index). Click any bar to inspect or jump to its card.";
+
+    const labels = list.map((c) => `#${String(c.rank).padStart(2, " ")}  ${c.country}`);
+    const values = list.map((c) => c.govSpendingPctGdp);
+    const bgColors = list.map((c) => {
+      const base = stateColor(c.govSpendingPctGdp, dark);
+      return c.iso3 === state.selectedIso ? base : base + (dark ? "cc" : "d8");
+    });
+    const borderColors = list.map((c) => c.iso3 === state.selectedIso ? (dark ? "#ffffff" : "#18181b") : "transparent");
+    const borderWidths = list.map((c) => c.iso3 === state.selectedIso ? 2 : 0);
+
+    chart = new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Gov. Spending (% of GDP)",
+          data: values,
+          backgroundColor: bgColors,
+          borderColor: borderColors,
+          borderWidth: borderWidths,
+          borderRadius: 4,
+          barThickness: 18,
+        }],
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 220 },
+        layout: { padding: { top: 22, right: 48, left: 4, bottom: 4 } },
+        onClick: (_, elements) => {
+          if (elements.length) {
+            selectCountry(list[elements[0].index].iso3, false);
+          }
+        },
+        onHover: (e, elements) => {
+          e.native.target.style.cursor = elements.length ? "pointer" : "default";
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 62,
+            grid: { color: gridColor },
+            ticks: {
+              color: mutedTick,
+              callback: (v) => v + "%",
+            },
+            title: {
+              display: true,
+              text: "Government Spending (% of GDP)",
+              color: mutedTick,
+              font: { size: 12, weight: "600" },
+            },
+          },
+          y: {
+            grid: { display: false },
+            ticks: {
+              color: (ctx) => {
+                const c = list[ctx.index];
+                if (c && c.iso3 === state.selectedIso) return dark ? "#fb923c" : "#ea580c";
+                return tickColor;
+              },
+              font: (ctx) => {
+                const c = list[ctx.index];
+                const bold = c && (c.iso3 === state.selectedIso || c.iso3 === "AUT");
+                return { size: 12, weight: bold ? "700" : "500" };
+              },
+            },
+          },
+        },
+        plugins: {
+          legend: { display: false },
+          estadoOverlay: { mode: "bar", list, avgState },
+          tooltip: {
+            backgroundColor: dark ? "#1f1f25" : "#18181b",
+            titleColor: "#fafafa",
+            bodyColor: "#e4e4e7",
+            padding: 11,
+            cornerRadius: 8,
+            callbacks: {
+              title: (items) => {
+                const c = list[items[0].dataIndex];
+                return `#${c.rank} ${c.country} (${c.category})`;
+              },
+              label: (item) => {
+                const c = list[item.dataIndex];
+                const gdpLbl = state.gdpMode === "ppp" ? "PPP" : "Nominal";
+                return [
+                  `State size: ${c.govSpendingPctGdp.toFixed(1)}% of GDP (Score ${c.govSpendingScore})`,
+                  `Economic Freedom: ${c.overall.toFixed(1)} / 100`,
+                  `Population: ${fmtPop(c.population)}`,
+                  `GDP / Capita (${gdpLbl}): ${fmtUsd(getGdp(c))}`,
+                  `HDI: ${fmtHdi(c.hdi)} (#${c.hdiRank})`,
+                ];
+              },
+            },
+          },
+        },
+      },
+      plugins: [overlayPlugin],
+    });
+  } else {
+    box.className = "chart-box scatter-mode";
+    box.style.height = "540px";
+
+    const cfg = {
+      freedom: {
+        title: "Size of the State vs. Overall Economic Freedom Score",
+        sub: "Does a larger state preclude high economic freedom? Bubble size scales gently with population (log scale). Click any dot to inspect.",
+        yLabel: "Overall Economic Freedom Score (0–100)",
+        yVal: (c) => c.overall,
+        yFmt: (v) => v.toFixed(1),
+        yMin: 68,
+        yMax: 86,
+      },
+      hdi: {
+        title: "Size of the State vs. Human Development Index (HDI)",
+        sub: "Government spending (% of GDP) plotted against UNDP 2025 HDR (2023 HDI). Click any dot to inspect.",
+        yLabel: "Human Development Index (0–1)",
+        yVal: (c) => c.hdi,
+        yFmt: (v) => v.toFixed(3),
+        yMin: 0.64,
+        yMax: 1.0,
+      },
+      gdp: {
+        title: `Size of the State vs. GDP per Capita (${state.gdpMode === "ppp" ? "PPP" : "Nominal US$"})`,
+        sub: "Government spending (% of GDP) plotted against GDP per capita. Switch PPP / Nominal above to compare.",
+        yLabel: state.gdpMode === "ppp" ? "GDP per Capita, PPP (Int$)" : "GDP per Capita, Nominal (US$)",
+        yVal: (c) => getGdp(c),
+        yFmt: (v) => fmtUsdShort(v),
+        yMin: 0,
+        yMax: state.gdpMode === "ppp" ? 175000 : 160000,
+      },
+    }[state.view];
+
+    titleEl.textContent = cfg.title;
+    subEl.textContent = cfg.sub;
+
+    const points = list.map((c) => ({
+      x: c.govSpendingPctGdp,
+      y: cfg.yVal(c),
+      r: c.iso3 === state.selectedIso ? 9 : Math.max(5.5, Math.min(13, Math.log10(c.population) * 1.4 - 2.5)),
+      country: c,
+    }));
+
+    chart = new Chart(canvas, {
+      type: "bubble",
+      data: {
+        datasets: [{
+          label: "Countries",
+          data: points,
+          backgroundColor: list.map((c) => {
+            const col = stateColor(c.govSpendingPctGdp, dark);
+            return c.iso3 === state.selectedIso ? col : col + "bb";
+          }),
+          borderColor: list.map((c) => c.iso3 === state.selectedIso ? (dark ? "#ffffff" : "#18181b") : (dark ? "#0b0b0d" : "#ffffff")),
+          borderWidth: list.map((c) => c.iso3 === state.selectedIso ? 2.5 : 1.2),
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 220 },
+        layout: { padding: { top: 22, right: 20, left: 6, bottom: 6 } },
+        onClick: (_, elements) => {
+          if (elements.length) {
+            selectCountry(list[elements[0].index].iso3, false);
+          }
+        },
+        onHover: (e, elements) => {
+          e.native.target.style.cursor = elements.length ? "pointer" : "default";
+        },
+        scales: {
+          x: {
+            min: 10,
+            max: 60,
+            grid: { color: gridColor },
+            ticks: { color: mutedTick, callback: (v) => v + "%" },
+            title: {
+              display: true,
+              text: "Government Spending (% of GDP)",
+              color: mutedTick,
+              font: { size: 12, weight: "600" },
+            },
+          },
+          y: {
+            min: cfg.yMin,
+            max: cfg.yMax,
+            grid: { color: gridColor },
+            ticks: { color: mutedTick, callback: cfg.yFmt },
+            title: {
+              display: true,
+              text: cfg.yLabel,
+              color: mutedTick,
+              font: { size: 12, weight: "600" },
+            },
+          },
+        },
+        plugins: {
+          legend: { display: false },
+          estadoOverlay: { mode: "scatter", list, avgState },
+          tooltip: {
+            backgroundColor: dark ? "#1f1f25" : "#18181b",
+            titleColor: "#fafafa",
+            bodyColor: "#e4e4e7",
+            padding: 11,
+            cornerRadius: 8,
+            callbacks: {
+              title: (items) => {
+                const c = list[items[0].dataIndex];
+                return `#${c.rank} ${c.country} (${c.category})`;
+              },
+              label: (item) => {
+                const c = list[item.dataIndex];
+                const gdpLbl = state.gdpMode === "ppp" ? "PPP" : "Nominal";
+                return [
+                  `State size: ${c.govSpendingPctGdp.toFixed(1)}% of GDP`,
+                  `Economic Freedom: ${c.overall.toFixed(1)} / 100`,
+                  `Population: ${fmtPop(c.population)}`,
+                  `GDP / Capita (${gdpLbl}): ${fmtUsd(getGdp(c))}`,
+                  `HDI: ${fmtHdi(c.hdi)} (#${c.hdiRank})`,
+                ];
+              },
+            },
+          },
+        },
+      },
+      plugins: [overlayPlugin],
+    });
+  }
+}
+
+function scoreBarColor(score, dark) {
+  if (score >= 80) return dark ? "#34d399" : "#059669";
+  if (score >= 65) return dark ? "#60a5fa" : "#2563eb";
+  if (score >= 45) return dark ? "#fbbf24" : "#d97706";
+  return dark ? "#f87171" : "#dc2626";
+}
+
+function renderSpotlight() {
+  const el = document.getElementById("spotlight");
+  const c = COUNTRIES.find((x) => x.iso3 === state.selectedIso) || COUNTRIES[0];
+  const dark = isDark();
+  const stCol = stateColor(c.govSpendingPctGdp, dark);
+
+  const pillars = [
+    ["Rule of Law", [
+      ["Property Rights", c.propertyRights],
+      ["Judicial Effectiveness", c.judicialEffectiveness],
+      ["Government Integrity", c.governmentIntegrity],
+    ]],
+    ["Government Size", [
+      ["Tax Burden", c.taxBurdenScore],
+      ["Gov. Spending Score", c.govSpendingScore],
+      ["Fiscal Health", c.fiscalHealthScore],
+    ]],
+    ["Regulatory Efficiency", [
+      ["Business Freedom", c.businessFreedom],
+      ["Labor Freedom", c.laborFreedom],
+      ["Monetary Freedom", c.monetaryFreedom],
+    ]],
+    ["Open Markets", [
+      ["Trade Freedom", c.tradeFreedom],
+      ["Investment Freedom", c.investmentFreedom],
+      ["Financial Freedom", c.financialFreedom],
+    ]],
+  ];
+
+  const pillarsHtml = pillars.map(([title, items]) => `
+    <div class="pillar-group">
+      <div class="pillar-title">${title}</div>
+      ${items.map(([lbl, val]) => `
+        <div class="comp-row">
+          <span>${lbl}</span>
+          <div class="comp-bar-bg"><div class="comp-bar-fill" style="width:${Math.min(100, val)}%;background:${scoreBarColor(val, dark)}"></div></div>
+          <span class="comp-val">${val.toFixed(1)}</span>
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+
+  el.innerHTML = `
+    <div class="spot-head">
+      <img class="flag-img" src="${flagUrl(c.iso2)}" alt="${c.country} flag" loading="lazy" onerror="this.style.display='none'">
+      <div class="spot-title">
+        <h3>
+          <span>${c.country}</span>
+          <span class="rank-badge ${catClass(c.category)}">#${c.rank}</span>
+        </h3>
+        <div class="spot-sub">${c.region} · ${c.category}</div>
+      </div>
+    </div>
+
+    <div class="spot-grid">
+      <div class="spot-stat">
+        <div class="sl">Economic Freedom</div>
+        <div class="sv">${c.overall.toFixed(1)} <span style="font-size:0.75rem;font-weight:500;color:var(--muted-fg)">/ 100</span></div>
+        <div class="sd">Rank #${c.rank} of 184</div>
+      </div>
+      <div class="spot-stat">
+        <div class="sl">Size of the State</div>
+        <div class="sv" style="color:${stCol}">${c.govSpendingPctGdp.toFixed(1)}%</div>
+        <div class="sd">${stateTierLabel(c.govSpendingPctGdp)}</div>
+      </div>
+      <div class="spot-stat">
+        <div class="sl">Population (${c.popYear})</div>
+        <div class="sv">${fmtPop(c.population)}</div>
+        <div class="sd">${fmtInt(c.population)}</div>
+      </div>
+      <div class="spot-stat">
+        <div class="sl">HDI (2023)</div>
+        <div class="sv">${fmtHdi(c.hdi)}</div>
+        <div class="sd">${c.hdiNote}</div>
+      </div>
+      <div class="spot-stat">
+        <div class="sl">GDP / Cap PPP (${c.gdpPppYear})</div>
+        <div class="sv">${fmtUsd(c.gdpPerCapitaPpp)}</div>
+        <div class="sd">Int$ PPP</div>
+      </div>
+      <div class="spot-stat">
+        <div class="sl">GDP / Cap Nom (${c.gdpNomYear})</div>
+        <div class="sv">${fmtUsd(c.gdpPerCapitaNominal)}</div>
+        <div class="sd">Current US$</div>
+      </div>
+    </div>
+
+    ${pillarsHtml}
+
+    <div class="spot-actions">
+      <button type="button" class="btn" id="jumpCardBtn" style="width:100%;justify-content:center">Jump to card ↓</button>
+    </div>
+  `;
+
+  document.getElementById("jumpCardBtn").addEventListener("click", () => {
+    state.expanded.add(c.iso3);
+    renderCards(getFilteredSorted());
+    const cardEl = document.getElementById("card-" + c.iso3);
+    if (cardEl) cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
+
+function renderCards(list) {
+  const grid = document.getElementById("cardsGrid");
+  const heading = document.getElementById("cardsHeading");
+  heading.textContent = `Interactive Country Cards (${list.length})`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No countries match your filter.</div>`;
+    return;
+  }
+
+  const dark = isDark();
+  const overallAvg = 37.2;
+  const gdpLbl = state.gdpMode === "ppp" ? "PPP" : "Nominal";
+
+  grid.innerHTML = list.map((c) => {
+    const isSel = c.iso3 === state.selectedIso;
+    const isExp = state.expanded.has(c.iso3);
+    const col = stateColor(c.govSpendingPctGdp, dark);
+    const pctWidth = Math.min(100, (c.govSpendingPctGdp / 60) * 100);
+    const avgLeft = (overallAvg / 60) * 100;
+
+    return `
+      <article
+        class="c-card${isSel ? " selected" : ""}${isExp ? " expanded" : ""}${c.iso3 === "AUT" ? " austria-card" : ""}"
+        id="card-${c.iso3}"
+        data-iso="${c.iso3}"
+        tabindex="0"
+        role="button"
+        aria-expanded="${isExp}"
+        aria-label="${c.country}, rank ${c.rank}, economic freedom ${c.overall}, state size ${c.govSpendingPctGdp}% of GDP"
+      >
+        <div class="c-top">
+          <div class="c-id">
+            <img class="flag-sm" src="${flagUrl(c.iso2)}" alt="" loading="lazy" onerror="this.style.display='none'">
+            <div>
+              <div class="c-name">${c.country}</div>
+              <div class="c-region">${c.region}</div>
+            </div>
+          </div>
+          <span class="rank-badge ${catClass(c.category)}">#${c.rank} · ${c.category}</span>
+        </div>
+
+        <div class="c-hero">
+          <div class="ef-box">
+            <div class="lbl">Freedom Index</div>
+            <div class="num">${c.overall.toFixed(1)}</div>
+            <div class="cat-txt">out of 100</div>
+          </div>
+          <div class="state-box">
+            <div class="state-top">
+              <span class="lbl">State / GDP</span>
+              <span class="state-pct" style="color:${col}">${c.govSpendingPctGdp.toFixed(1)}%</span>
+            </div>
+            <div class="meter-wrap" title="State spending ${c.govSpendingPctGdp.toFixed(1)}% of GDP (vertical tick = 37.2% top-33 average)">
+              <div class="meter-fill" style="width:${pctWidth.toFixed(1)}%;background:${col}"></div>
+              <div class="meter-avg" style="left:${avgLeft.toFixed(1)}%"></div>
+            </div>
+            <div class="state-foot">
+              <span>${stateTierLabel(c.govSpendingPctGdp)}</span>
+              <span>Score ${c.govSpendingScore.toFixed(1)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="c-metrics">
+          <div class="metric" title="${fmtInt(c.population)} inhabitants (${c.popYear})">
+            <div class="ml">Population</div>
+            <div class="mv">${fmtPop(c.population)}</div>
+            <div class="md">${c.popYear}</div>
+          </div>
+          <div class="metric" title="GDP per Capita (${gdpLbl}, ${getGdpYear(c)}): ${fmtUsd(getGdp(c))}">
+            <div class="ml">GDP / Capita</div>
+            <div class="mv">${fmtUsd(getGdp(c))}</div>
+            <div class="md">${gdpLbl} · ${getGdpYear(c)}</div>
+          </div>
+          <div class="metric" title="${c.hdiNote}">
+            <div class="ml">HDI</div>
+            <div class="mv">${fmtHdi(c.hdi)}</div>
+            <div class="md">Rank #${c.hdiRank}</div>
+          </div>
+        </div>
+
+        <div class="c-toggle-hint">
+          <span>${isExp ? "12-component breakdown" : "Click to inspect 12 components"}</span>
+          <span class="link-like">${isExp ? "Hide ▲" : "Details ▼"}</span>
+        </div>
+
+        <div class="c-details">
+          <div class="detail-meta">
+            <div><span>Exact Population</span><b>${fmtInt(c.population)}</b></div>
+            <div><span>Life Expectancy</span><b>${c.lifeExpectancy ? c.lifeExpectancy.toFixed(1) + " yrs" : "—"}</b></div>
+            <div><span>GDP / Cap (PPP)</span><b>${fmtUsd(c.gdpPerCapitaPpp)}</b></div>
+            <div><span>GDP / Cap (Nominal)</span><b>${fmtUsd(c.gdpPerCapitaNominal)}</b></div>
+          </div>
+          <div class="mini-pillars">
+            <div class="mini-row"><span>Property Rights</span><b>${c.propertyRights.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Judicial Eff.</span><b>${c.judicialEffectiveness.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Gov. Integrity</span><b>${c.governmentIntegrity.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Tax Burden</span><b>${c.taxBurdenScore.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Gov. Spending</span><b>${c.govSpendingScore.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Fiscal Health</span><b>${c.fiscalHealthScore.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Business Freedom</span><b>${c.businessFreedom.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Labor Freedom</span><b>${c.laborFreedom.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Monetary Freedom</span><b>${c.monetaryFreedom.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Trade Freedom</span><b>${c.tradeFreedom.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Investment Fr.</span><b>${c.investmentFreedom.toFixed(1)}</b></div>
+            <div class="mini-row"><span>Financial Fr.</span><b>${c.financialFreedom.toFixed(1)}</b></div>
+          </div>
+          <div style="margin-top:10px;display:flex;justify-content:flex-end">
+            <button type="button" class="btn focus-chart-btn" data-iso="${c.iso3}">Show in chart ↑</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".c-card").forEach((el) => {
+    const toggle = (e) => {
+      if (e.target.closest(".focus-chart-btn")) return;
+      const iso = el.dataset.iso;
+      state.selectedIso = iso;
+      if (state.expanded.has(iso)) state.expanded.delete(iso);
+      else state.expanded.add(iso);
+      renderAll();
+    };
+    el.addEventListener("click", toggle);
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle(e);
+      }
+    });
+  });
+
+  grid.querySelectorAll(".focus-chart-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectCountry(btn.dataset.iso, true);
+    });
+  });
+}
+
+function selectCountry(iso, scrollToChart) {
+  state.selectedIso = iso;
+  renderAll();
+  if (scrollToChart) {
+    document.getElementById("chartAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function renderAll() {
+  const list = getFilteredSorted();
+  renderKpis(list);
+  renderChart(list);
+  renderSpotlight();
+  renderCards(list);
+}
+
+// Populate region dropdown
+(function initRegions() {
+  const counts = {};
+  COUNTRIES.forEach((c) => { counts[c.region] = (counts[c.region] || 0) + 1; });
+  const sel = document.getElementById("regionSelect");
+  Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([reg, cnt]) => {
+      const opt = document.createElement("option");
+      opt.value = reg;
+      opt.textContent = `${reg} (${cnt})`;
+      sel.appendChild(opt);
+    });
+})();
+
+// Wire controls
+document.getElementById("viewSeg").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-view]");
+  if (!btn) return;
+  state.view = btn.dataset.view;
+  document.querySelectorAll("#viewSeg button").forEach((b) => b.classList.toggle("active", b === btn));
+  renderChart(getFilteredSorted());
+});
+
+document.getElementById("gdpSeg").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-gdp]");
+  if (!btn) return;
+  state.gdpMode = btn.dataset.gdp;
+  document.querySelectorAll("#gdpSeg button").forEach((b) => b.classList.toggle("active", b === btn));
+  renderAll();
+});
+
+document.getElementById("sortSelect").addEventListener("change", (e) => {
+  state.sort = e.target.value;
+  renderAll();
+});
+
+document.getElementById("regionSelect").addEventListener("change", (e) => {
+  state.region = e.target.value;
+  renderAll();
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  state.query = e.target.value;
+  renderAll();
+});
+
+document.getElementById("focusAustria").addEventListener("click", () => {
+  state.region = "all";
+  state.query = "";
+  document.getElementById("regionSelect").value = "all";
+  document.getElementById("searchInput").value = "";
+  state.selectedIso = "AUT";
+  renderAll();
+});
+
+document.getElementById("expandAllBtn").addEventListener("click", (e) => {
+  state.allExpanded = !state.allExpanded;
+  if (state.allExpanded) {
+    COUNTRIES.forEach((c) => state.expanded.add(c.iso3));
+    e.target.textContent = "Collapse all";
+  } else {
+    state.expanded.clear();
+    e.target.textContent = "Expand all";
+  }
+  renderCards(getFilteredSorted());
+});
+
+document.getElementById("exportCsv").addEventListener("click", () => {
+  const cols = [
+    "rank", "country", "iso3", "region", "category", "overall", "govSpendingPctGdp",
+    "govSpendingScore", "taxBurdenScore", "fiscalHealthScore", "propertyRights",
+    "judicialEffectiveness", "governmentIntegrity", "businessFreedom", "laborFreedom",
+    "monetaryFreedom", "tradeFreedom", "investmentFreedom", "financialFreedom",
+    "population", "popYear", "gdpPerCapitaPpp", "gdpPppYear", "gdpPerCapitaNominal",
+    "gdpNomYear", "hdi", "hdiRank", "lifeExpectancy"
+  ];
+  const esc = (v) => {
+    const s = v == null ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const lines = [cols.join(",")].concat(COUNTRIES.map((c) => cols.map((k) => esc(c[k])).join(",")));
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "economic-freedom-top33-2026.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = document.documentElement.classList.toggle("dark");
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  renderAll();
+});
+
+renderAll();
+</script>
+</body>
+</html>
