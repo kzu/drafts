@@ -195,39 +195,6 @@
       font-size: 0.77rem;
     }
 
-    .dot-key {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--muted);
-      font-size: 0.8rem;
-      color: var(--muted-fg);
-    }
-    .dot-key-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 500;
-      color: var(--fg);
-    }
-    .dot-ring {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      border: 2.5px solid var(--fg);
-      background: var(--card);
-      display: inline-block;
-    }
-    .dot-solid {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      background: var(--fg);
-      display: inline-block;
-    }
-
     .controls-right {
       display: flex;
       flex-wrap: wrap;
@@ -281,6 +248,46 @@
       border-color: color-mix(in srgb, var(--neon) 45%, var(--border));
       color: var(--fg);
       font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+    .copy-png-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted-fg);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .copy-png-btn:hover { background: var(--muted); color: var(--fg); }
+    .copy-png-btn.copied {
+      border-color: color-mix(in srgb, var(--neon) 55%, var(--border));
+      background: color-mix(in srgb, var(--neon) 14%, var(--card));
+      color: var(--neon);
+      font-weight: 600;
+    }
+    .copy-png-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
     }
 
     /* Hero Charts Grid */
@@ -548,10 +555,6 @@
     <!-- Interactive Legend & Global Controls -->
     <div class="toolbar">
       <div class="legend-group" id="modelChips"></div>
-      <div class="dot-key" aria-label="Effort marker legend">
-        <span class="dot-key-item"><span class="dot-ring"></span> high</span>
-        <span class="dot-key-item"><span class="dot-solid"></span> xhigh</span>
-      </div>
       <div class="controls-right">
         <div class="seg" role="group" aria-label="Effort range">
           <button type="button" id="effHighXhigh" class="active">High &amp; Xhigh</button>
@@ -571,9 +574,15 @@
             <h2 id="intelligence-vs-cost">Intelligence Index vs. Cost per Task</h2>
             <p class="card-sub">Higher &amp; further left is better · USD per Intelligence Index task</p>
           </div>
-          <div class="seg" role="group" aria-label="Cost axis scale">
-            <button type="button" id="costLog" class="active">Log</button>
-            <button type="button" id="costLinear">Linear</button>
+          <div class="card-actions">
+            <div class="seg" role="group" aria-label="Cost axis scale">
+              <button type="button" id="costLog" class="active">Log</button>
+              <button type="button" id="costLinear">Linear</button>
+            </div>
+            <button type="button" class="copy-png-btn" data-chart="costChart" data-filename="frontier-intelligence-vs-cost.png" data-title="Intelligence Index vs. Cost per Task" data-subtitle="Higher &amp; further left is better · USD per Intelligence Index task" title="Copy chart as PNG">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy PNG</span>
+            </button>
           </div>
         </div>
         <div class="chart-box">
@@ -587,9 +596,15 @@
             <h2 id="intelligence-vs-time">Intelligence Index vs. Time per Task</h2>
             <p class="card-sub">Higher &amp; further left is better · Inference minutes per task</p>
           </div>
-          <div class="seg" role="group" aria-label="Time axis scale">
-            <button type="button" id="timeLinear" class="active">Linear</button>
-            <button type="button" id="timeLog">Log</button>
+          <div class="card-actions">
+            <div class="seg" role="group" aria-label="Time axis scale">
+              <button type="button" id="timeLinear" class="active">Linear</button>
+              <button type="button" id="timeLog">Log</button>
+            </div>
+            <button type="button" class="copy-png-btn" data-chart="timeChart" data-filename="frontier-intelligence-vs-time.png" data-title="Intelligence Index vs. Time per Task" data-subtitle="Higher &amp; further left is better · Inference minutes per task" title="Copy chart as PNG">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy PNG</span>
+            </button>
           </div>
         </div>
         <div class="chart-box">
@@ -635,9 +650,15 @@
           <h2 id="component-benchmarks">Component Evaluations (Intelligence Index v5.0.2)</h2>
           <p class="card-sub">Percentage scores across 9 benchmark metrics (Non-Hallucination = 1 − AA-Omniscience hallucination rate)</p>
         </div>
-        <div class="seg" role="group" aria-label="Benchmark effort level">
-          <button type="button" id="benchXhigh" class="active">xhigh</button>
-          <button type="button" id="benchHigh">high</button>
+        <div class="card-actions">
+          <div class="seg" role="group" aria-label="Benchmark effort level">
+            <button type="button" id="benchXhigh" class="active">xhigh</button>
+            <button type="button" id="benchHigh">high</button>
+          </div>
+          <button type="button" class="copy-png-btn" data-chart="benchChart" data-filename="frontier-component-evaluations.png" data-title="Component Evaluations (Intelligence Index v5.0.2)" data-subtitle="Percentage scores across 9 benchmark metrics" title="Copy chart as PNG">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy PNG</span>
+          </button>
         </div>
       </div>
       <div class="bench-box">
@@ -802,33 +823,81 @@
       return frontier;
     }
 
-    // Per-chart smart label offsets so no pill ever overlaps another pill, line, or dot
-    const LABEL_OFFSETS = {
+    // Preferred anchor hints per chart so chips sit naturally near each model's curve
+    // while automated collision avoidance keeps them clear of every dot, line, chip, and legend.
+    const CHIP_PREFS = {
       cost: {
-        "sol:high":    { dx: 0,   dy: 20,  align: "center" },
-        "sol:xhigh":   { dx: 12,  dy: -16, align: "left" },
-        "astra:high":  { dx: 0,   dy: 20,  align: "center" },
-        "astra:xhigh": { dx: 0,   dy: -20, align: "center" },
-        "opus:high":   { dx: 0,   dy: 20,  align: "center" },
-        "opus:xhigh":  { dx: 12,  dy: 6,   align: "left" },
-        "neon:high":   { dx: 0,   dy: 20,  align: "center" },
-        "neon:xhigh":  { dx: -12, dy: -18, align: "right" },
-        "fable:high":  { dx: 0,   dy: 20,  align: "center" },
-        "fable:xhigh": { dx: -4,  dy: -20, align: "right" }
+        astra: { anchor: "xhigh", dx: 0,   dy: -24 },
+        sol:   { anchor: "xhigh", dx: 54,  dy: -6  },
+        fable: { anchor: "mid",   dx: 0,   dy: -24 },
+        opus:  { anchor: "xhigh", dx: 66,  dy: 2   },
+        neon:  { anchor: "mid",   dx: 54,  dy: 18  }
       },
       time: {
-        "sol:high":    { dx: 0,   dy: 20,  align: "center" },
-        "sol:xhigh":   { dx: 12,  dy: -16, align: "left" },
-        "astra:high":  { dx: -12, dy: 4,   align: "right" },
-        "astra:xhigh": { dx: 0,   dy: -20, align: "center" },
-        "opus:high":   { dx: 0,   dy: 20,  align: "center" },
-        "opus:xhigh":  { dx: 12,  dy: 4,   align: "left" },
-        "neon:high":   { dx: -12, dy: 4,   align: "right" },
-        "neon:xhigh":  { dx: 0,   dy: 20,  align: "center" },
-        "fable:high":  { dx: 0,   dy: -20, align: "center" },
-        "fable:xhigh": { dx: -4,  dy: -20, align: "right" }
+        astra: { anchor: "xhigh", dx: 0,   dy: -24 },
+        sol:   { anchor: "xhigh", dx: 52,  dy: -4  },
+        fable: { anchor: "mid",   dx: 0,   dy: -24 },
+        opus:  { anchor: "xhigh", dx: 66,  dy: 4   },
+        neon:  { anchor: "xhigh", dx: -44, dy: 24  }
       }
     };
+
+    function rectOverlapsRect(a, b, pad) {
+      return !(
+        a.x + a.w + pad < b.x ||
+        b.x + b.w + pad < a.x ||
+        a.y + a.h + pad < b.y ||
+        b.y + b.h + pad < a.y
+      );
+    }
+
+    function rectOverlapsCircle(r, cx, cy, radius) {
+      const px = Math.max(r.x, Math.min(cx, r.x + r.w));
+      const py = Math.max(r.y, Math.min(cy, r.y + r.h));
+      return Math.hypot(cx - px, cy - py) < radius;
+    }
+
+    // Liang-Barsky exact intersection of segment (x1,y1)-(x2,y2) with padded rect
+    function rectOverlapsSegment(r, x1, y1, x2, y2, pad) {
+      const minX = r.x - pad;
+      const maxX = r.x + r.w + pad;
+      const minY = r.y - pad;
+      const maxY = r.y + r.h + pad;
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      let t0 = 0;
+      let t1 = 1;
+      const checks = [
+        [-dx, x1 - minX],
+        [ dx, maxX - x1],
+        [-dy, y1 - minY],
+        [ dy, maxY - y1]
+      ];
+      for (const [p, q] of checks) {
+        if (p === 0) {
+          if (q < 0) return false;
+        } else {
+          const t = q / p;
+          if (p < 0) {
+            if (t > t1) return false;
+            if (t > t0) t0 = t;
+          } else {
+            if (t < t0) return false;
+            if (t < t1) t1 = t;
+          }
+        }
+      }
+      return t0 <= t1;
+    }
+
+    function distPointToSegment(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+      const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
 
     function makeEffortLabelPlugin(chartKind) {
       return {
@@ -837,87 +906,32 @@
           const { ctx, chartArea } = chart;
           const isDark = document.documentElement.classList.contains("dark");
           const cardBg = cssVar("--card");
-          const mutedFg = cssVar("--muted-fg");
-          const placedRects = [];
+          const fg = cssVar("--fg");
+          const border = cssVar("--border");
 
-          function overlaps(r) {
-            return placedRects.some(p =>
-              !(r.x + r.w + 4 < p.x || p.x + p.w + 4 < r.x || r.y + r.h + 3 < p.y || p.y + p.h + 3 < r.y)
-            );
-          }
-
-          function drawPill(x, y, text, color, styleType, align) {
-            ctx.save();
-            ctx.font = styleType === "xhigh"
-              ? "700 11px Geist, Inter, system-ui, sans-serif"
-              : "600 11px Geist, Inter, system-ui, sans-serif";
-            const tw = ctx.measureText(text).width;
-            const padX = 6;
-            const h = 18;
-            const w = tw + padX * 2;
-
-            let rx = x - w / 2;
-            if (align === "left") rx = x;
-            else if (align === "right") rx = x - w;
-            let ry = y - h / 2;
-
-            // Clamp inside chart area
-            rx = Math.max(chartArea.left + 4, Math.min(chartArea.right - w - 4, rx));
-            ry = Math.max(chartArea.top + 4, Math.min(chartArea.bottom - h - 4, ry));
-
-            const rect = { x: rx, y: ry, w, h };
-            if (overlaps(rect)) {
-              for (const shift of [22, -22, 36, -36]) {
-                const cand = { x: rx, y: Math.max(chartArea.top + 4, Math.min(chartArea.bottom - h - 4, ry + shift)), w, h };
-                if (!overlaps(cand)) {
-                  rect.y = cand.y;
-                  break;
-                }
-              }
-            }
-            placedRects.push(rect);
-
-            const r = 9;
-            ctx.beginPath();
-            ctx.roundRect(rect.x, rect.y, rect.w, rect.h, r);
-            if (styleType === "xhigh") {
-              ctx.fillStyle = color;
-              ctx.fill();
-              ctx.fillStyle = isDark ? "#0b0b0e" : "#ffffff";
-            } else if (styleType === "high") {
-              ctx.fillStyle = cardBg;
-              ctx.fill();
-              ctx.lineWidth = 1.5;
-              ctx.strokeStyle = color;
-              ctx.stroke();
-              ctx.fillStyle = color;
-            } else {
-              ctx.fillStyle = cardBg;
-              ctx.fill();
-              ctx.lineWidth = 1;
-              ctx.strokeStyle = cssVar("--border");
-              ctx.stroke();
-              ctx.fillStyle = mutedFg;
-            }
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(text, rect.x + rect.w / 2, rect.y + rect.h / 2 + 0.5);
-            ctx.restore();
-            return rect;
-          }
+          // 1. Collect all visible dots & segments as collision obstacles and draw directional arrows
+          const allDots = [];
+          const allSegments = [];
+          const visibleModels = [];
 
           chart.data.datasets.forEach((ds, dsIdx) => {
             if (ds.isPareto) return;
             const meta = chart.getDatasetMeta(dsIdx);
             if (meta.hidden) return;
-            const model = ds.modelRef;
+            const pts = meta.data;
             const color = ds.borderColor;
 
-            // Draw subtle directional arrow midway between consecutive effort points
-            const pts = meta.data;
+            pts.forEach((ptEl, i) => {
+              const eff = ds.data[i].pointRef.effort;
+              const r = eff === "xhigh" ? 7.5 : eff === "high" ? 6.5 : 5.5;
+              allDots.push({ x: ptEl.x, y: ptEl.y, r });
+            });
+
             for (let i = 0; i < pts.length - 1; i++) {
               const p1 = pts[i];
               const p2 = pts[i + 1];
+              allSegments.push({ x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y });
+
               const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
               if (dist > 34) {
                 const mx = (p1.x + p2.x) / 2;
@@ -937,33 +951,242 @@
               }
             }
 
-            // Draw dot effort labels + model name tag on xhigh pill
-            pts.forEach((ptEl, idx) => {
-              const raw = ds.data[idx];
-              const eff = raw.pointRef.effort;
-              const isHX = eff === "high" || eff === "xhigh";
-              if (state.effortMode === "all" && !isHX && eff !== "max") return;
-
-              const key = model.id + ":" + eff;
-              let cfg = LABEL_OFFSETS[chartKind][key] || { dx: 0, dy: -18, align: "center" };
-              if (state.effortMode === "all" && eff === "max") {
-                cfg = { dx: 10, dy: -14, align: "left" };
-              }
-              if (chartKind === "cost" && state.costScale === "linear" && model.id === "sol") {
-                cfg = eff === "high"
-                  ? { dx: 10, dy: 16, align: "left" }
-                  : { dx: 10, dy: -18, align: "left" };
-              }
-              if (chartKind === "cost" && state.costScale === "linear" && model.id === "astra") {
-                cfg = eff === "high"
-                  ? { dx: 10, dy: 18, align: "left" }
-                  : { dx: 0, dy: -20, align: "center" };
-              }
-
-              const labelText = eff === "xhigh" ? `${model.shortName} · xhigh` : eff;
-              drawPill(ptEl.x + cfg.dx, ptEl.y + cfg.dy, labelText, color, eff, cfg.align);
-            });
+            visibleModels.push({ model: ds.modelRef, color, pts, data: ds.data });
           });
+
+          // 2. Draw high / xhigh legend in the bottom-right corner of the graph
+          const legendItems = state.effortMode === "all"
+            ? [
+                { kind: "high", label: "high" },
+                { kind: "xhigh", label: "xhigh" },
+                { kind: "max", label: "max" }
+              ]
+            : [
+                { kind: "high", label: "high" },
+                { kind: "xhigh", label: "xhigh" }
+              ];
+
+          ctx.save();
+          ctx.font = "600 11px Geist, Inter, system-ui, sans-serif";
+          const itemGap = 14;
+          const iconTextGap = 6;
+          const iconW = 10;
+          const padX = 11;
+          const legendH = 26;
+          let contentW = 0;
+          const measured = legendItems.map((it, idx) => {
+            const tw = ctx.measureText(it.label).width;
+            const w = iconW + iconTextGap + tw;
+            contentW += w + (idx > 0 ? itemGap : 0);
+            return { ...it, tw, w };
+          });
+          const legendW = contentW + padX * 2;
+          const legendRect = {
+            x: chartArea.right - legendW - 8,
+            y: chartArea.bottom - legendH - 8,
+            w: legendW,
+            h: legendH
+          };
+
+          ctx.beginPath();
+          ctx.roundRect(legendRect.x, legendRect.y, legendRect.w, legendRect.h, 8);
+          ctx.fillStyle = isDark ? "rgba(21, 21, 26, 0.92)" : "rgba(255, 255, 255, 0.94)";
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = border;
+          ctx.stroke();
+
+          let curX = legendRect.x + padX;
+          const cy = legendRect.y + legendRect.h / 2;
+          for (const it of measured) {
+            const cx = curX + iconW / 2;
+            if (it.kind === "high") {
+              ctx.beginPath();
+              ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+              ctx.fillStyle = cardBg;
+              ctx.fill();
+              ctx.lineWidth = 2.2;
+              ctx.strokeStyle = fg;
+              ctx.stroke();
+            } else if (it.kind === "xhigh") {
+              ctx.beginPath();
+              ctx.arc(cx, cy, 4.8, 0, Math.PI * 2);
+              ctx.fillStyle = fg;
+              ctx.fill();
+            } else {
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(Math.PI / 4);
+              ctx.beginPath();
+              ctx.rect(-3.5, -3.5, 7, 7);
+              ctx.fillStyle = cardBg;
+              ctx.fill();
+              ctx.lineWidth = 1.8;
+              ctx.strokeStyle = fg;
+              ctx.stroke();
+              ctx.restore();
+            }
+            ctx.fillStyle = fg;
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(it.label, curX + iconW + iconTextGap, cy + 0.5);
+            curX += it.w + itemGap;
+          }
+          ctx.restore();
+
+          // 3. Place one colored model chip per visible model without covering dots, lines, legend, or other chips
+          const placedChips = [];
+
+          function scoreRect(rect, prefX, prefY, modelPts) {
+            // Stay cleanly inside chartArea
+            if (
+              rect.x < chartArea.left + 4 ||
+              rect.x + rect.w > chartArea.right - 4 ||
+              rect.y < chartArea.top + 4 ||
+              rect.y + rect.h > chartArea.bottom - 4
+            ) {
+              return Infinity;
+            }
+
+            let penalty = 0;
+            // Must not overlap bottom-right legend
+            if (rectOverlapsRect(rect, legendRect, 7)) penalty += 5e6;
+            // Must not overlap any already placed chip
+            for (const other of placedChips) {
+              if (rectOverlapsRect(rect, other, 6)) penalty += 5e6;
+            }
+            // Must not overlap any data dot
+            for (const d of allDots) {
+              if (rectOverlapsCircle(rect, d.x, d.y, d.r + 7)) penalty += 2e6;
+            }
+            // Must not overlap any line segment
+            for (const s of allSegments) {
+              if (rectOverlapsSegment(rect, s.x1, s.y1, s.x2, s.y2, 6)) penalty += 1e5;
+            }
+
+            const rcx = rect.x + rect.w / 2;
+            const rcy = rect.y + rect.h / 2;
+            // Distance to preferred hint + proximity to the model's own curve
+            const distPref = Math.hypot(rcx - prefX, rcy - prefY);
+            let minModelDist = Infinity;
+            for (let i = 0; i < modelPts.length; i++) {
+              minModelDist = Math.min(minModelDist, Math.hypot(rcx - modelPts[i].x, rcy - modelPts[i].y));
+              if (i < modelPts.length - 1) {
+                minModelDist = Math.min(
+                  minModelDist,
+                  distPointToSegment(rcx, rcy, modelPts[i].x, modelPts[i].y, modelPts[i + 1].x, modelPts[i + 1].y)
+                );
+              }
+            }
+            return penalty + distPref * 0.7 + minModelDist * 1.1;
+          }
+
+          ctx.save();
+          ctx.font = "600 11px Geist, Inter, system-ui, sans-serif";
+
+          for (const entry of visibleModels) {
+            const { model, color, pts, data } = entry;
+            if (!pts.length) continue;
+
+            const label = model.name;
+            const tw = ctx.measureText(label).width;
+            const chipH = 22;
+            const swatchR = 4;
+            const chipW = 8 + swatchR * 2 + 6 + tw + 9;
+
+            const hiIdx = data.findIndex(d => d.pointRef.effort === "high");
+            const xhIdx = data.findIndex(d => d.pointRef.effort === "xhigh");
+            const hiPt = hiIdx >= 0 ? pts[hiIdx] : pts[0];
+            const xhPt = xhIdx >= 0 ? pts[xhIdx] : pts[pts.length - 1];
+            const midPt = { x: (hiPt.x + xhPt.x) / 2, y: (hiPt.y + xhPt.y) / 2 };
+
+            const pref = (CHIP_PREFS[chartKind] && CHIP_PREFS[chartKind][model.id]) || { anchor: "xhigh", dx: 0, dy: -24 };
+            const baseAnchor = pref.anchor === "mid" ? midPt : pref.anchor === "high" ? hiPt : xhPt;
+            const prefX = baseAnchor.x + pref.dx;
+            const prefY = baseAnchor.y + pref.dy;
+
+            // Candidate centers: preferred slot first, then flexible rings around xhigh, mid, and high
+            const candidates = [{ cx: prefX, cy: prefY }];
+            const anchors = [xhPt, midPt, hiPt];
+            const dirs = [
+              [0, -1], [1, 0], [-1, 0], [0, 1],
+              [0.85, -0.55], [-0.85, -0.55], [0.85, 0.55], [-0.85, 0.55]
+            ];
+            for (const a of anchors) {
+              for (const gap of [14, 24, 38, 54, 76, 104]) {
+                for (const [ux, uy] of dirs) {
+                  const cx = a.x + ux * (chipW / 2 + gap);
+                  const cy = a.y + uy * (chipH / 2 + gap);
+                  candidates.push({ cx, cy });
+                }
+              }
+            }
+
+            let bestRect = null;
+            let bestScore = Infinity;
+            for (const cand of candidates) {
+              const rx = Math.max(chartArea.left + 5, Math.min(chartArea.right - chipW - 5, cand.cx - chipW / 2));
+              const ry = Math.max(chartArea.top + 5, Math.min(chartArea.bottom - chipH - 5, cand.cy - chipH / 2));
+              const rect = { x: rx, y: ry, w: chipW, h: chipH };
+              const s = scoreRect(rect, prefX, prefY, pts);
+              if (s < bestScore) {
+                bestScore = s;
+                bestRect = rect;
+              }
+            }
+
+            // Fallback full-plot scan if local rings all collided (e.g. compressed linear axis)
+            if (bestScore >= 1e5) {
+              const stepX = 16;
+              const stepY = 14;
+              for (let rx = chartArea.left + 6; rx <= chartArea.right - chipW - 6; rx += stepX) {
+                for (let ry = chartArea.top + 6; ry <= chartArea.bottom - chipH - 6; ry += stepY) {
+                  const rect = { x: rx, y: ry, w: chipW, h: chipH };
+                  const s = scoreRect(rect, prefX, prefY, pts);
+                  if (s < bestScore) {
+                    bestScore = s;
+                    bestRect = rect;
+                  }
+                }
+              }
+            }
+
+            if (!bestRect) continue;
+            placedChips.push(bestRect);
+
+            // Draw sleek colored reference chip
+            const r = chipH / 2;
+            ctx.beginPath();
+            ctx.roundRect(bestRect.x, bestRect.y, bestRect.w, bestRect.h, r);
+            ctx.fillStyle = cardBg;
+            ctx.fill();
+
+            ctx.save();
+            ctx.globalAlpha = isDark ? 0.16 : 0.10;
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.restore();
+
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+
+            // Swatch dot
+            const sx = bestRect.x + 8 + swatchR;
+            const sy = bestRect.y + chipH / 2;
+            ctx.beginPath();
+            ctx.arc(sx, sy, swatchR, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+
+            // Model name (no high/xhigh text)
+            ctx.fillStyle = fg;
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(label, sx + swatchR + 6, sy + 0.5);
+          }
+
+          ctx.restore();
         }
       };
     }
@@ -1448,6 +1671,154 @@
       try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
       renderAll();
     });
+
+    function buildExportSubtitle(chartId, baseSubtitle) {
+      if (chartId === "costChart") {
+        const scaleLabel = state.costScale === "logarithmic" ? "Log scale" : "Linear scale";
+        const effLabel = state.effortMode === "high-xhigh" ? "High & Xhigh" : "All efforts";
+        return `${baseSubtitle} · ${scaleLabel} · ${effLabel}`;
+      }
+      if (chartId === "timeChart") {
+        const scaleLabel = state.timeScale === "logarithmic" ? "Log scale" : "Linear scale";
+        const effLabel = state.effortMode === "high-xhigh" ? "High & Xhigh" : "All efforts";
+        return `${baseSubtitle} · ${scaleLabel} · ${effLabel}`;
+      }
+      if (chartId === "benchChart") {
+        return `${baseSubtitle} · Effort: ${state.benchEffort}`;
+      }
+      return baseSubtitle;
+    }
+
+    function renderChartExportCanvas(chartId, title, baseSubtitle) {
+      const src = document.getElementById(chartId);
+      if (!src) return null;
+
+      const rect = src.getBoundingClientRect();
+      const chartW = Math.max(Math.round(rect.width), 320);
+      const chartH = Math.max(Math.round(rect.height), 240);
+
+      const padX = 24;
+      const padTop = 22;
+      const headerH = 54;
+      const footerH = 30;
+      const padBottom = 16;
+
+      const totalW = chartW + padX * 2;
+      const totalH = padTop + headerH + chartH + footerH + padBottom;
+      const dpr = Math.max(window.devicePixelRatio || 1, 2);
+
+      const out = document.createElement("canvas");
+      out.width = Math.round(totalW * dpr);
+      out.height = Math.round(totalH * dpr);
+
+      const ctx = out.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const bgColor = cssVar("--card") || "#15151a";
+      const borderColor = cssVar("--border") || "#2b2b34";
+      const textColor = cssVar("--fg") || "#fafafa";
+      const mutedColor = cssVar("--muted-fg") || "#a1a1aa";
+      const subtitle = buildExportSubtitle(chartId, baseSubtitle);
+
+      // Solid card background + subtle outer hairline border
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, totalW, totalH);
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.5, 0.5, totalW - 1, totalH - 1);
+
+      // Header title + subtitle
+      ctx.textBaseline = "top";
+      ctx.textAlign = "left";
+      ctx.fillStyle = textColor;
+      ctx.font = "600 17px Inter, system-ui, -apple-system, sans-serif";
+      ctx.fillText(title, padX, padTop);
+
+      ctx.fillStyle = mutedColor;
+      ctx.font = "400 12.5px Inter, system-ui, -apple-system, sans-serif";
+      ctx.fillText(subtitle, padX, padTop + 24);
+
+      // Chart canvas content
+      ctx.drawImage(src, padX, padTop + headerH, chartW, chartH);
+
+      // Footer attribution
+      const footerY = padTop + headerH + chartH + 12;
+      ctx.fillStyle = mutedColor;
+      ctx.font = "500 11px Inter, system-ui, -apple-system, sans-serif";
+      ctx.fillText("Source: Artificial Analysis · Intelligence Index v5.0.2 (Nov 30, 2026)", padX, footerY);
+
+      return out;
+    }
+
+    function canvasToPngBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Failed to encode PNG blob"));
+        }, "image/png");
+      });
+    }
+
+    function downloadPngBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename || "chart.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    const COPY_ICON_SVG = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const CHECK_ICON_SVG = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    function flashCopyButton(btn, label) {
+      if (btn._resetTimer) clearTimeout(btn._resetTimer);
+      btn.classList.add("copied");
+      btn.innerHTML = `${CHECK_ICON_SVG}<span>${label}</span>`;
+      btn._resetTimer = setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.innerHTML = `${COPY_ICON_SVG}<span>Copy PNG</span>`;
+        btn._resetTimer = null;
+      }, 2000);
+    }
+
+    document.querySelectorAll(".copy-png-btn").forEach((btn) => {
+      btn.addEventListener("click", async function () {
+        const chartId = this.dataset.chart;
+        const filename = this.dataset.filename || `${chartId}.png`;
+        const title = this.dataset.title || "Chart";
+        const subtitle = this.dataset.subtitle || "";
+
+        const exportCanvas = renderChartExportCanvas(chartId, title, subtitle);
+        if (!exportCanvas) return;
+
+        let blob;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof ClipboardItem !== "undefined") {
+            const blobPromise = canvasToPngBlob(exportCanvas);
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": blobPromise })]);
+            flashCopyButton(this, "Copied");
+            return;
+          }
+          blob = await canvasToPngBlob(exportCanvas);
+          downloadPngBlob(blob, filename);
+          flashCopyButton(this, "Saved PNG");
+        } catch (err) {
+          try {
+            blob = blob || await canvasToPngBlob(exportCanvas);
+            downloadPngBlob(blob, filename);
+            flashCopyButton(this, "Saved PNG");
+          } catch (fallbackErr) {
+            console.error("PNG export failed:", fallbackErr);
+          }
+        }
+      });
+    });
+
+    // Expose export helper for verification/debugging
+    window.renderChartExportCanvas = renderChartExportCanvas;
 
     renderAll();
   </script>
