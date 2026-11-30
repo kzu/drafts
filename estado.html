@@ -743,6 +743,222 @@
       border-radius: 4px;
       color: var(--fg);
     }
+
+    /* Gapminder Section */
+    .gapminder-section {
+      margin-bottom: 22px;
+    }
+    #gapminderAnchor { scroll-margin-top: 112px; }
+    .gm-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 820px) { .gm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .gm-stat {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .gm-stat .k {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-fg);
+      font-weight: 600;
+    }
+    .gm-stat .v {
+      font-size: 1.18rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-top: 1px;
+    }
+    .gm-stat .d {
+      font-size: 0.73rem;
+      color: var(--muted-fg);
+      font-variant-numeric: tabular-nums;
+    }
+    .gm-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+    }
+    .gm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.77rem;
+      transition: opacity 0.12s ease, border-color 0.12s ease;
+    }
+    .gm-chip:hover { background: var(--muted); }
+    .gm-chip.dim { opacity: 0.38; }
+    .gm-chip .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: none;
+    }
+    .gm-stage {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    @media (max-width: 660px) { .gm-stage { height: 420px; } }
+    .gm-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .gm-tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      min-width: 210px;
+      max-width: 265px;
+      background: color-mix(in srgb, var(--card) 96%, transparent);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.1s ease;
+    }
+    .gm-tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .gm-tt-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+    .gm-tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .gm-tt-row span { color: var(--muted-fg); }
+    .gm-tt-foot {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+      font-size: 0.71rem;
+      color: var(--muted-fg);
+    }
+    .gm-transport {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .gm-transport.hidden { display: none; }
+    .gm-play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 99px;
+      border: 0;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      flex: none;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+    .gm-play-btn:hover { filter: brightness(1.08); }
+    .gm-play-btn:active { transform: scale(0.95); }
+    .gm-play-btn svg { width: 15px; height: 15px; fill: currentColor; }
+    .gm-slider-wrap {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .gm-slider-wrap input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .gm-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.71rem;
+      color: var(--muted-fg);
+      font-variant-numeric: tabular-nums;
+      padding: 0 2px;
+    }
+    .gm-year-badge {
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+      text-align: center;
+    }
+    .gm-trails-bar {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted-fg);
+    }
+    .gm-pinned-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .gm-pin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .gm-pin-pill:hover {
+      border-color: var(--accent);
+    }
+    a.btn { text-decoration: none; }
   </style>
 </head>
 <body>
@@ -757,6 +973,7 @@
       </p>
     </div>
     <div class="top-tools">
+      <a class="btn" href="#gapminderAnchor" title="Jump to animated Growth vs. State Size chart">Growth vs. State ↓</a>
       <button type="button" class="btn" id="exportCsv" title="Download merged dataset as CSV">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         CSV
@@ -832,6 +1049,63 @@
     </div>
   </section>
 
+  <section class="card gapminder-section" id="gapminderAnchor" aria-label="Gapminder Growth vs State Size Chart">
+    <div class="chart-head">
+      <div>
+        <h2 id="gmTitle">Growth vs. Size of the State (2000–2025)</h2>
+        <p class="sub" id="gmSub">Gapminder-style bubble chart correlating Real GDP Growth (%) with General Government Expenditure (% of GDP). Bubble area = population. Click any bubble to toggle its trajectory trail.</p>
+      </div>
+      <div class="ctrl-group">
+        <div class="seg" id="gmModeSeg" role="tablist" aria-label="Growth aggregation mode">
+          <button type="button" data-mode="rolling5" class="active" title="Trailing 5-year average growth &amp; state size">5-Yr Rolling</button>
+          <button type="button" data-mode="annual" title="Raw single-year growth &amp; state size">Annual</button>
+          <button type="button" data-mode="period" title="26-year full average (2000–2025)">2000–25 Avg</button>
+        </div>
+        <div class="seg" id="gmColorSeg" aria-label="Bubble color grouping">
+          <button type="button" data-color="region" class="active">By Region</button>
+          <button type="button" data-color="tier">By State Tier</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="gm-stats" id="gmStats" aria-live="polite"></div>
+
+    <div class="gm-legend" id="gmLegend" aria-label="Gapminder color legend"></div>
+
+    <div class="gm-stage" id="gmStage">
+      <canvas id="gmCanvas"></canvas>
+      <div class="gm-tooltip" id="gmTooltip" role="tooltip"></div>
+    </div>
+
+    <div class="gm-transport" id="gmTransport">
+      <button type="button" class="gm-play-btn" id="gmPlayBtn" aria-label="Play animation" title="Play / Pause (2000–2025)">
+        <svg id="gmIconPlay" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg>
+        <svg id="gmIconPause" viewBox="0 0 24 24" style="display:none"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+      <span class="gm-year-badge" id="gmYearBadge">2025</span>
+      <div class="gm-slider-wrap">
+        <input type="range" id="gmYearSlider" min="0" max="25" step="0.01" value="25" aria-label="Year">
+        <div class="gm-ticks">
+          <span>2000</span><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2025</span>
+        </div>
+      </div>
+      <div class="seg" id="gmSpeedSeg" aria-label="Playback speed">
+        <button type="button" data-speed="0.5">0.5×</button>
+        <button type="button" data-speed="1" class="active">1×</button>
+        <button type="button" data-speed="2">2×</button>
+      </div>
+      <button type="button" class="btn active" id="gmTrailsToggle" title="Show historical trails for pinned countries">Trails: On</button>
+    </div>
+
+    <div class="gm-trails-bar">
+      <div class="gm-pinned-list" id="gmPinnedList"></div>
+      <div class="ctrl-group">
+        <button type="button" class="btn" id="gmPresetCompare">Trace AUT · SGP · IRL · USA</button>
+        <button type="button" class="btn" id="gmClearTrails">Clear trails</button>
+      </div>
+    </div>
+  </section>
+
   <div class="cards-header">
     <div>
       <h2 id="cardsHeading">Interactive Country Cards (33)</h2>
@@ -883,6 +1157,19 @@
         <strong>Taiwan (R.O.C.):</strong> Not listed in World Bank or UNDP tables; figures use official
         <strong>DGBAS</strong> statistics (2025 mid-year population 23.35M; 2025 nominal GDP/capita US$39,580; June 2025 HDI 0.934 computed using the
         identical UNDP 2025 HDR methodology, placing 21st among 194 economies) and <strong>IMF World Economic Outlook</strong> (Oct 2026) for 2025 PPP GDP/capita (Int$90,256).
+      </li>
+    </ul>
+
+    <h3>Growth vs. Size of the State Time Series (2000–2025)</h3>
+    <ul>
+      <li>
+        <strong>Source:</strong> <strong>IMF World Economic Outlook (October 2026)</strong> — General Government Total Expenditure (<code>% of GDP</code>),
+        Real GDP Growth (<code>annual % change</code>), and Population (<code>millions</code>) for all 33 economies across 2000–2025.
+      </li>
+      <li>
+        <strong>Notes:</strong> United States year-2000 expenditure (31.7% of GDP) is supplemented from the IMF-sourced OWID historical public finance dataset
+        (matching IMF WEO identically from 2001 onward). South Korea enters the IMF revised General Government expenditure series in 2012 (<em>n</em> = 32 for 2000–2011; <em>n</em> = 33 for 2012–2025).
+        In <em>5-Yr Rolling</em> mode, both State Size and Real GDP Growth use trailing 5-year means to dampen single-year shocks and denominator effects; the OLS regression line, Pearson <em>r</em>, and <em>R²</em> recompute live for each frame and region filter.
       </li>
     </ul>
   </section>
@@ -1734,6 +2021,737 @@ document.getElementById("theme").addEventListener("click", () => {
   try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
   renderAll();
 });
+
+
+const GAPMINDER_DATA = {"years":[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"series":{"SGP":[[16.1,9.04,4.028],[18.2,-1.07,4.138],[15.9,3.92,4.176],[15.6,4.55,4.115],[14.1,9.94,4.167],[12.4,7.37,4.266],[12.3,9.01,4.401],[9.0,9.02,4.589],[14.0,1.86,4.839],[15.9,0.13,4.988],[10.2,14.52,5.077],[9.7,6.21,5.184],[9.8,4.43,5.312],[10.9,4.82,5.399],[12.6,3.94,5.47],[14.4,2.98,5.535],[15.2,3.91,5.607],[13.6,4.33,5.612],[13.9,3.19,5.639],[14.0,1.16,5.704],[24.0,-3.61,5.686],[15.4,10.14,5.454],[14.9,4.01,5.637],[14.6,1.45,5.918],[14.2,5.34,6.037],[15.5,5.03,6.077]],"CHE":[[31.9,3.72,7.164],[31.2,1.61,7.198],[33.6,0.39,7.256],[32.9,-0.3,7.314],[32.7,2.48,7.364],[31.9,3.0,7.415],[30.1,4.2,7.459],[29.0,4.0,7.509],[29.6,2.49,7.593],[31.3,-1.96,7.702],[30.9,3.21,7.786],[31.0,1.46,7.87],[31.1,1.18,7.955],[31.9,1.86,8.039],[31.5,2.53,8.14],[31.9,1.4,8.238],[31.9,1.92,8.327],[31.9,1.47,8.42],[31.0,3.33,8.484],[31.3,1.12,8.545],[36.2,-2.33,8.606],[33.5,6.16,8.67],[30.4,3.58,8.739],[30.9,1.05,8.815],[31.3,1.51,8.962],[31.8,1.62,9.051]],"IRL":[[30.6,9.4,3.828],[32.2,5.31,3.888],[32.9,5.9,3.956],[32.7,3.01,4.021],[32.8,6.71,4.1],[33.0,5.75,4.2],[33.6,4.99,4.321],[35.7,5.32,4.445],[41.6,-4.48,4.516],[46.9,-5.09,4.547],[65.0,1.69,4.568],[46.9,1.61,4.585],[42.3,-0.4,4.605],[39.9,2.19,4.631],[36.6,9.4,4.667],[28.1,24.65,4.714],[27.6,1.22,4.781],[25.3,10.11,4.848],[24.8,7.68,4.92],[23.9,4.98,4.995],[26.8,6.98,5.053],[23.5,16.56,5.122],[20.5,8.16,5.24],[22.3,-3.31,5.329],[22.4,3.62,5.42],[22.3,7.97,5.496]],"AUS":[[35.1,3.11,19.141],[35.6,2.58,19.386],[34.9,4.15,19.605],[34.9,3.02,19.827],[34.8,4.11,20.046],[34.5,3.04,20.312],[34.5,2.64,20.628],[34.2,4.36,21.016],[35.0,2.66,21.476],[37.6,1.98,21.866],[36.8,2.43,22.172],[36.2,2.75,22.522],[36.4,3.88,22.928],[36.2,2.25,23.298],[36.6,2.56,23.64],[37.1,2.32,23.985],[37.1,2.7,24.385],[36.6,2.39,24.759],[36.7,2.79,25.146],[38.7,1.98,25.52],[44.3,-2.05,25.631],[41.7,5.37,25.774],[37.4,4.2,26.32],[37.4,2.13,26.957],[38.8,1.02,27.389],[39.6,1.98,27.731]],"TWN":[[30.4,6.31,22.277],[22.4,-1.4,22.406],[20.2,5.48,22.521],[20.3,4.22,22.605],[19.4,6.95,22.689],[19.0,5.38,22.77],[17.6,5.77,22.877],[17.1,6.85,22.958],[17.9,0.8,23.037],[20.7,-1.61,23.12],[18.3,10.24,23.162],[18.3,3.67,23.225],[18.2,2.22,23.316],[17.5,2.48,23.374],[16.3,4.72,23.434],[15.5,1.47,23.492],[15.6,2.17,23.54],[15.4,3.66,23.571],[15.4,2.9,23.589],[15.3,3.06,23.603],[16.2,3.42,23.561],[15.4,6.72,23.375],[16.0,2.68,23.265],[17.1,1.08,23.42],[15.8,5.27,23.4],[14.5,8.76,23.299]],"LUX":[[38.0,8.44,0.434],[38.1,3.07,0.439],[41.8,3.23,0.444],[43.3,2.62,0.448],[43.7,4.23,0.455],[43.4,2.48,0.461],[39.4,6.02,0.469],[37.4,8.1,0.476],[37.9,-0.3,0.484],[42.7,-3.24,0.494],[42.0,3.76,0.502],[41.5,1.04,0.512],[41.8,1.65,0.525],[41.2,3.17,0.537],[40.6,2.62,0.55],[40.4,2.27,0.563],[40.0,4.98,0.576],[41.3,1.32,0.591],[42.3,1.61,0.602],[43.1,2.75,0.614],[47.0,-0.51,0.626],[42.4,6.93,0.635],[44.3,-1.1,0.645],[46.4,0.1,0.661],[46.8,0.36,0.672],[49.1,0.64,0.682]],"DNK":[[52.9,3.72,5.33],[53.0,0.95,5.349],[53.1,0.45,5.368],[53.5,0.44,5.384],[52.8,2.78,5.398],[51.1,2.36,5.411],[49.7,3.82,5.427],[49.5,0.99,5.447],[50.3,-0.42,5.476],[56.3,-4.98,5.511],[56.5,1.58,5.535],[56.3,1.31,5.561],[57.9,-0.01,5.581],[55.6,1.39,5.603],[55.1,1.28,5.627],[54.4,2.1,5.66],[52.4,3.08,5.707],[50.6,3.06,5.749],[50.8,1.86,5.781],[49.8,1.71,5.806],[53.3,-1.78,5.823],[49.7,6.5,5.84],[45.1,0.44,5.873],[47.5,1.13,5.933],[46.5,3.86,5.961],[47.2,3.45,5.993]],"NOR":[[41.5,3.44,4.501],[43.4,2.16,4.519],[46.3,1.46,4.547],[47.7,1.1,4.573],[44.7,4.33,4.599],[41.6,2.97,4.632],[40.1,2.85,4.672],[40.5,3.42,4.722],[39.2,0.82,4.787],[44.7,-1.61,4.843],[43.6,1.0,4.908],[42.3,1.39,4.973],[41.4,2.82,5.038],[42.3,1.27,5.096],[44.0,2.1,5.156],[46.7,2.04,5.205],[48.8,1.29,5.252],[47.6,2.67,5.29],[46.1,1.11,5.324],[48.4,1.47,5.357],[54.5,-1.36,5.385],[44.7,4.14,5.415],[36.2,4.08,5.475],[44.2,0.35,5.534],[46.9,1.42,5.585],[48.7,1.06,5.618]],"EST":[[36.4,10.09,1.397],[35.3,5.88,1.388],[35.9,6.93,1.379],[35.0,7.6,1.371],[34.1,6.8,1.363],[33.7,9.52,1.355],[33.5,9.76,1.347],[33.8,7.57,1.341],[39.5,-5.12,1.337],[46.1,-14.63,1.335],[40.7,2.45,1.331],[37.6,7.61,1.327],[39.4,3.67,1.323],[38.3,1.76,1.318],[37.6,3.32,1.315],[39.3,1.84,1.315],[38.9,3.09,1.316],[38.9,5.63,1.317],[38.8,3.7,1.322],[39.1,3.73,1.327],[44.7,-2.88,1.329],[42.1,8.26,1.331],[40.0,0.7,1.349],[43.7,-2.93,1.37],[43.6,0.1,1.372],[45.1,1.28,1.365]],"NLD":[[43.2,4.23,15.864],[44.1,2.33,15.987],[44.8,0.25,16.105],[45.8,0.1,16.193],[44.7,2.01,16.258],[43.4,2.03,16.306],[44.0,3.54,16.334],[43.3,3.88,16.358],[44.3,2.13,16.405],[48.4,-3.67,16.486],[48.9,1.32,16.575],[47.8,1.78,16.656],[47.6,-0.98,16.73],[47.5,-0.03,16.78],[46.7,1.61,16.829],[45.2,2.12,16.901],[43.9,2.42,16.979],[42.7,2.78,17.082],[42.4,2.26,17.181],[42.1,2.3,17.282],[47.8,-3.88,17.408],[45.9,6.28,17.475],[43.3,5.01,17.591],[44.0,-0.6,17.811],[44.6,1.07,17.943],[45.2,1.56,18.044]],"SWE":[[52.2,4.63,8.883],[51.7,1.36,8.909],[52.7,2.28,8.941],[53.0,1.88,8.976],[51.7,4.18,9.011],[51.2,2.79,9.048],[50.1,4.68,9.113],[48.5,3.23,9.183],[49.4,-0.92,9.256],[51.7,-4.26,9.341],[49.7,5.75,9.416],[49.1,3.16,9.483],[50.2,-0.41,9.556],[51.4,1.14,9.645],[50.7,2.3,9.747],[49.4,4.39,9.851],[49.5,2.13,9.995],[49.2,1.88,10.12],[49.8,1.77,10.23],[48.8,2.61,10.328],[52.0,-1.93,10.379],[49.3,5.23,10.452],[48.3,1.25,10.522],[48.9,-0.2,10.552],[49.2,1.99,10.588],[48.9,1.4,10.676]],"NZL":[[38.2,4.21,3.86],[37.2,2.52,3.887],[36.7,4.71,3.951],[36.6,4.42,4.028],[36.1,4.84,4.089],[37.1,3.21,4.136],[37.8,2.81,4.185],[37.0,3.49,4.226],[38.4,-0.16,4.262],[40.3,-1.06,4.305],[42.9,1.74,4.353],[42.3,1.7,4.386],[39.6,2.54,4.411],[38.5,2.13,4.447],[37.6,3.79,4.52],[37.2,3.65,4.613],[36.4,3.95,4.717],[35.6,3.29,4.815],[36.1,3.34,4.901],[38.8,2.99,4.977],[41.9,-1.23,5.068],[41.8,5.52,5.084],[41.7,2.67,5.09],[41.0,2.21,5.199],[41.7,-0.31,5.29],[41.5,0.29,5.323]],"FIN":[[46.9,5.75,5.171],[46.2,2.64,5.181],[47.5,1.69,5.195],[48.3,2.01,5.206],[48.2,4.0,5.22],[49.2,2.78,5.237],[48.3,4.02,5.256],[46.7,5.31,5.277],[47.9,0.78,5.3],[54.1,-8.08,5.326],[54.0,3.17,5.351],[53.8,2.39,5.375],[55.7,-1.52,5.401],[57.1,-0.98,5.427],[57.6,-0.48,5.451],[55.7,0.47,5.472],[55.1,2.57,5.487],[52.9,3.3,5.503],[52.7,1.19,5.513],[52.6,1.35,5.518],[56.5,-2.49,5.525],[55.2,2.68,5.534],[52.7,0.58,5.548],[56.0,-1.22,5.564],[57.8,0.99,5.604],[57.5,0.84,5.607]],"CAN":[[40.6,5.14,30.647],[41.1,1.88,30.971],[40.4,3.0,31.308],[40.3,1.81,31.602],[39.1,3.09,31.899],[38.5,3.21,32.203],[38.7,2.64,32.529],[38.5,2.05,32.849],[38.8,0.99,33.199],[43.4,-2.92,33.582],[43.1,3.09,33.959],[41.6,3.14,34.299],[40.9,1.76,34.664],[40.0,2.33,35.032],[38.4,2.87,35.389],[40.0,0.65,35.676],[40.8,1.04,36.053],[40.5,3.03,36.494],[40.7,2.74,37.009],[40.6,1.91,37.555],[52.4,-5.04,37.998],[45.5,5.95,38.225],[40.4,4.7,38.873],[41.8,1.95,39.936],[44.3,2.05,41.118],[44.0,1.85,41.602]],"LTU":[[38.7,3.34,3.5],[36.5,6.64,3.471],[34.4,6.54,3.443],[32.8,10.53,3.415],[33.9,6.31,3.377],[34.1,8.18,3.323],[34.4,7.31,3.27],[35.3,11.1,3.231],[38.2,2.19,3.198],[44.8,-14.51,3.163],[43.0,0.28,3.097],[40.1,6.33,3.028],[36.6,4.38,2.989],[35.7,4.08,2.961],[35.0,3.77,2.937],[35.2,2.85,2.911],[34.5,2.61,2.877],[33.4,4.7,2.843],[33.8,4.83,2.819],[34.6,4.72,2.811],[42.4,0.05,2.81],[37.4,6.38,2.808],[36.6,2.44,2.832],[37.2,0.83,2.872],[39.4,2.98,2.888],[41.2,2.92,2.891]],"ISL":[[44.3,4.91,0.279],[47.0,3.84,0.283],[45.0,0.54,0.287],[47.3,2.28,0.288],[46.2,7.62,0.291],[44.2,7.03,0.294],[44.3,5.67,0.3],[44.2,8.74,0.308],[62.8,1.7,0.315],[53.4,-8.32,0.319],[48.2,-2.22,0.318],[50.0,1.38,0.312],[47.2,1.17,0.313],[45.6,3.6,0.316],[45.3,1.91,0.32],[43.0,3.77,0.323],[45.8,6.22,0.326],[43.8,3.48,0.333],[43.4,4.66,0.342],[43.0,1.14,0.349],[50.4,-6.65,0.354],[48.7,5.18,0.358],[46.2,8.86,0.365],[45.3,5.21,0.375],[47.1,-0.9,0.384],[45.7,1.09,0.389]],"CHL":[[22.9,4.97,15.366],[23.2,3.15,15.544],[23.2,3.2,15.716],[22.2,4.72,15.882],[20.8,6.67,16.042],[20.2,5.84,16.198],[18.7,6.05,16.357],[19.3,5.17,16.517],[21.8,3.79,16.682],[25.0,-1.12,16.855],[23.5,5.85,17.03],[22.9,6.22,17.205],[23.1,6.16,17.381],[23.1,3.31,17.56],[23.9,1.79,17.749],[25.0,2.15,17.955],[25.4,1.75,18.191],[25.5,1.36,18.461],[25.6,3.99,18.754],[26.5,0.64,19.04],[29.1,-6.14,19.236],[33.6,11.34,19.392],[26.7,2.06,19.582],[27.4,0.68,19.756],[26.8,2.81,19.904],[26.2,2.46,20.037]],"CYP":[[35.0,5.96,0.69],[35.7,3.95,0.698],[37.4,3.72,0.706],[40.4,2.62,0.714],[38.6,5.03,0.723],[39.7,4.86,0.733],[39.1,4.71,0.744],[37.6,5.1,0.758],[38.2,3.65,0.776],[41.9,-2.01,0.797],[41.7,2.28,0.819],[42.1,0.42,0.84],[41.9,-3.45,0.862],[42.1,-6.59,0.863],[52.1,-1.77,0.86],[43.0,3.42,0.861],[39.6,6.57,0.864],[38.4,5.75,0.87],[44.3,6.27,0.879],[40.3,5.88,0.89],[45.9,-3.22,0.902],[42.7,11.39,0.914],[37.7,8.74,0.93],[40.6,3.62,0.949],[38.3,3.94,0.966],[40.2,3.77,0.983]],"KOR":[[null,9.2,47.008],[null,4.73,47.37],[null,7.74,47.645],[null,3.08,47.892],[null,5.18,48.083],[null,4.36,48.185],[null,5.25,48.438],[null,5.84,48.684],[null,3.0,49.055],[null,0.82,49.308],[null,6.98,49.554],[null,3.69,49.937],[30.8,2.55,50.2],[29.5,3.29,50.429],[29.5,3.21,50.747],[29.6,2.92,51.015],[28.6,3.17,51.218],[29.1,3.43,51.362],[28.6,3.18,51.585],[31.3,2.31,51.765],[34.9,-0.7,51.836],[34.7,4.7,51.77],[36.1,2.91,51.673],[35.1,1.48,51.713],[34.6,2.19,51.751],[35.9,1.14,51.685]],"CZE":[[40.6,4.01,10.278],[43.1,2.92,10.232],[44.4,1.51,10.201],[49.0,3.3,10.193],[42.2,4.74,10.195],[42.3,6.38,10.199],[41.5,6.62,10.224],[40.5,5.49,10.254],[40.9,2.61,10.343],[44.5,-4.8,10.426],[43.2,2.71,10.462],[42.8,1.77,10.487],[44.4,-0.77,10.505],[42.4,-0.04,10.516],[42.3,2.25,10.512],[41.7,4.96,10.538],[39.4,2.58,10.579],[38.5,5.17,10.61],[40.1,2.83,10.65],[40.4,3.57,10.694],[46.3,-5.3,10.702],[45.0,4.03,10.517],[43.2,2.85,10.828],[44.0,0.05,10.851],[43.1,1.31,10.935],[43.1,2.63,10.797]],"MUS":[[21.2,8.19,1.187],[21.5,3.21,1.196],[22.0,1.63,1.205],[22.2,5.98,1.213],[21.9,4.3,1.221],[21.8,1.45,1.228],[20.7,5.57,1.234],[20.4,5.76,1.24],[22.4,5.46,1.244],[24.5,3.36,1.247],[23.2,4.4,1.25],[23.0,4.15,1.252],[21.9,3.51,1.252],[23.4,3.4,1.254],[22.5,3.86,1.255],[23.7,3.72,1.256],[23.3,3.89,1.256],[23.6,3.95,1.257],[23.9,4.12,1.257],[30.2,2.86,1.257],[32.1,-14.2,1.256],[28.3,3.34,1.256],[27.6,8.34,1.251],[28.5,4.7,1.248],[32.7,4.95,1.245],[30.7,3.15,1.243]],"USA":[[31.7,4.08,282.296],[32.8,0.96,285.216],[33.7,1.7,288.019],[34.0,2.8,290.733],[33.7,3.85,293.389],[33.9,3.48,296.115],[33.7,2.79,298.93],[34.6,2.0,301.903],[37.1,0.11,304.718],[41.4,-2.58,307.374],[39.8,2.69,309.737],[38.8,1.56,311.944],[37.2,2.29,314.167],[35.8,2.12,316.331],[35.3,2.52,318.619],[35.0,2.95,320.926],[35.3,1.82,323.221],[35.2,2.46,325.28],[35.3,2.97,327.023],[35.8,2.58,328.547],[44.7,-2.08,331.307],[43.2,6.27,332.452],[36.8,2.43,334.252],[37.5,2.92,336.962],[37.6,2.95,339.989],[37.6,2.34,341.89]],"ARE":[[21.8,12.32,3.169],[25.2,1.4,3.346],[21.3,2.43,3.546],[20.1,8.8,3.866],[17.7,9.57,4.23],[15.7,4.86,4.585],[15.6,9.84,4.91],[17.7,3.18,5.595],[22.0,3.19,6.498],[35.0,-5.24,6.774],[30.4,7.93,6.965],[29.6,6.74,7.244],[27.8,4.68,7.539],[28.9,4.92,7.847],[31.4,4.63,8.272],[26.4,7.09,8.738],[31.7,5.66,9.132],[27.2,-1.06,9.315],[25.9,1.54,9.379],[27.4,1.27,9.513],[30.5,-8.69,9.289],[25.9,4.55,9.861],[22.7,7.51,10.289],[22.7,4.3,10.679],[20.3,6.56,11.294],[21.8,6.23,11.346]],"DEU":[[48.1,2.88,81.457],[47.7,1.63,81.518],[48.2,-0.23,81.579],[48.5,-0.54,81.549],[47.0,1.17,81.457],[46.9,0.89,81.337],[45.3,3.86,81.174],[43.5,2.89,80.993],[44.4,0.88,80.765],[48.3,-5.55,80.484],[48.1,4.14,80.285],[45.3,3.77,80.276],[45.1,0.51,80.386],[45.1,0.46,80.518],[44.4,2.24,80.759],[44.4,1.77,81.347],[44.6,2.29,81.867],[44.4,2.89,82.038],[44.4,1.25,82.157],[45.3,1.08,82.203],[50.7,-4.03,82.126],[50.3,3.96,81.995],[48.3,1.87,82.529],[47.7,-1.02,83.287],[49.0,0.01,83.517],[50.1,0.23,83.513]],"LVA":[[37.0,5.84,2.382],[35.0,6.46,2.353],[35.4,7.67,2.321],[34.4,8.43,2.299],[34.8,8.72,2.277],[35.8,11.62,2.25],[35.5,12.82,2.228],[34.8,10.41,2.209],[38.2,-3.39,2.192],[43.6,-16.04,2.163],[43.6,-3.66,2.121],[41.2,3.04,2.075],[38.6,7.3,2.045],[38.7,2.1,2.024],[39.2,2.1,2.001],[38.7,3.78,1.986],[37.4,2.55,1.969],[37.8,3.4,1.95],[39.4,4.31,1.934],[39.0,0.68,1.92],[42.6,-3.47,1.908],[44.6,6.94,1.893],[43.6,1.91,1.876],[42.9,-0.94,1.895],[44.0,-0.04,1.879],[45.4,2.14,1.861]],"CPV":[[36.7,7.27,0.414],[24.2,6.14,0.422],[28.5,5.3,0.43],[23.4,7.5,0.438],[26.3,4.93,0.445],[26.2,5.81,0.451],[28.4,9.12,0.457],[27.1,15.2,0.463],[27.6,7.04,0.468],[30.6,-1.5,0.473],[35.7,1.84,0.478],[30.3,3.92,0.481],[31.6,1.08,0.483],[30.9,0.63,0.486],[27.8,0.7,0.489],[28.7,0.94,0.491],[26.6,4.28,0.493],[28.0,4.55,0.496],[27.5,3.71,0.498],[27.5,6.95,0.5],[34.5,-20.8,0.502],[30.8,7.03,0.504],[26.6,15.84,0.507],[25.7,4.79,0.509],[26.2,6.99,0.512],[27.2,6.3,0.514]],"PRT":[[42.8,3.82,10.29],[44.1,1.94,10.363],[44.2,0.77,10.42],[45.3,-0.93,10.459],[46.0,1.79,10.484],[46.7,0.78,10.503],[45.2,1.62,10.522],[44.6,2.51,10.543],[45.5,0.32,10.558],[50.3,-3.12,10.568],[51.9,1.74,10.573],[50.0,-1.71,10.575],[48.8,-4.05,10.531],[50.0,-0.98,10.474],[51.7,0.74,10.42],[48.2,1.59,10.382],[44.9,2.0,10.357],[45.5,3.31,10.34],[43.3,2.95,10.335],[42.5,2.75,10.354],[49.1,-8.21,10.385],[47.3,5.56,10.408],[43.9,6.99,10.469],[42.0,3.1,10.578],[42.4,2.21,10.695],[42.7,1.86,10.804]],"BRB":[[19.7,4.45,0.27],[20.7,-2.37,0.271],[29.1,0.79,0.271],[27.7,2.17,0.272],[26.2,1.41,0.273],[26.4,3.96,0.274],[25.0,5.67,0.275],[26.1,2.25,0.276],[27.1,0.7,0.277],[27.8,-4.83,0.278],[28.0,-2.24,0.28],[26.5,-0.07,0.281],[28.9,-2.86,0.282],[29.1,0.2,0.283],[27.4,0.81,0.283],[29.2,-0.77,0.284],[28.6,1.42,0.285],[28.0,0.66,0.286],[25.0,-0.25,0.286],[22.2,0.24,0.287],[30.6,-17.41,0.288],[27.1,8.02,0.289],[26.9,15.95,0.289],[26.5,1.81,0.29],[28.1,3.37,0.291],[27.1,2.69,0.292]],"GBR":[[33.9,4.55,58.886],[34.6,2.39,59.113],[36.0,1.71,59.366],[37.2,3.2,59.637],[38.0,2.35,59.95],[38.4,2.75,60.413],[38.3,2.21,60.827],[38.5,2.99,61.319],[40.7,0.02,61.824],[44.3,-4.52,62.261],[44.5,2.45,62.76],[43.3,1.05,63.285],[43.3,1.65,63.711],[41.5,1.92,64.138],[40.8,3.2,64.619],[40.1,2.17,65.087],[39.3,2.22,65.606],[38.7,3.31,65.964],[38.3,1.64,66.287],[38.1,1.39,66.628],[49.1,-10.05,66.74],[44.7,8.52,66.978],[43.1,5.02,67.636],[44.0,0.44,68.526],[43.4,1.11,69.281],[43.5,1.21,69.487]],"JPN":[[35.4,2.98,126.831],[34.7,0.28,127.132],[34.9,0.09,127.4],[34.6,1.38,127.634],[33.3,2.11,127.734],[33.2,1.85,127.752],[32.7,1.55,127.746],[32.8,1.73,127.757],[33.7,-1.17,127.692],[38.3,-5.94,127.551],[37.4,4.14,127.594],[38.4,-0.2,127.831],[38.4,1.65,127.552],[38.4,2.0,127.333],[37.8,0.91,127.12],[36.6,1.8,126.978],[36.5,0.7,126.96],[35.9,1.62,126.746],[36.0,0.83,126.495],[36.4,-0.31,126.221],[43.6,-4.28,125.849],[41.3,3.59,125.492],[40.2,1.24,125.063],[37.7,0.9,124.482],[37.2,0.07,123.89],[37.0,1.16,123.291]],"QAT":[[29.8,6.95,0.594],[32.1,4.5,0.612],[31.6,6.87,0.63],[28.5,3.99,0.66],[29.9,19.23,0.72],[29.0,7.79,0.821],[29.5,28.08,0.968],[29.5,18.19,1.152],[23.5,17.49,1.554],[36.4,13.06,1.639],[32.0,17.75,1.715],[28.5,11.3,1.733],[31.0,4.73,1.833],[28.3,5.56,2.004],[32.3,5.33,2.216],[38.6,4.75,2.438],[40.1,3.06,2.618],[34.7,-1.5,2.725],[28.9,1.24,2.76],[32.5,0.69,2.799],[34.7,-2.74,2.834],[29.4,1.68,2.748],[24.3,4.22,2.932],[26.7,1.49,3.063],[26.1,2.95,3.143],[27.8,1.81,3.175]],"URY":[[26.6,-1.93,3.349],[27.8,-3.84,3.351],[27.6,-7.73,3.347],[27.7,0.81,3.338],[26.6,5.0,3.341],[26.3,7.46,3.352],[26.8,4.1,3.358],[26.8,6.54,3.359],[26.3,7.18,3.363],[27.2,4.24,3.378],[27.4,7.8,3.397],[26.3,5.16,3.413],[27.7,3.54,3.428],[28.8,4.64,3.442],[29.1,3.24,3.457],[28.4,0.37,3.473],[29.7,1.69,3.486],[29.7,1.74,3.497],[30.3,0.17,3.504],[30.6,0.93,3.508],[32.8,-7.36,3.51],[30.2,5.84,3.508],[29.7,4.61,3.501],[30.1,0.76,3.496],[30.6,3.33,3.492],[31.5,1.78,3.486]],"AUT":[[50.9,3.19,8.012],[51.8,1.32,8.042],[51.6,1.48,8.082],[51.8,1.14,8.118],[54.3,2.56,8.169],[51.7,2.32,8.225],[50.9,3.27,8.268],[49.7,3.77,8.295],[50.4,1.45,8.322],[54.6,-3.59,8.341],[53.4,1.81,8.361],[51.3,2.93,8.389],[51.8,0.63,8.426],[52.4,-0.25,8.477],[52.4,0.76,8.544],[51.2,1.3,8.63],[50.6,2.12,8.74],[49.8,2.27,8.815],[49.2,2.48,8.885],[49.1,1.75,8.859],[57.3,-6.32,8.901],[56.0,4.92,8.932],[53.0,5.33,8.978],[52.3,-0.79,9.105],[55.3,-0.66,9.159],[55.1,0.85,9.182]]}};
+
+const GM_REGIONS = [
+  { name: "Europe", light: "#2563eb", dark: "#60a5fa" },
+  { name: "Asia-Pacific", light: "#e11d48", dark: "#fb7185" },
+  { name: "Americas", light: "#059669", dark: "#34d399" },
+  { name: "Middle East / North Africa", light: "#9333ea", dark: "#c084fc" },
+  { name: "Sub-Saharan Africa", light: "#d97706", dark: "#fbbf24" },
+];
+
+const gm = {
+  mode: "rolling5", // rolling5 | annual | period
+  colorBy: "region", // region | tier
+  yearPos: 25, // 0..25 corresponding to 2000..2025
+  playing: false,
+  speed: 1,
+  showTrails: true,
+  pinned: new Set(["AUT"]),
+  hiddenRegions: new Set(),
+  hoverIso: null,
+  lastPts: [],
+  rafId: null,
+  lastTs: null,
+  bounds: { xMin: 8, xMax: 66, yMin: -4, yMax: 12 },
+};
+
+const COUNTRY_BY_ISO = Object.fromEntries(COUNTRIES.map((c) => [c.iso3, c]));
+
+// Precompute 5-year rolling & 2000-2025 period summaries per country
+const GM_CACHE = {};
+(function buildGmCache() {
+  const yrs = GAPMINDER_DATA.years;
+  COUNTRIES.forEach((c) => {
+    const raw = GAPMINDER_DATA.series[c.iso3] || [];
+    const rolling5 = yrs.map((_, i) => {
+      const start = Math.max(0, i - 4);
+      let es = 0, ec = 0, gs = 0, gc = 0;
+      for (let j = start; j <= i; j++) {
+        const row = raw[j];
+        if (!row) continue;
+        if (row[0] != null) { es += row[0]; ec++; }
+        if (row[1] != null) { gs += row[1]; gc++; }
+      }
+      const pop = raw[i] && raw[i][2] != null ? raw[i][2] : c.population / 1e6;
+      if (raw[i] == null || raw[i][0] == null || ec === 0 || gc === 0) return [null, null, pop];
+      return [es / ec, gs / gc, pop];
+    });
+    let esAll = 0, ecAll = 0, gsAll = 0, gcAll = 0;
+    raw.forEach((row) => {
+      if (row[0] != null) { esAll += row[0]; ecAll++; }
+      if (row[1] != null) { gsAll += row[1]; gcAll++; }
+    });
+    const periodAvg = [
+      ecAll ? esAll / ecAll : null,
+      gcAll ? gsAll / gcAll : null,
+      c.population / 1e6,
+    ];
+    GM_CACHE[c.iso3] = { raw, rolling5, periodAvg };
+  });
+})();
+
+function gmRegionColor(region, dark) {
+  const r = GM_REGIONS.find((x) => x.name === region);
+  return r ? (dark ? r.dark : r.light) : (dark ? "#a1a1aa" : "#71717a");
+}
+
+function gmBubbleColor(c, expVal, dark) {
+  return gm.colorBy === "region" ? gmRegionColor(c.region, dark) : stateColor(expVal, dark);
+}
+
+function gmPointAt(iso, pos) {
+  const entry = GM_CACHE[iso];
+  if (!entry) return null;
+  if (gm.mode === "period") {
+    const [x, y, pop] = entry.periodAvg;
+    if (x == null || y == null) return null;
+    return { x, y, pop, annualGr: y, annualExp: x };
+  }
+  const series = gm.mode === "rolling5" ? entry.rolling5 : entry.raw;
+  const i0 = Math.max(0, Math.min(25, Math.floor(pos)));
+  const i1 = Math.max(0, Math.min(25, Math.ceil(pos)));
+  const t = pos - i0;
+  const a = series[i0];
+  const b = series[i1];
+  if (!a || a[0] == null || a[1] == null) return null;
+  if (!b || b[0] == null || b[1] == null || i0 === i1) {
+    const rawA = entry.raw[i0];
+    return { x: a[0], y: a[1], pop: a[2], annualExp: rawA ? rawA[0] : a[0], annualGr: rawA ? rawA[1] : a[1] };
+  }
+  const rawA = entry.raw[i0];
+  const rawB = entry.raw[i1];
+  const annExp = (rawA && rawA[0] != null && rawB && rawB[0] != null) ? rawA[0] + (rawB[0] - rawA[0]) * t : a[0];
+  const annGr = (rawA && rawA[1] != null && rawB && rawB[1] != null) ? rawA[1] + (rawB[1] - rawA[1]) * t : a[1];
+  return {
+    x: a[0] + (b[0] - a[0]) * t,
+    y: a[1] + (b[1] - a[1]) * t,
+    pop: a[2] + (b[2] - a[2]) * t,
+    annualExp: annExp,
+    annualGr: annGr,
+  };
+}
+
+function gmActiveCountries() {
+  return COUNTRIES.filter((c) => {
+    if (state.region !== "all" && c.region !== state.region) return false;
+    if (gm.hiddenRegions.has(c.region)) return false;
+    return true;
+  });
+}
+
+function computeOLS(pts) {
+  const n = pts.length;
+  if (n < 3) return null;
+  let sx = 0, sy = 0;
+  for (let i = 0; i < n; i++) { sx += pts[i].x; sy += pts[i].y; }
+  const mx = sx / n, my = sy / n;
+  let sxx = 0, syy = 0, sxy = 0;
+  for (let i = 0; i < n; i++) {
+    const dx = pts[i].x - mx, dy = pts[i].y - my;
+    sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+  }
+  if (sxx === 0 || syy === 0) return null;
+  const slope = sxy / sxx;
+  const intercept = my - slope * mx;
+  const r = sxy / Math.sqrt(sxx * syy);
+  return { n, slope, intercept, r, r2: r * r, mx, my };
+}
+
+function renderGmLegend() {
+  const el = document.getElementById("gmLegend");
+  const dark = isDark();
+  if (gm.colorBy === "region") {
+    el.innerHTML = GM_REGIONS.map((r) => {
+      const col = dark ? r.dark : r.light;
+      const dim = gm.hiddenRegions.has(r.name) || (state.region !== "all" && state.region !== r.name);
+      return `<button type="button" class="gm-chip${dim ? " dim" : ""}" data-gm-region="${r.name}" title="Click to toggle ${r.name}">
+        <span class="dot" style="background:${col}"></span>${r.name}
+      </button>`;
+    }).join("") + `<span class="legend-item" style="margin-left:auto;color:var(--muted-fg);font-size:0.76rem"><span style="display:inline-block;width:16px;border-top:2px dashed var(--accent);vertical-align:middle;margin-right:5px"></span>OLS trendline · Bubble area ∝ population</span>`;
+  } else {
+    const tiers = [
+      ["Lean (< 25%)", dark ? "#34d399" : "#059669"],
+      ["Moderate (25–35%)", dark ? "#2dd4bf" : "#0d9488"],
+      ["Substantial (35–45%)", dark ? "#fbbf24" : "#d97706"],
+      ["Large (≥ 45%)", dark ? "#fb923c" : "#ea580c"],
+    ];
+    el.innerHTML = tiers.map(([lbl, col]) => `<span class="legend-item"><span class="swatch" style="background:${col}"></span>${lbl}</span>`).join("") +
+      `<span class="legend-item" style="margin-left:auto;color:var(--muted-fg);font-size:0.76rem"><span style="display:inline-block;width:16px;border-top:2px dashed var(--accent);vertical-align:middle;margin-right:5px"></span>OLS trendline · Bubble area ∝ population</span>`;
+  }
+}
+
+function renderGmPinnedBar() {
+  const el = document.getElementById("gmPinnedList");
+  const pins = Array.from(gm.pinned).map((iso) => COUNTRY_BY_ISO[iso]).filter(Boolean);
+  if (!pins.length) {
+    el.innerHTML = `<span>No trails pinned — click any bubble to trace its 2000–2025 path.</span>`;
+    return;
+  }
+  el.innerHTML = `<span>Traced (${pins.length}):</span>` + pins.map((c) => `
+    <button type="button" class="gm-pin-pill" data-unpin="${c.iso3}" title="Click to remove trail">
+      <img class="flag-sm" style="width:16px;height:11px" src="${flagUrl(c.iso2)}" alt="" onerror="this.style.display='none'">
+      ${c.country} <span style="color:var(--muted-fg)">×</span>
+    </button>
+  `).join("");
+}
+
+function renderGmStats(ols, yearInt) {
+  const el = document.getElementById("gmStats");
+  const dark = isDark();
+  const winLabel = gm.mode === "period"
+    ? "2000–2025 average"
+    : gm.mode === "rolling5"
+      ? `${Math.max(2000, yearInt - 4)}–${yearInt} rolling avg`
+      : `${yearInt} annual`;
+  if (!ols) {
+    el.innerHTML = `<div class="gm-stat"><div class="k">Sample</div><div class="v">—</div><div class="d">Need at least 3 economies</div></div>`;
+    return;
+  }
+  const rCol = ols.r <= -0.35 ? (dark ? "#fb923c" : "#ea580c") : ols.r >= 0.35 ? (dark ? "#34d399" : "#059669") : "var(--fg)";
+  const per10 = ols.slope * 10;
+  const strength = Math.abs(ols.r) >= 0.6 ? "Strong" : Math.abs(ols.r) >= 0.35 ? "Moderate" : Math.abs(ols.r) >= 0.15 ? "Weak" : "Near zero";
+  const dir = ols.r < -0.05 ? "negative" : ols.r > 0.05 ? "positive" : "flat";
+  el.innerHTML = `
+    <div class="gm-stat">
+      <div class="k">Pearson Correlation (r)</div>
+      <div class="v" style="color:${rCol}">${ols.r >= 0 ? "+" : ""}${ols.r.toFixed(2)}</div>
+      <div class="d">${strength} ${dir} correlation</div>
+    </div>
+    <div class="gm-stat">
+      <div class="k">Explained Variance (R²)</div>
+      <div class="v">${(ols.r2 * 100).toFixed(1)}%</div>
+      <div class="d">Linear fit across sample</div>
+    </div>
+    <div class="gm-stat">
+      <div class="k">Slope (per +10% GDP State)</div>
+      <div class="v">${per10 >= 0 ? "+" : ""}${per10.toFixed(2)} pp</div>
+      <div class="d">Real GDP growth change</div>
+    </div>
+    <div class="gm-stat">
+      <div class="k">Window &amp; Sample</div>
+      <div class="v">${ols.n} <span style="font-size:0.82rem;font-weight:500;color:var(--muted-fg)">economies</span></div>
+      <div class="d">${winLabel}</div>
+    </div>
+  `;
+}
+
+function bubbleRadius(popMn) {
+  // Square-root area scaling (Gapminder standard), bounded cleanly for 0.3M to 342M
+  return Math.max(6, Math.min(30, 4.2 + Math.sqrt(Math.max(0.2, popMn)) * 1.38));
+}
+
+function drawGapminder() {
+  const stage = document.getElementById("gmStage");
+  const canvas = document.getElementById("gmCanvas");
+  if (!stage || !canvas) return;
+
+  const rect = stage.getBoundingClientRect();
+  const W = Math.max(300, Math.round(rect.width));
+  const H = Math.max(300, Math.round(rect.height));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+  }
+
+  const ctx = canvas.getContext("2d");
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  const dark = isDark();
+  const bg = dark ? "#0b0b0d" : "#ffffff";
+  const fg = dark ? "#fafafa" : "#18181b";
+  const muted = dark ? "#a1a1aa" : "#71717a";
+  const grid = dark ? "rgba(255,255,255,0.075)" : "rgba(0,0,0,0.065)";
+  const zeroLine = dark ? "rgba(255,255,255,0.26)" : "rgba(0,0,0,0.24)";
+  const accent = dark ? "#fb923c" : "#ea580c";
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const pad = { l: 56, r: 24, t: 24, b: 46 };
+  const pw = W - pad.l - pad.r;
+  const ph = H - pad.t - pad.b;
+
+  const active = gmActiveCountries();
+  const pts = [];
+  active.forEach((c) => {
+    const p = gmPointAt(c.iso3, gm.yearPos);
+    if (!p) return;
+    pts.push({ c, x: p.x, y: p.y, pop: p.pop, annualExp: p.annualExp, annualGr: p.annualGr, r: bubbleRadius(p.pop) });
+  });
+
+  // Compute target Y bounds calmly so shocks/booms fit without jumping wildly
+  let yMinT, yMaxT;
+  if (gm.mode === "period") {
+    yMinT = 0; yMaxT = 8.5;
+  } else if (gm.mode === "rolling5") {
+    const maxY = pts.reduce((m, p) => Math.max(m, p.y), 8);
+    const minY = pts.reduce((m, p) => Math.min(m, p.y), 0);
+    yMinT = Math.min(-1, Math.floor(minY - 1));
+    yMaxT = Math.max(10, Math.ceil(maxY + 1.5));
+  } else {
+    const maxY = pts.reduce((m, p) => Math.max(m, p.y), 10);
+    const minY = pts.reduce((m, p) => Math.min(m, p.y), -6);
+    yMinT = Math.min(-10, Math.floor((minY - 2) / 2) * 2);
+    yMaxT = Math.max(14, Math.ceil((maxY + 2) / 2) * 2);
+  }
+  // Smooth bounds when animating
+  if (gm.playing) {
+    gm.bounds.yMin += (yMinT - gm.bounds.yMin) * 0.16;
+    gm.bounds.yMax += (yMaxT - gm.bounds.yMax) * 0.16;
+  } else {
+    gm.bounds.yMin = yMinT;
+    gm.bounds.yMax = yMaxT;
+  }
+
+  const xMin = 8, xMax = 66;
+  const yMin = gm.bounds.yMin, yMax = gm.bounds.yMax;
+  const toX = (v) => pad.l + ((v - xMin) / (xMax - xMin)) * pw;
+  const toY = (v) => pad.t + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+  // Gridlines (X: every 10% from 10 to 60)
+  ctx.lineWidth = 1;
+  ctx.font = '500 11px Geist, ui-sans-serif, system-ui, sans-serif';
+  ctx.fillStyle = muted;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  for (let gx = 10; gx <= 60; gx += 10) {
+    const px = toX(gx);
+    ctx.beginPath();
+    ctx.strokeStyle = grid;
+    ctx.moveTo(px, pad.t);
+    ctx.lineTo(px, pad.t + ph);
+    ctx.stroke();
+    ctx.fillText(gx + "%", px, pad.t + ph + 8);
+  }
+
+  // Gridlines (Y: nice step)
+  const ySpan = yMax - yMin;
+  const yStep = ySpan > 24 ? 5 : ySpan > 14 ? 2 : 1;
+  const yStart = Math.ceil(yMin / yStep) * yStep;
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  for (let gy = yStart; gy <= yMax + 0.001; gy += yStep) {
+    const py = toY(gy);
+    if (py < pad.t - 2 || py > pad.t + ph + 2) continue;
+    const isZero = Math.abs(gy) < 1e-6;
+    ctx.beginPath();
+    ctx.strokeStyle = isZero ? zeroLine : grid;
+    ctx.lineWidth = isZero ? 1.4 : 1;
+    ctx.moveTo(pad.l, py);
+    ctx.lineTo(pad.l + pw, py);
+    ctx.stroke();
+    ctx.fillStyle = isZero ? fg : muted;
+    ctx.fillText((gy > 0 ? "+" : "") + gy.toFixed(yStep < 1 ? 1 : 0) + "%", pad.l - 8, py);
+  }
+
+  // Axis titles
+  ctx.fillStyle = muted;
+  ctx.font = '600 12px Geist, ui-sans-serif, system-ui, sans-serif';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "bottom";
+  ctx.fillText("Size of the State — General Government Expenditure (% of GDP)", pad.l + pw / 2, H - 6);
+
+  ctx.save();
+  ctx.translate(15, pad.t + ph / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  const yAxisTitle = gm.mode === "period"
+    ? "Avg Real GDP Growth, 2000–2025 (%)"
+    : gm.mode === "rolling5"
+      ? "5-Year Rolling Avg Real GDP Growth (%)"
+      : "Annual Real GDP Growth (%)";
+  ctx.fillText(yAxisTitle, 0, 0);
+  ctx.restore();
+
+  // Classic Gapminder large background year watermark
+  const yearInt = 2000 + Math.round(gm.yearPos);
+  const wmText = gm.mode === "period" ? "2000–25" : String(yearInt);
+  ctx.save();
+  ctx.font = `800 ${Math.min(126, Math.round(pw * 0.145))}px Geist, ui-sans-serif, system-ui, sans-serif`;
+  ctx.fillStyle = dark ? "rgba(255,255,255,0.055)" : "rgba(24,24,27,0.055)";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "bottom";
+  ctx.fillText(wmText, pad.l + pw - 14, pad.t + ph - 6);
+  ctx.restore();
+
+  // Clip plot area for trendline, trails, and bubbles
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(pad.l, pad.t, pw, ph);
+  ctx.clip();
+
+  // OLS Regression Trendline
+  const ols = computeOLS(pts);
+  if (ols) {
+    const x1 = Math.max(xMin, Math.min(...pts.map((p) => p.x)) - 2);
+    const x2 = Math.min(xMax, Math.max(...pts.map((p) => p.x)) + 2);
+    const y1 = ols.intercept + ols.slope * x1;
+    const y2 = ols.intercept + ols.slope * x2;
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = accent;
+    ctx.globalAlpha = 0.82;
+    ctx.lineWidth = 2;
+    ctx.moveTo(toX(x1), toY(y1));
+    ctx.lineTo(toX(x2), toY(y2));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Trendline equation pill in top-right corner (never collides with bubbles)
+    const sign = ols.slope >= 0 ? "+" : "−";
+    const eq = `OLS: y = ${ols.intercept.toFixed(1)} ${sign} ${Math.abs(ols.slope).toFixed(2)}x   (r = ${ols.r >= 0 ? "+" : ""}${ols.r.toFixed(2)})`;
+    ctx.font = '600 11px Geist, ui-sans-serif, system-ui, sans-serif';
+    ctx.globalAlpha = 0.92;
+    ctx.fillStyle = accent;
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillText(eq, pad.l + pw - 10, pad.t + 8);
+    ctx.restore();
+  }
+
+  // Historical trails for pinned countries (in animated modes)
+  if (gm.showTrails && gm.mode !== "period" && gm.pinned.size > 0) {
+    const maxStep = Math.floor(gm.yearPos);
+    gm.pinned.forEach((iso) => {
+      const c = COUNTRY_BY_ISO[iso];
+      if (!c || (state.region !== "all" && c.region !== state.region) || gm.hiddenRegions.has(c.region)) return;
+      const trailPts = [];
+      for (let i = 0; i <= maxStep; i++) {
+        const p = gmPointAt(iso, i);
+        if (p) trailPts.push({ ...p, yr: 2000 + i });
+      }
+      if (gm.yearPos > maxStep) {
+        const curr = gmPointAt(iso, gm.yearPos);
+        if (curr) trailPts.push({ ...curr, yr: yearInt });
+      }
+      if (trailPts.length < 2) return;
+      const lastP = trailPts[trailPts.length - 1];
+      const col = gmBubbleColor(c, lastP.x, dark);
+
+      ctx.save();
+      ctx.beginPath();
+      trailPts.forEach((tp, idx) => {
+        const px = toX(tp.x), py = toY(tp.y);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = 0.68;
+      ctx.lineWidth = 2.2;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Breadcrumb dots every year + start year label
+      trailPts.forEach((tp, idx) => {
+        if (idx === trailPts.length - 1) return;
+        const frac = idx / Math.max(1, trailPts.length - 1);
+        ctx.beginPath();
+        ctx.arc(toX(tp.x), toY(tp.y), idx === 0 ? 3.2 : 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.25 + frac * 0.55;
+        ctx.fill();
+      });
+      // Start year caption on trail origin
+      ctx.globalAlpha = 0.85;
+      ctx.font = '600 10px Geist, ui-sans-serif, system-ui, sans-serif';
+      ctx.fillStyle = col;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(String(trailPts[0].yr), toX(trailPts[0].x), toY(trailPts[0].y) - 5);
+      ctx.restore();
+    });
+  }
+
+  // Draw bubbles sorted largest-first so small economies stay visible and clickable
+  const drawOrder = pts.map((p) => ({
+    ...p,
+    px: toX(p.x),
+    py: toY(p.y),
+    isPin: gm.pinned.has(p.c.iso3),
+    isSel: p.c.iso3 === state.selectedIso,
+    isHover: p.c.iso3 === gm.hoverIso,
+  })).sort((a, b) => {
+    if (a.isHover !== b.isHover) return a.isHover ? 1 : -1;
+    if (a.isPin !== b.isPin) return a.isPin ? 1 : -1;
+    return b.r - a.r;
+  });
+
+  const hasFocus = gm.pinned.size > 0 && gm.showTrails && gm.mode !== "period";
+
+  drawOrder.forEach((p) => {
+    const col = gmBubbleColor(p.c, p.x, dark);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(p.px, p.py, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.globalAlpha = p.isHover || p.isPin || p.isSel ? 0.94 : (hasFocus ? 0.58 : 0.78);
+    ctx.fill();
+
+    ctx.globalAlpha = 1;
+    if (p.isHover || p.isPin || p.isSel) {
+      ctx.lineWidth = p.isHover ? 2.8 : 2.2;
+      ctx.strokeStyle = dark ? "#ffffff" : "#18181b";
+      ctx.stroke();
+    } else {
+      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = dark ? "rgba(11,11,13,0.8)" : "rgba(255,255,255,0.85)";
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  // Collision-aware country labels
+  const keyLabels = new Set(["AUT", "SGP", "IRL", "FIN", "USA", "CHE", "TWN", "QAT", "DEU", "SWE", "JPN", "CPV", "ARE", "DNK"]);
+  const placed = [];
+  const overlaps = (b) => placed.some((o) => !(b.r < o.l || b.l > o.r || b.b < o.t || b.t > o.b));
+
+  const labelOrder = drawOrder
+    .filter((p) => p.isHover || p.isPin || p.isSel || keyLabels.has(p.c.iso3) || drawOrder.length <= 14)
+    .sort((a, b) => ((b.isHover ? 4 : 0) + (b.isPin ? 2 : 0) + (b.isSel ? 1 : 0)) - ((a.isHover ? 4 : 0) + (a.isPin ? 2 : 0) + (a.isSel ? 1 : 0)));
+
+  ctx.textBaseline = "middle";
+  labelOrder.forEach((p) => {
+    const emph = p.isHover || p.isPin || p.isSel;
+    const txt = p.c.country;
+    ctx.font = (emph ? "700 " : "500 ") + '11px Geist, ui-sans-serif, system-ui, sans-serif';
+    const tw = ctx.measureText(txt).width + 4;
+    const th = 13;
+    const off = p.r + 5;
+    const cands = [
+      { x: p.px + off, y: p.py, align: "left", l: p.px + off, r: p.px + off + tw, t: p.py - th / 2, b: p.py + th / 2 },
+      { x: p.px - off, y: p.py, align: "right", l: p.px - off - tw, r: p.px - off, t: p.py - th / 2, b: p.py + th / 2 },
+      { x: p.px, y: p.py - off - 3, align: "center", l: p.px - tw / 2, r: p.px + tw / 2, t: p.py - off - 3 - th / 2, b: p.py - off - 3 + th / 2 },
+      { x: p.px, y: p.py + off + 4, align: "center", l: p.px - tw / 2, r: p.px + tw / 2, t: p.py + off + 4 - th / 2, b: p.py + off + 4 + th / 2 },
+    ];
+    const fits = (b) => b.l >= pad.l + 2 && b.r <= pad.l + pw - 2 && b.t >= pad.t + 2 && b.b <= pad.t + ph - 2;
+    const box = cands.find((b) => fits(b) && !overlaps(b)) || (emph ? cands[0] : null);
+    if (!box) return;
+    placed.push(box);
+
+    // Subtle text halo for legibility over grid/bubbles
+    ctx.save();
+    ctx.textAlign = box.align;
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = dark ? "rgba(11,11,13,0.85)" : "rgba(255,255,255,0.9)";
+    ctx.strokeText(txt, box.x, box.y);
+    ctx.fillStyle = emph ? accent : fg;
+    ctx.fillText(txt, box.x, box.y);
+    ctx.restore();
+  });
+
+  ctx.restore(); // end clip
+  ctx.restore(); // end dpr scale
+
+  gm.lastPts = drawOrder;
+  renderGmStats(ols, yearInt);
+  document.getElementById("gmYearBadge").textContent = String(yearInt);
+  if (!gm.playing) {
+    document.getElementById("gmYearSlider").value = String(gm.yearPos);
+  }
+}
+
+function gmHitTest(mx, my) {
+  // Reverse order so top-most (smallest / hovered / pinned) wins
+  for (let i = gm.lastPts.length - 1; i >= 0; i--) {
+    const p = gm.lastPts[i];
+    const dx = mx - p.px, dy = my - p.py;
+    if (dx * dx + dy * dy <= (p.r + 4) * (p.r + 4)) return p;
+  }
+  return null;
+}
+
+function updateGmTooltip(hit, mx, my) {
+  const tt = document.getElementById("gmTooltip");
+  const stage = document.getElementById("gmStage");
+  if (!hit) {
+    tt.classList.remove("show");
+    return;
+  }
+  const c = hit.c;
+  const yearInt = 2000 + Math.round(gm.yearPos);
+  const periodLbl = gm.mode === "period"
+    ? "2000–2025 avg"
+    : gm.mode === "rolling5"
+      ? `${Math.max(2000, yearInt - 4)}–${yearInt} avg`
+      : String(yearInt);
+  const pinned = gm.pinned.has(c.iso3);
+
+  tt.innerHTML = `
+    <div class="gm-tt-head">
+      <img class="flag-sm" style="width:20px;height:14px" src="${flagUrl(c.iso2)}" alt="" onerror="this.style.display='none'">
+      <span>${c.country}</span>
+      <span style="margin-left:auto;color:var(--muted-fg);font-weight:600;font-size:0.75rem">#${c.rank}</span>
+    </div>
+    <div class="gm-tt-row"><span>Window</span><b>${periodLbl}</b></div>
+    <div class="gm-tt-row"><span>State Size (% GDP)</span><b>${hit.x.toFixed(1)}%</b></div>
+    <div class="gm-tt-row"><span>Real GDP Growth</span><b>${hit.y >= 0 ? "+" : ""}${hit.y.toFixed(2)}%</b></div>
+    ${gm.mode === "rolling5" ? `<div class="gm-tt-row"><span>${yearInt} Annual Growth</span><b>${hit.annualGr >= 0 ? "+" : ""}${hit.annualGr.toFixed(2)}%</b></div>` : ""}
+    <div class="gm-tt-row"><span>Population</span><b>${hit.pop >= 1 ? hit.pop.toFixed(2) + "M" : Math.round(hit.pop * 1000) + "k"}</b></div>
+    <div class="gm-tt-row"><span>2026 Freedom Index</span><b>${c.overall.toFixed(1)} / 100</b></div>
+    <div class="gm-tt-foot">${pinned ? "Click to remove trail" : "Click to trace 2000–2025 trail"}</div>
+  `;
+  tt.classList.add("show");
+
+  const sw = stage.clientWidth;
+  const sh = stage.clientHeight;
+  const tw = tt.offsetWidth || 225;
+  const th = tt.offsetHeight || 155;
+  const left = mx + 16 + tw > sw - 8 ? Math.max(8, mx - tw - 16) : mx + 16;
+  const top = Math.max(8, Math.min(sh - th - 8, my - th / 2));
+  tt.style.left = left + "px";
+  tt.style.top = top + "px";
+}
+
+function setGmPlaying(play) {
+  gm.playing = play;
+  document.getElementById("gmIconPlay").style.display = play ? "none" : "block";
+  document.getElementById("gmIconPause").style.display = play ? "block" : "none";
+  document.getElementById("gmPlayBtn").setAttribute("aria-label", play ? "Pause animation" : "Play animation");
+  if (play) {
+    if (gm.yearPos >= 24.98) gm.yearPos = 0;
+    gm.lastTs = null;
+    const step = (ts) => {
+      if (!gm.playing) return;
+      if (gm.lastTs != null) {
+        const dt = Math.min(0.1, (ts - gm.lastTs) / 1000);
+        gm.yearPos += dt * 1.8 * gm.speed;
+        if (gm.yearPos >= 25) {
+          gm.yearPos = 25;
+          document.getElementById("gmYearSlider").value = "25";
+          drawGapminder();
+          setGmPlaying(false);
+          return;
+        }
+        document.getElementById("gmYearSlider").value = String(gm.yearPos);
+      }
+      gm.lastTs = ts;
+      drawGapminder();
+      gm.rafId = requestAnimationFrame(step);
+    };
+    gm.rafId = requestAnimationFrame(step);
+  } else if (gm.rafId) {
+    cancelAnimationFrame(gm.rafId);
+    gm.rafId = null;
+  }
+}
+
+function renderGapminderAll() {
+  document.getElementById("gmTransport").classList.toggle("hidden", gm.mode === "period");
+  renderGmLegend();
+  renderGmPinnedBar();
+  drawGapminder();
+}
+
+// Gapminder event wiring
+document.getElementById("gmModeSeg").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-mode]");
+  if (!btn) return;
+  gm.mode = btn.dataset.mode;
+  if (gm.mode === "period" && gm.playing) setGmPlaying(false);
+  document.querySelectorAll("#gmModeSeg button").forEach((b) => b.classList.toggle("active", b === btn));
+  renderGapminderAll();
+});
+
+document.getElementById("gmColorSeg").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-color]");
+  if (!btn) return;
+  gm.colorBy = btn.dataset.color;
+  document.querySelectorAll("#gmColorSeg button").forEach((b) => b.classList.toggle("active", b === btn));
+  renderGapminderAll();
+});
+
+document.getElementById("gmSpeedSeg").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-speed]");
+  if (!btn) return;
+  gm.speed = parseFloat(btn.dataset.speed);
+  document.querySelectorAll("#gmSpeedSeg button").forEach((b) => b.classList.toggle("active", b === btn));
+});
+
+document.getElementById("gmPlayBtn").addEventListener("click", () => setGmPlaying(!gm.playing));
+
+document.getElementById("gmYearSlider").addEventListener("input", (e) => {
+  if (gm.playing) setGmPlaying(false);
+  gm.yearPos = parseFloat(e.target.value);
+  drawGapminder();
+});
+
+document.getElementById("gmTrailsToggle").addEventListener("click", (e) => {
+  gm.showTrails = !gm.showTrails;
+  e.target.textContent = gm.showTrails ? "Trails: On" : "Trails: Off";
+  e.target.classList.toggle("active", gm.showTrails);
+  drawGapminder();
+});
+
+document.getElementById("gmPresetCompare").addEventListener("click", () => {
+  gm.pinned = new Set(["AUT", "SGP", "IRL", "USA"]);
+  gm.showTrails = true;
+  const btn = document.getElementById("gmTrailsToggle");
+  btn.textContent = "Trails: On";
+  btn.classList.add("active");
+  renderGapminderAll();
+});
+
+document.getElementById("gmClearTrails").addEventListener("click", () => {
+  gm.pinned.clear();
+  renderGapminderAll();
+});
+
+document.getElementById("gmLegend").addEventListener("click", (e) => {
+  const chip = e.target.closest("button[data-gm-region]");
+  if (!chip) return;
+  const reg = chip.dataset.gmRegion;
+  if (gm.hiddenRegions.has(reg)) gm.hiddenRegions.delete(reg);
+  else gm.hiddenRegions.add(reg);
+  renderGapminderAll();
+});
+
+document.getElementById("gmPinnedList").addEventListener("click", (e) => {
+  const pill = e.target.closest("button[data-unpin]");
+  if (!pill) return;
+  gm.pinned.delete(pill.dataset.unpin);
+  renderGapminderAll();
+});
+
+(function wireGmCanvas() {
+  const canvas = document.getElementById("gmCanvas");
+  canvas.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const hit = gmHitTest(mx, my);
+    const nextIso = hit ? hit.c.iso3 : null;
+    canvas.style.cursor = hit ? "pointer" : "default";
+    if (nextIso !== gm.hoverIso) {
+      gm.hoverIso = nextIso;
+      drawGapminder();
+    }
+    updateGmTooltip(hit, mx, my);
+  });
+  canvas.addEventListener("mouseleave", () => {
+    if (gm.hoverIso !== null) {
+      gm.hoverIso = null;
+      drawGapminder();
+    }
+    updateGmTooltip(null, 0, 0);
+  });
+  canvas.addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const hit = gmHitTest(e.clientX - rect.left, e.clientY - rect.top);
+    if (!hit) return;
+    const iso = hit.c.iso3;
+    if (gm.pinned.has(iso)) gm.pinned.delete(iso);
+    else gm.pinned.add(iso);
+    state.selectedIso = iso;
+    renderAll();
+  });
+  window.addEventListener("resize", () => drawGapminder());
+})();
+
+// Hook Gapminder into renderAll so region/theme/selection changes stay in sync
+const _origRenderAll = renderAll;
+renderAll = function () {
+  _origRenderAll();
+  renderGapminderAll();
+};
 
 renderAll();
 </script>
