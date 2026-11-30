@@ -828,17 +828,17 @@
     const CHIP_PREFS = {
       cost: {
         astra: { anchor: "xhigh", dx: 0,   dy: -24 },
-        sol:   { anchor: "xhigh", dx: 54,  dy: -6  },
+        sol:   { anchor: "xhigh", dx: 38,  dy: -4  },
         fable: { anchor: "mid",   dx: 0,   dy: -24 },
-        opus:  { anchor: "xhigh", dx: 66,  dy: 2   },
-        neon:  { anchor: "mid",   dx: 54,  dy: 18  }
+        opus:  { anchor: "xhigh", dx: 44,  dy: 2   },
+        neon:  { anchor: "mid",   dx: 40,  dy: 18  }
       },
       time: {
         astra: { anchor: "xhigh", dx: 0,   dy: -24 },
-        sol:   { anchor: "xhigh", dx: 52,  dy: -4  },
+        sol:   { anchor: "xhigh", dx: 38,  dy: -4  },
         fable: { anchor: "mid",   dx: 0,   dy: -24 },
-        opus:  { anchor: "xhigh", dx: 66,  dy: 4   },
-        neon:  { anchor: "xhigh", dx: -44, dy: 24  }
+        opus:  { anchor: "xhigh", dx: 44,  dy: 4   },
+        neon:  { anchor: "xhigh", dx: -26, dy: 24  }
       }
     };
 
@@ -913,6 +913,7 @@
           const allDots = [];
           const allSegments = [];
           const visibleModels = [];
+          const presentEfforts = new Set();
 
           chart.data.datasets.forEach((ds, dsIdx) => {
             if (ds.isPareto) return;
@@ -923,6 +924,7 @@
 
             pts.forEach((ptEl, i) => {
               const eff = ds.data[i].pointRef.effort;
+              presentEfforts.add(eff);
               const r = eff === "xhigh" ? 7.5 : eff === "high" ? 6.5 : 5.5;
               allDots.push({ x: ptEl.x, y: ptEl.y, r });
             });
@@ -954,85 +956,83 @@
             visibleModels.push({ model: ds.modelRef, color, pts, data: ds.data });
           });
 
-          // 2. Draw high / xhigh legend in the bottom-right corner of the graph
-          const legendItems = state.effortMode === "all"
-            ? [
-                { kind: "high", label: "high" },
-                { kind: "xhigh", label: "xhigh" },
-                { kind: "max", label: "max" }
-              ]
-            : [
-                { kind: "high", label: "high" },
-                { kind: "xhigh", label: "xhigh" }
-              ];
+          // 2. Draw effort legend in the bottom-right corner only for effort levels present in plotted entries
+          const legendItems = [
+            { kind: "high", label: "high" },
+            { kind: "xhigh", label: "xhigh" },
+            { kind: "max", label: "max" }
+          ].filter(it => presentEfforts.has(it.kind));
 
-          ctx.save();
-          ctx.font = "600 11px Geist, Inter, system-ui, sans-serif";
-          const itemGap = 14;
-          const iconTextGap = 6;
-          const iconW = 10;
-          const padX = 11;
-          const legendH = 26;
-          let contentW = 0;
-          const measured = legendItems.map((it, idx) => {
-            const tw = ctx.measureText(it.label).width;
-            const w = iconW + iconTextGap + tw;
-            contentW += w + (idx > 0 ? itemGap : 0);
-            return { ...it, tw, w };
-          });
-          const legendW = contentW + padX * 2;
-          const legendRect = {
-            x: chartArea.right - legendW - 8,
-            y: chartArea.bottom - legendH - 8,
-            w: legendW,
-            h: legendH
-          };
+          let legendRect = null;
+          if (legendItems.length > 0) {
+            ctx.save();
+            ctx.font = "600 11px Geist, Inter, system-ui, sans-serif";
+            const itemGap = 14;
+            const iconTextGap = 6;
+            const iconW = 10;
+            const padX = 11;
+            const legendH = 26;
+            let contentW = 0;
+            const measured = legendItems.map((it, idx) => {
+              const tw = ctx.measureText(it.label).width;
+              const w = iconW + iconTextGap + tw;
+              contentW += w + (idx > 0 ? itemGap : 0);
+              return { ...it, tw, w };
+            });
+            const legendW = contentW + padX * 2;
+            legendRect = {
+              x: chartArea.right - legendW - 8,
+              y: chartArea.bottom - legendH - 8,
+              w: legendW,
+              h: legendH
+            };
 
-          ctx.beginPath();
-          ctx.roundRect(legendRect.x, legendRect.y, legendRect.w, legendRect.h, 8);
-          ctx.fillStyle = isDark ? "rgba(21, 21, 26, 0.92)" : "rgba(255, 255, 255, 0.94)";
-          ctx.fill();
-          ctx.lineWidth = 1;
-          ctx.strokeStyle = border;
-          ctx.stroke();
+            ctx.beginPath();
+            ctx.roundRect(legendRect.x, legendRect.y, legendRect.w, legendRect.h, 8);
+            ctx.fillStyle = isDark ? "rgba(21, 21, 26, 0.92)" : "rgba(255, 255, 255, 0.94)";
+            ctx.fill();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = border;
+            ctx.stroke();
 
-          let curX = legendRect.x + padX;
-          const cy = legendRect.y + legendRect.h / 2;
-          for (const it of measured) {
-            const cx = curX + iconW / 2;
-            if (it.kind === "high") {
-              ctx.beginPath();
-              ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
-              ctx.fillStyle = cardBg;
-              ctx.fill();
-              ctx.lineWidth = 2.2;
-              ctx.strokeStyle = fg;
-              ctx.stroke();
-            } else if (it.kind === "xhigh") {
-              ctx.beginPath();
-              ctx.arc(cx, cy, 4.8, 0, Math.PI * 2);
+            let curX = legendRect.x + padX;
+            const cy = legendRect.y + legendRect.h / 2;
+            for (const it of measured) {
+              const cx = curX + iconW / 2;
+              if (it.kind === "high") {
+                ctx.beginPath();
+                ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+                ctx.fillStyle = cardBg;
+                ctx.fill();
+                ctx.lineWidth = 2.2;
+                ctx.strokeStyle = fg;
+                ctx.stroke();
+              } else if (it.kind === "xhigh") {
+                ctx.beginPath();
+                ctx.arc(cx, cy, 4.8, 0, Math.PI * 2);
+                ctx.fillStyle = fg;
+                ctx.fill();
+              } else {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(Math.PI / 4);
+                ctx.beginPath();
+                ctx.rect(-3.5, -3.5, 7, 7);
+                ctx.fillStyle = cardBg;
+                ctx.fill();
+                ctx.lineWidth = 1.8;
+                ctx.strokeStyle = fg;
+                ctx.stroke();
+                ctx.restore();
+              }
               ctx.fillStyle = fg;
-              ctx.fill();
-            } else {
-              ctx.save();
-              ctx.translate(cx, cy);
-              ctx.rotate(Math.PI / 4);
-              ctx.beginPath();
-              ctx.rect(-3.5, -3.5, 7, 7);
-              ctx.fillStyle = cardBg;
-              ctx.fill();
-              ctx.lineWidth = 1.8;
-              ctx.strokeStyle = fg;
-              ctx.stroke();
-              ctx.restore();
+              ctx.textAlign = "left";
+              ctx.textBaseline = "middle";
+              ctx.fillText(it.label, curX + iconW + iconTextGap, cy + 0.5);
+              curX += it.w + itemGap;
             }
-            ctx.fillStyle = fg;
-            ctx.textAlign = "left";
-            ctx.textBaseline = "middle";
-            ctx.fillText(it.label, curX + iconW + iconTextGap, cy + 0.5);
-            curX += it.w + itemGap;
+            ctx.restore();
           }
-          ctx.restore();
 
           // 3. Place one colored model chip per visible model without covering dots, lines, legend, or other chips
           const placedChips = [];
@@ -1050,7 +1050,7 @@
 
             let penalty = 0;
             // Must not overlap bottom-right legend
-            if (rectOverlapsRect(rect, legendRect, 7)) penalty += 5e6;
+            if (legendRect && rectOverlapsRect(rect, legendRect, 7)) penalty += 5e6;
             // Must not overlap any already placed chip
             for (const other of placedChips) {
               if (rectOverlapsRect(rect, other, 6)) penalty += 5e6;
@@ -1088,7 +1088,7 @@
             const { model, color, pts, data } = entry;
             if (!pts.length) continue;
 
-            const label = model.name;
+            const label = model.shortName;
             const tw = ctx.measureText(label).width;
             const chipH = 22;
             const swatchR = 4;
