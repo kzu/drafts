@@ -479,6 +479,134 @@ window.DRAFTS = {
       ]
     },
     {
+      "path": "stunts-benchmark-evolution.html",
+      "title": "Stunts Benchmark Evolution — 1.0.0-alpha to 1.0.0-beta.6",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Evolution of Stunts: 1.0.0-alpha → 1.0.0-beta.6"
+        },
+        {
+          "level": 2,
+          "text": "1. Release Timeline & Compatibility Matrix",
+          "id": "timeline"
+        },
+        {
+          "level": 4,
+          "text": "2020 Alpha Epoch (alpha, alpha.1)"
+        },
+        {
+          "level": 4,
+          "text": "Sep 2026 Public-API Reboot (beta.1 – beta.3)"
+        },
+        {
+          "level": 4,
+          "text": "Nov 2026 Scale & AOT Era (beta.4 – beta.6)"
+        },
+        {
+          "level": 2,
+          "text": "2. Generator Execution & Total Build Time",
+          "id": "build-performance"
+        },
+        {
+          "level": 3,
+          "text": "1,000-Stunt Compatible Subset (beta.1 → beta.6)"
+        },
+        {
+          "level": 3,
+          "text": "Full Acceptance Suite (6,293 Concrete Stunts, alpha → beta.6)"
+        },
+        {
+          "level": 2,
+          "text": "3. Generation Throughput Evolution",
+          "id": "throughput"
+        },
+        {
+          "level": 3,
+          "text": "Stunts Generated / Second (1,000-Stunt Subset)"
+        },
+        {
+          "level": 3,
+          "text": "Source Code Emitted: KB / Second (Subset & Full)"
+        },
+        {
+          "level": 2,
+          "text": "4. Internal Pipeline Breakdown (STUNTS_PROFILE)",
+          "id": "profile-phases"
+        },
+        {
+          "level": 3,
+          "text": "Generator Wall-Clock Phases (Off / Cold / Warm Cache)"
+        },
+        {
+          "level": 3,
+          "text": "Cumulative Per-Processor CPU Time (Full Acceptance, Cache Off)"
+        },
+        {
+          "level": 2,
+          "text": "5. Roslyn Analyzer Execution Time (Stunts.CodeAnalysis)",
+          "id": "analyzers"
+        },
+        {
+          "level": 3,
+          "text": "Total Stunts.CodeAnalysis Time (ms, Full Acceptance)"
+        },
+        {
+          "level": 3,
+          "text": "Per-Analyzer Breakdown (beta.4 → beta.6, Cache Off)"
+        },
+        {
+          "level": 2,
+          "text": "6. Process-Tree CPU Time & Peak Memory Footprint",
+          "id": "resources"
+        },
+        {
+          "level": 3,
+          "text": "Peak Job Memory (MB) — Full vs. Subset"
+        },
+        {
+          "level": 3,
+          "text": "Total Process-Tree CPU Time (User + Kernel Seconds)"
+        },
+        {
+          "level": 2,
+          "text": "7. Generated Source, Output DLL & Cache Footprint",
+          "id": "output-footprint"
+        },
+        {
+          "level": 3,
+          "text": "1,000-Stunt Subset: Generated Source (MB), Output DLL (MB) & Warnings"
+        },
+        {
+          "level": 3,
+          "text": "Full Acceptance (beta.4 → beta.6): Source MB, LOC, DLL MB & Disk Cache"
+        },
+        {
+          "level": 2,
+          "text": "8. NuGet Package Footprint (Stunts.*.nupkg)",
+          "id": "package-size"
+        },
+        {
+          "level": 3,
+          "text": "Compressed .nupkg vs. Uncompressed Size (MB)"
+        },
+        {
+          "level": 3,
+          "text": "Bundled Files & DLL Counts (tools/ vs. analyzers/)"
+        },
+        {
+          "level": 2,
+          "text": "9. Complete Raw Benchmark Data",
+          "id": "raw-data"
+        },
+        {
+          "level": 2,
+          "text": "10. Methodology & Environment",
+          "id": "methodology"
+        }
+      ]
+    },
+    {
       "path": "chebot/comparison.html",
       "title": "CheBot vs CodeAlta vs Claude Cowork",
       "headings": [
