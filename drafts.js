@@ -98,6 +98,11 @@ window.DRAFTS = {
         },
         {
           "level": 2,
+          "text": "Growth vs. Size of the State (2000–2025)",
+          "id": "gmTitle"
+        },
+        {
+          "level": 2,
           "text": "Interactive Country Cards (33)",
           "id": "cardsHeading"
         },
@@ -112,6 +117,10 @@ window.DRAFTS = {
         {
           "level": 3,
           "text": "Population, GDP per Capita & Human Development Index"
+        },
+        {
+          "level": 3,
+          "text": "Growth vs. Size of the State Time Series (2000–2025)"
         }
       ]
     },
