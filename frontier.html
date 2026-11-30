@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Frontier AI Models: Astra, Sol, Fable &amp; Neon — Intelligence vs. Cost &amp; Time</title>
-  <meta name="description" content="Comparison of GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable 5.2, and Gemini 4 Neon at high and xhigh reasoning effort on Artificial Analysis Intelligence Index v5.0.2 vs. cost per task and time per task.">
+  <title>Frontier AI Models: Astra, Sol, Fable, Opus &amp; Neon — Intelligence vs. Cost &amp; Time</title>
+  <meta name="description" content="Comparison of GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable 5.2, Claude Opus 5.5, and Gemini 4 Neon at high and xhigh reasoning effort on Artificial Analysis Intelligence Index v5.0.2 vs. cost per task and time per task.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316a34a'/%3E%3Cpath d='M7 22 L13 15 L19 17 L25 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='22' r='2.3' fill='%23fff'/%3E%3Ccircle cx='13' cy='15' r='2.3' fill='%23fff'/%3E%3Ccircle cx='19' cy='17' r='2.3' fill='%23fff'/%3E%3Ccircle cx='25' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
   <script>
     (function () {
@@ -32,6 +32,7 @@
       --astra: #2563eb;
       --sol: #d97706;
       --fable: #e11d48;
+      --opus: #7c3aed;
       --neon: #16a34a;
       color-scheme: light;
     }
@@ -48,6 +49,7 @@
       --astra: #60a5fa;
       --sol: #fbbf24;
       --fable: #fb7185;
+      --opus: #a78bfa;
       --neon: #22c55e;
       color-scheme: dark;
     }
@@ -329,14 +331,17 @@
     /* KPI Strip */
     .kpis {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
       margin-bottom: 20px;
     }
-    @media (max-width: 1060px) {
+    @media (max-width: 1220px) {
+      .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 780px) {
       .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 520px) {
       .kpis { grid-template-columns: 1fr; }
     }
     .kpi {
@@ -344,23 +349,23 @@
       border: 1px solid var(--border);
       border-top: 3px solid var(--c);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 13px 14px;
       box-shadow: var(--shadow);
     }
     .kpi-head {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      gap: 2px;
       margin-bottom: 10px;
     }
     .kpi-name {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: var(--fg);
       display: flex;
       align-items: center;
       gap: 7px;
+      white-space: nowrap;
     }
     .kpi-name .dot {
       width: 9px;
@@ -370,38 +375,44 @@
       flex: none;
     }
     .kpi-lab {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted-fg);
+      padding-left: 16px;
+      white-space: nowrap;
     }
     .kpi-rows {
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 6px 12px;
-      font-size: 0.84rem;
+      gap: 5px 8px;
+      font-size: 0.82rem;
       align-items: baseline;
     }
     .kpi-label {
       color: var(--muted-fg);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
+      white-space: nowrap;
     }
     .kpi-val {
       text-align: right;
       font-variant-numeric: tabular-nums;
       font-weight: 600;
+      white-space: nowrap;
     }
     .kpi-val .arrow {
       color: var(--muted-fg);
       font-weight: 400;
-      margin: 0 3px;
+      margin: 0 2px;
     }
     .kpi-delta {
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px dashed var(--border);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted-fg);
       display: flex;
       justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
     .kpi-delta strong { color: var(--fg); }
@@ -518,12 +529,12 @@
     <header class="top">
       <div>
         <div class="eyebrow">Artificial Analysis · Intelligence Index v5.0.2</div>
-        <h1>Frontier Model Efficiency: Astra, Sol, Fable &amp; Neon</h1>
+        <h1>Frontier Model Efficiency: Astra, Sol, Fable, Opus &amp; Neon</h1>
         <p class="lead">
           Comparing the latest reasoning releases — <strong>GPT-6.2 Astra</strong>, <strong>GPT-6.2 Sol</strong>,
-          <strong>Claude Fable 5.2</strong>, and <strong>Gemini 4 Neon</strong> — at <strong>high</strong> and <strong>xhigh</strong>
+          <strong>Claude Fable 5.2</strong>, <strong>Claude Opus 5.5</strong>, and <strong>Gemini 4 Neon</strong> — at <strong>high</strong> and <strong>xhigh</strong>
           reasoning effort across intelligence, cost per task, and time per task.
-          Source: <a href="https://artificialanalysis.ai/?models=gpt-6-2-sol-xhigh%2Cgpt-6-2-astra-xhigh%2Cclaude-fable-5-2-xhigh%2Cgemini-4-neon%2Cgemini-4-neon-high%2Cgpt-6-2-sol-high%2Cclaude-fable-5-2-high%2Cgpt-6-2-astra-high&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">artificialanalysis.ai</a> (snapshot Nov 30, 2026).
+          Source: <a href="https://artificialanalysis.ai/?models=gpt-6-2-sol-xhigh%2Cgpt-6-2-astra-xhigh%2Cclaude-fable-5-2-xhigh%2Cclaude-opus-5-5-xhigh%2Cgemini-4-neon%2Cgemini-4-neon-high%2Cgpt-6-2-sol-high%2Cclaude-fable-5-2-high%2Cclaude-opus-5-5-high%2Cgpt-6-2-astra-high&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">artificialanalysis.ai</a> (snapshot Nov 30, 2026).
         </p>
       </div>
       <div class="top-tools">
@@ -636,10 +647,10 @@
 
     <footer>
       <div>
-        Data extracted from <a href="https://artificialanalysis.ai/?models=gpt-6-2-sol-xhigh%2Cgpt-6-2-astra-xhigh%2Cclaude-fable-5-2-xhigh%2Cgemini-4-neon%2Cgemini-4-neon-high%2Cgpt-6-2-sol-high%2Cclaude-fable-5-2-high%2Cgpt-6-2-astra-high&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">Artificial Analysis</a> on Nov 30, 2026 (Intelligence Index v5.0.2, API Performance Benchmarking v3).
+        Data extracted from <a href="https://artificialanalysis.ai/?models=gpt-6-2-sol-xhigh%2Cgpt-6-2-astra-xhigh%2Cclaude-fable-5-2-xhigh%2Cclaude-opus-5-5-xhigh%2Cgemini-4-neon%2Cgemini-4-neon-high%2Cgpt-6-2-sol-high%2Cclaude-fable-5-2-high%2Cclaude-opus-5-5-high%2Cgpt-6-2-astra-high&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">Artificial Analysis</a> on Nov 30, 2026 (Intelligence Index v5.0.2, API Performance Benchmarking v3).
       </div>
       <div>
-        Gemini 4 Neon's top reasoning tier is <code>xhigh</code> (no <code>max</code> tier), making <code>high</code> &amp; <code>xhigh</code> the shared frontier band across all four models.
+        Gemini 4 Neon's top reasoning tier is <code>xhigh</code> (no <code>max</code> tier), making <code>high</code> &amp; <code>xhigh</code> the shared frontier band across all five models.
       </div>
     </footer>
   </div>
@@ -695,6 +706,22 @@
         ]
       },
       {
+        id: "opus",
+        shortName: "Opus",
+        name: "Claude Opus 5.5",
+        creator: "Anthropic",
+        releaseDate: "2026-09-22",
+        colorVar: "--opus",
+        darkInk: true,
+        points: [
+          { effort: "low",    slug: "claude-opus-5-5-low",    intelligence: 34.75, costTotal: 0.9755,  costInput: 0.5943, costOutput: 0.3813, costReasoning: 0.1373, costAnswer: 0.2439, timeSec: 176.71,  timeMin: 2.95,  tokensOutput: 19060,  tokensReasoning: 6864,   tokensAnswer: 12196, benchmarks: { terminalBench41: 31.3, frontierCode20: 15.8, hleDiamond: 41.7, omniscienceAcc: 63.3, nonHallucination: 33.7, gdpPdf: 25.6, tbScience: 24.3, critPtHard: 36.0, automationBench: 52.9 } },
+          { effort: "medium", slug: "claude-opus-5-5-medium", intelligence: 48.26, costTotal: 2.4511,  costInput: 1.5747, costOutput: 0.8764, costReasoning: 0.4136, costAnswer: 0.4628, timeSec: 414.15,  timeMin: 6.90,  tokensOutput: 43817,  tokensReasoning: 20676,  tokensAnswer: 23140, benchmarks: { terminalBench41: 53.0, frontierCode20: 33.1, hleDiamond: 51.4, omniscienceAcc: 63.9, nonHallucination: 33.1, gdpPdf: 25.6, tbScience: 43.3, critPtHard: 54.0, automationBench: 61.2 } },
+          { effort: "high",   slug: "claude-opus-5-5-high",   intelligence: 51.79, costTotal: 3.4647,  costInput: 2.2631, costOutput: 1.2015, costReasoning: 0.6313, costAnswer: 0.5702, timeSec: 557.99,  timeMin: 9.30,  tokensOutput: 60071,  tokensReasoning: 31561,  tokensAnswer: 28510, benchmarks: { terminalBench41: 56.1, frontierCode20: 35.9, hleDiamond: 55.6, omniscienceAcc: 64.8, nonHallucination: 36.1, gdpPdf: 28.8, tbScience: 49.0, critPtHard: 59.5, automationBench: 63.2 } },
+          { effort: "xhigh",  slug: "claude-opus-5-5-xhigh",  intelligence: 57.52, costTotal: 6.0472,  costInput: 3.9792, costOutput: 2.0680, costReasoning: 1.2754, costAnswer: 0.7927, timeSec: 943.29,  timeMin: 15.72, tokensOutput: 103395, tokensReasoning: 63763,  tokensAnswer: 39632, benchmarks: { terminalBench41: 59.6, frontierCode20: 44.2, hleDiamond: 64.0, omniscienceAcc: 65.5, nonHallucination: 35.0, gdpPdf: 26.6, tbScience: 61.9, critPtHard: 67.5, automationBench: 65.0 } },
+          { effort: "max",    slug: "claude-opus-5-5",        intelligence: 59.12, costTotal: 10.0364, costInput: 6.5700, costOutput: 3.4665, costReasoning: 2.4094, costAnswer: 1.0571, timeSec: 1496.48, timeMin: 24.94, tokensOutput: 173313, tokensReasoning: 120460, tokensAnswer: 52853, benchmarks: { terminalBench41: 59.1, frontierCode20: 46.9, hleDiamond: 67.9, omniscienceAcc: 65.5, nonHallucination: 49.7, gdpPdf: 26.2, tbScience: 59.0, critPtHard: 68.0, automationBench: 69.5 } }
+        ]
+      },
+      {
         id: "neon",
         shortName: "Neon",
         name: "Gemini 4 Neon",
@@ -724,7 +751,7 @@
     ];
 
     const state = {
-      visible: { astra: true, sol: true, fable: true, neon: true },
+      visible: { astra: true, sol: true, fable: true, opus: true, neon: true },
       effortMode: "high-xhigh", // "high-xhigh" | "all"
       costScale: "logarithmic", // "logarithmic" | "linear"
       timeScale: "linear",      // "linear" | "logarithmic"
@@ -779,9 +806,11 @@
     const LABEL_OFFSETS = {
       cost: {
         "sol:high":    { dx: 0,   dy: 20,  align: "center" },
-        "sol:xhigh":   { dx: 12,  dy: -18, align: "left" },
+        "sol:xhigh":   { dx: 12,  dy: -16, align: "left" },
         "astra:high":  { dx: 0,   dy: 20,  align: "center" },
         "astra:xhigh": { dx: 0,   dy: -20, align: "center" },
+        "opus:high":   { dx: 0,   dy: 20,  align: "center" },
+        "opus:xhigh":  { dx: 12,  dy: 6,   align: "left" },
         "neon:high":   { dx: 0,   dy: 20,  align: "center" },
         "neon:xhigh":  { dx: -12, dy: -18, align: "right" },
         "fable:high":  { dx: 0,   dy: 20,  align: "center" },
@@ -792,7 +821,9 @@
         "sol:xhigh":   { dx: 12,  dy: -16, align: "left" },
         "astra:high":  { dx: -12, dy: 4,   align: "right" },
         "astra:xhigh": { dx: 0,   dy: -20, align: "center" },
-        "neon:high":   { dx: 0,   dy: 20,  align: "center" },
+        "opus:high":   { dx: 0,   dy: 20,  align: "center" },
+        "opus:xhigh":  { dx: 12,  dy: 4,   align: "left" },
+        "neon:high":   { dx: -12, dy: 4,   align: "right" },
         "neon:xhigh":  { dx: 0,   dy: 20,  align: "center" },
         "fable:high":  { dx: 0,   dy: -20, align: "center" },
         "fable:xhigh": { dx: -4,  dy: -20, align: "right" }
@@ -1057,9 +1088,9 @@
 
     function yBounds() {
       if (state.effortMode === "high-xhigh") {
-        return { min: 53, max: 64, ticks: [54, 56, 58, 60, 62, 64] };
+        return { min: 50, max: 64, ticks: [50, 52, 54, 56, 58, 60, 62, 64] };
       }
-      return { min: 38, max: 67, ticks: [40, 45, 50, 55, 60, 65] };
+      return { min: 32, max: 67, ticks: [35, 40, 45, 50, 55, 60, 65] };
     }
 
     let costChart = null;
@@ -1205,7 +1236,7 @@
           data: BENCHMARKS.map(b => pt.benchmarks[b.key]),
           backgroundColor: color,
           borderRadius: 4,
-          maxBarThickness: 18
+          maxBarThickness: 15
         };
       });
 
@@ -1294,7 +1325,7 @@
               <span class="kpi-val">${fmtMin(hi.timeMin)}<span class="arrow">→</span>${fmtMin(xh.timeMin)}</span>
             </div>
             <div class="kpi-delta">
-              <span>xhigh gain: <strong>+${dIntel.toFixed(2)} pts</strong></span>
+              <span><strong>+${dIntel.toFixed(2)} pts</strong></span>
               <span>${costMult.toFixed(2)}× $ · ${timeMult.toFixed(2)}× time</span>
             </div>
           </div>
