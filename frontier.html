@@ -1198,7 +1198,7 @@
 
       if (state.showPareto) {
         const paretoPts = computePareto(xKey);
-        if (paretoPts.length >= 2) {
+        if (paretoPts.length) {
           datasets.push({
             label: "Pareto Frontier",
             isPareto: true,
@@ -1206,7 +1206,8 @@
             borderColor: mutedFg,
             borderWidth: 1.5,
             borderDash: [5, 5],
-            pointRadius: 0,
+            showLine: true,
+            pointRadius: paretoPts.length === 1 ? 5 : 0,
             pointHoverRadius: 0,
             fill: false,
             tension: 0,
