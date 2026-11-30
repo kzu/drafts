@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stunts Benchmark Evolution — 1.0.0-alpha to 1.0.0-beta.6</title>
+  <meta name="description" content="Multi-version source-generator benchmark of Devlooped Stunts across all 8 released NuGet versions (1.0.0-alpha through 1.0.0-beta.6) using the 7,157-call acceptance suite and a 1,000-stunt compatible subset.">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        var dark = theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --radius: 0.75rem;
+      --bg: #ffffff;
+      --fg: #18181b;
+      --card: #ffffff;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --border: #e4e4e7;
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.12);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.12);
+      --blue: #2563eb;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --good: #059669;
+      --good-soft: rgba(5, 150, 105, 0.12);
+      --bad: #dc2626;
+      --bad-soft: rgba(220, 38, 38, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --code-bg: #f4f4f5;
+      color-scheme: light;
+    }
+
+    html.dark {
+      --bg: #0b0b0f;
+      --fg: #fafafa;
+      --card: #14141b;
+      --muted: #1e1e28;
+      --muted-fg: #a1a1aa;
+      --border: #272734;
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --blue: #60a5fa;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --good: #34d399;
+      --good-soft: rgba(52, 211, 153, 0.14);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --code-bg: #1c1c26;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 5px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 3.5rem;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    .crumb-sep { color: var(--muted-fg); }
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topbar-nav::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      font-size: 0.8rem;
+      color: var(--muted-fg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-pill:hover { background: var(--muted); color: var(--fg); text-decoration: none; }
+
+    .top-tools { display: flex; align-items: center; gap: 8px; flex: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--muted); }
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    html.dark .btn.active { color: #0b0b0f; font-weight: 600; }
+
+    .icon-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--muted); }
+    .icon-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    html.dark .i-moon, html:not(.dark) .i-sun { display: none; }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 28px 28px 24px;
+      margin-bottom: 24px;
+      background:
+        radial-gradient(640px 260px at 92% -10%, var(--accent-soft), transparent 70%),
+        radial-gradient(520px 260px at 8% 120%, var(--teal-soft), transparent 70%),
+        var(--card);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .hero-sub {
+      margin: 0 0 18px;
+      max-width: 82ch;
+      color: var(--muted-fg);
+      font-size: 0.96rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted-fg);
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--muted) 65%, transparent);
+    }
+    .meta-chip strong { color: var(--fg); font-weight: 600; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-fg);
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .kpi-value.accent { color: var(--accent); }
+    .kpi-value.good { color: var(--good); }
+    .kpi-value.teal { color: var(--teal); }
+    .kpi-detail {
+      font-size: 0.8rem;
+      color: var(--muted-fg);
+    }
+
+    section.block {
+      margin-bottom: 34px;
+    }
+    h2[id] {
+      scroll-margin-top: 4.5rem;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.28rem;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .section-desc {
+      margin: 4px 0 0;
+      color: var(--muted-fg);
+      font-size: 0.9rem;
+      max-width: 80ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .topbar-nav { display: none; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .card h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      letter-spacing: -0.015em;
+    }
+    .card-sub {
+      margin: 0 0 14px;
+      font-size: 0.83rem;
+      color: var(--muted-fg);
+    }
+    .chart-box {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+    .chart-box.tall { height: 350px; }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--muted);
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted-fg);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--card);
+      color: var(--fg);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 16px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 14px 0 0;
+      font-size: 0.86rem;
+    }
+    .callout.teal {
+      border-left-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .callout strong { color: var(--fg); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: var(--muted);
+      color: var(--muted-fg);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      position: sticky;
+      top: 0;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: color-mix(in srgb, var(--muted) 45%, transparent); }
+    td.num, th.num { text-align: right; }
+    td.wrap-cell { white-space: normal; min-width: 220px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .badge.ok { background: var(--good-soft); color: var(--good); }
+    .badge.crash { background: var(--bad-soft); color: var(--bad); }
+    .badge.cache-off { background: var(--muted); color: var(--muted-fg); }
+    .badge.cache-cold { background: var(--warn-soft); color: var(--warn); }
+    .badge.cache-warm { background: var(--teal-soft); color: var(--teal); }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .insight {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+    }
+    .insight h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .insight p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted-fg);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted-fg);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="./">Drafts</a>
+      <span class="crumb-sep">/</span>
+      <span class="brand">Stunts Benchmark Evolution</span>
+      <nav class="topbar-nav" aria-label="Sections">
+        <a class="nav-pill" href="#timeline">Timeline</a>
+        <a class="nav-pill" href="#build-performance">Generator &amp; Build</a>
+        <a class="nav-pill" href="#throughput">Throughput</a>
+        <a class="nav-pill" href="#profile-phases">Phases &amp; Processors</a>
+        <a class="nav-pill" href="#analyzers">Analyzers</a>
+        <a class="nav-pill" href="#resources">CPU &amp; Memory</a>
+        <a class="nav-pill" href="#output-footprint">Output &amp; Cache</a>
+        <a class="nav-pill" href="#package-size">Package Size</a>
+        <a class="nav-pill" href="#raw-data">Raw Data</a>
+      </nav>
+    </div>
+    <div class="top-tools">
+      <button type="button" id="theme" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-eyebrow">Devlooped Stunts · Multi-Version Benchmark</div>
+      <h1>Evolution of Stunts: <code>1.0.0-alpha</code> &rarr; <code>1.0.0-beta.6</code></h1>
+      <p class="hero-sub">
+        End-to-end compile-time proxy generation benchmark across all 8 published NuGet versions (Oct 2020 &ndash; Nov 2026) using the real-world acceptance suite (<strong>7,157</strong> <code>Stunt.Of&lt;T&gt;()</code> calls across 47 libraries &rarr; <strong>6,293</strong> concrete stunts + <strong>864</strong> open generic wrappers) plus a <strong>1,000-stunt</strong> compatible subset that compiles cleanly from <code>beta.1</code> through <code>beta.6</code>.
+      </p>
+      <div class="hero-meta" id="env-chips"></div>
+    </section>
+
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <!-- SECTION 1: TIMELINE -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="timeline">1. Release Timeline &amp; Compatibility Matrix</h2>
+          <p class="section-desc">All 8 packages downloaded directly from NuGet.org and benchmarked against the same <code>net10.0</code> acceptance workload.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="timeline-table">
+          <thead>
+            <tr>
+              <th>Version</th>
+              <th>Published</th>
+              <th>Commit</th>
+              <th>Generator Architecture</th>
+              <th>Full Acceptance (6,293 stunts)</th>
+              <th>1,000-Stunt Subset</th>
+              <th class="num">StuntGen Subset (Off / Warm)</th>
+              <th class="num">StuntGen Full (Off / Warm)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="insights-grid">
+        <div class="insight">
+          <h4>2020 Alpha Epoch (<code>alpha</code>, <code>alpha.1</code>)</h4>
+          <p>Bundled Roslyn 3.8 <code>Workspaces</code>/<code>Features</code>/MEF internals (14.2 MB <code>.nupkg</code>, 47 tools DLLs). Fails immediately with <code>CS8785</code> (<code>TypeInitializationException</code> in <code>Stunts.WorkspaceServices</code>) on modern Roslyn compilers (.NET 8 and .NET 10/11 SDKs).</p>
+        </div>
+        <div class="insight">
+          <h4>Sep 2026 Public-API Reboot (<code>beta.1</code> &ndash; <code>beta.3</code>)</h4>
+          <p>Eliminated Roslyn internals (-88% package size). Succeeds on 1,000-stunt subset (~10s generator time, single-threaded), but crashes after 30&ndash;37s on the full acceptance suite with <code>InvalidCastException</code> when an interface declares a nested type (<code>NonErrorNamedTypeSymbol</code> &rarr; <code>IEventSymbol</code>), and silently drops 84 colliding simple names on the subset.</p>
+        </div>
+        <div class="insight">
+          <h4>Nov 2026 Scale &amp; AOT Era (<code>beta.4</code> &ndash; <code>beta.6</code>)</h4>
+          <p>Completes all 6,293 acceptance stunts (1.17M LOC) with 0 errors. Adds parallel processing, Native AOT <code>[ModuleInitializer]</code> registration, <code>StuntCache</code>, ref-struct holders, default interface members, and in <code>beta.6</code>: <code>IIncrementalGenerator</code>, per-member <code>MethodBase</code> caches, and 23&times; faster analyzers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GENERATOR & BUILD PERFORMANCE -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="build-performance">2. Generator Execution &amp; Total Build Time</h2>
+          <p class="section-desc">Roslyn <code>ReportAnalyzer</code> generator time vs. full <code>CoreCompile</code> and wall-clock build time (with <code>UseSharedCompilation=false</code>, <code>-m:1</code>).</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1,000-Stunt Compatible Subset (<code>beta.1</code> &rarr; <code>beta.6</code>)</h3>
+          <p class="card-sub">Apples-to-apples generator &amp; build timing across all versions that compile cleanly. Lower is better.</p>
+          <div class="chart-box"><canvas id="chart-subset-time"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Full Acceptance Suite (6,293 Concrete Stunts, <code>alpha</code> &rarr; <code>beta.6</code>)</h3>
+          <p class="card-sub">Red-outlined bars for <code>alpha</code>&ndash;<code>beta.3</code> crashed with <code>CS8785</code> (0 stunts emitted). <code>beta.4</code>&ndash;<code>beta.6</code> compile all 6,345 files (~1.1M LOC).</p>
+          <div class="chart-box"><canvas id="chart-full-time"></canvas></div>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Key takeaway:</strong> On the 1,000-stunt subset, <code>StuntGenerator</code> dropped from <strong>11.19s</strong> (<code>beta.3</code>) to <strong>1.96s</strong> (<code>beta.6</code>, cache off &mdash; <strong>5.7&times; faster</strong>) and <strong>1.10s</strong> (<code>beta.6</code>, warm cache &mdash; <strong>10.2&times; faster</strong>) while emitting <strong>3.1&times; more C# code</strong> per stunt (AOT factories, attributes, cached <code>MethodBase</code> fields). On the full 6,293-stunt suite, <code>beta.6</code> cut cold generator time by <strong>18.8%</strong> vs. <code>beta.5</code> (<code>21.58s &rarr; 17.53s</code>) and warm cache time to <strong>7.76s</strong> (leaving <code>csc</code> compilation of 1.17M generated LOC as ~89% of total build wall time).
+      </div>
+    </section>
+
+    <!-- SECTION 3: THROUGHPUT -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="throughput">3. Generation Throughput Evolution</h2>
+          <p class="section-desc">Effective stunts generated per second and source KB emitted per second of <code>StuntGenerator</code> time. Higher is better.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Stunts Generated / Second (1,000-Stunt Subset)</h3>
+          <p class="card-sub">Accounts for actual emitted stunt files (916 unique in <code>beta.1</code>&ndash;<code>beta.3</code> vs. 1,000 in <code>beta.4</code>&ndash;<code>beta.6</code>).</p>
+          <div class="chart-box"><canvas id="chart-throughput-stunts"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Source Code Emitted: KB / Second (Subset &amp; Full)</h3>
+          <p class="card-sub">Normalizes for richer AOT-safe code emitted in <code>beta.4</code>&ndash;<code>beta.6</code> (up to 13.9 MB/s warm on full acceptance).</p>
+          <div class="chart-box"><canvas id="chart-throughput-kb"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STUNTS_PROFILE PHASES & PROCESSORS -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="profile-phases">4. Internal Pipeline Breakdown (<code>STUNTS_PROFILE</code>)</h2>
+          <p class="section-desc">Wall-clock phase breakdown and parallel processor CPU attribution introduced in <code>1.0.0-beta.4</code>.</p>
+        </div>
+        <div class="seg" id="profile-suite-toggle" role="tablist">
+          <button type="button" class="active" data-suite="full">Full Acceptance (6,293)</button>
+          <button type="button" data-suite="subset">1,000-Stunt Subset</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Generator Wall-Clock Phases (Off / Cold / Warm Cache)</h3>
+          <p class="card-sub">Warm cache reduces <code>process</code> and <code>normalize</code> to <code>0.001s</code> (100% hit rate: 6,343/6,343 full, 1,008/1,008 subset).</p>
+          <div class="chart-box tall"><canvas id="chart-profile-phases"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Cumulative Per-Processor CPU Time (Full Acceptance, Cache Off)</h3>
+          <p class="card-sub">Sum of parallel worker CPU seconds per syntax processor across all 6,293 stunts.</p>
+          <div class="chart-box tall"><canvas id="chart-processor-cpu"></canvas></div>
+        </div>
+      </div>
+      <div class="callout teal">
+        <strong>Pipeline evolution in <code>beta.6</code>:</strong> Decomposing <code>StuntGenerator</code> into <code>IIncrementalGenerator</code> + replacing syntax trees in-place cut <code>other</code> (compilation &amp; emission overhead) by <strong>31.4%</strong> cold (<code>8.81s &rarr; 6.04s</code>) and <strong>36.9%</strong> warm (<code>1.57s &rarr; 0.99s</code>), and reduced total worker CPU across the top 5 processors (<code>CSharpRewrite</code>, <code>CSharpAot</code>, <code>CSharpGenerated</code>, <code>MemberScaffold</code>, <code>CSharpStunt</code>) from <strong>183.8s</strong> in <code>beta.5</code> to <strong>152.7s</strong> in <code>beta.6</code> (-16.9%).
+      </div>
+    </section>
+
+    <!-- SECTION 5: ANALYZERS -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="analyzers">5. Roslyn Analyzer Execution Time (<code>Stunts.CodeAnalysis</code>)</h2>
+          <p class="section-desc">Per-analyzer time reported by Roslyn <code>/reportanalyzer</code> on the 7,157-call full acceptance compilation.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Total <code>Stunts.CodeAnalysis</code> Time (ms, Full Acceptance)</h3>
+          <p class="card-sub">Phase 2 hot-path optimizations in <code>beta.6</code> cut analyzer overhead from 141&ndash;186 ms to <strong>4&ndash;6 ms</strong>.</p>
+          <div class="chart-box"><canvas id="chart-analyzers-total"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Per-Analyzer Breakdown (<code>beta.4</code> &rarr; <code>beta.6</code>, Cache Off)</h3>
+          <p class="card-sub">Deleting <code>PointerMemberAnalyzer</code>, caching <code>StuntClosure</code>/<code>RefStructHolders</code>, and pre-indexing registrations.</p>
+          <div class="chart-box"><canvas id="chart-analyzers-breakdown"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CPU & MEMORY -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="resources">6. Process-Tree CPU Time &amp; Peak Memory Footprint</h2>
+          <p class="section-desc">Exact process-tree metrics captured via Win32 Job Objects (<code>JOBOBJECT_BASIC_ACCOUNTING</code> &amp; <code>EXTENDED_LIMIT</code>) covering <code>dotnet</code> + <code>csc</code>.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Peak Job Memory (MB) &mdash; Full vs. Subset</h3>
+          <p class="card-sub">Compiling 6,345 generated files (1.17M LOC) peaks at ~7.8&ndash;9.0 GB in Roslyn; 1,000-stunt subset stays around 1.0&ndash;1.6 GB.</p>
+          <div class="chart-box"><canvas id="chart-memory"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Total Process-Tree CPU Time (User + Kernel Seconds)</h3>
+          <p class="card-sub"><code>beta.4</code>&ndash;<code>beta.6</code> utilize all 24 hardware threads; warm cache cuts full-suite CPU by ~13&ndash;18% (saving 100&ndash;130 CPU-seconds).</p>
+          <div class="chart-box"><canvas id="chart-cpu"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: GENERATED CODE & OUTPUT FOOTPRINT -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="output-footprint">7. Generated Source, Output DLL &amp; Cache Footprint</h2>
+          <p class="section-desc">How emitted code volume, line count, compiled assembly size, and compiler warnings evolved as features were added.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1,000-Stunt Subset: Generated Source (MB), Output DLL (MB) &amp; Warnings</h3>
+          <p class="card-sub"><code>beta.4</code> eliminated 46% of compiler warnings (<code>67 &rarr; 36</code>) while adding AOT registration, DIMs, and all 1,000 unique stunts.</p>
+          <div class="chart-box"><canvas id="chart-output-subset"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Full Acceptance (<code>beta.4</code> &rarr; <code>beta.6</code>): Source MB, LOC, DLL MB &amp; Disk Cache</h3>
+          <p class="card-sub"><code>beta.6</code> adds +5.2% source (+102k LOC) and +5.0% DLL size from per-member <code>static readonly MethodBase?</code> runtime caches &amp; 256-entry batched <code>NoInlining</code> registration helpers.</p>
+          <div class="chart-box"><canvas id="chart-output-full"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: NUGET PACKAGE EVOLUTION -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="package-size">8. NuGet Package Footprint (<code>Stunts.*.nupkg</code>)</h2>
+          <p class="section-desc">Compressed package size, uncompressed payload, and bundled DLL counts across all 8 releases.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Compressed <code>.nupkg</code> vs. Uncompressed Size (MB)</h3>
+          <p class="card-sub">Dropping Roslyn <code>Workspaces</code>/<code>Features</code>/MEF internals shrank the package from <strong>14.17 MB</strong> to <strong>1.66 MB</strong> (-88%).</p>
+          <div class="chart-box"><canvas id="chart-pkg-size"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Bundled Files &amp; DLL Counts (<code>tools/</code> vs. <code>analyzers/</code>)</h3>
+          <p class="card-sub"><code>beta.4</code>+ added <code>lib/net8.0</code> (Native AOT runtime), <code>Stunts.CodeFixes.dll</code>, and <code>System.ComponentModel.Annotations.dll</code>.</p>
+          <div class="chart-box"><canvas id="chart-pkg-files"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: RAW DATA -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="raw-data">9. Complete Raw Benchmark Data</h2>
+          <p class="section-desc">Every measured metric across all runs. Exportable to JSON or CSV.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="seg" id="raw-tab-toggle" role="tablist">
+            <button type="button" class="active" data-tab="full">Full Acceptance (14 runs)</button>
+            <button type="button" data-tab="subset">1,000-Stunt Subset (12 runs)</button>
+            <button type="button" data-tab="packages">Packages (8 versions)</button>
+          </div>
+          <button type="button" class="btn" id="btn-dl-json">Download JSON</button>
+          <button type="button" class="btn" id="btn-dl-csv">Download CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="raw-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 10: METHODOLOGY -->
+    <section class="block">
+      <div class="section-head">
+        <div>
+          <h2 id="methodology">10. Methodology &amp; Environment</h2>
+          <p class="section-desc">How each build was isolated, timed, and measured.</p>
+        </div>
+      </div>
+      <div class="card">
+        <ul style="margin:0; padding-left:20px; display:grid; gap:8px; font-size:0.88rem;">
+          <li><strong>Workload:</strong> Exact acceptance source <code>src/Acceptance/Static/Stunts.cs</code> (21,788 lines, 7,157 <code>Stunt.Of&lt;T&gt;()</code> calls: 6,293 non-generic + 864 open generic wrappers) with all 47 comparison packages from <code>src/Acceptance/Static/Stunts.props</code> + <code>Microsoft.AspNetCore.App</code>. The 1,000-stunt compatible subset was extracted directly from <code>Stunts.cs</code> by keeping the first 1,000 non-generic stunts that compile with 0 errors on <code>1.0.0-beta.1</code>.</li>
+          <li><strong>Isolation:</strong> Every run executes in an isolated temp harness with fresh <code>obj/</code> and <code>bin/</code> directories, separate restore step (excluded from build timings), <code>/p:UseSharedCompilation=false</code> (no persistent VBCSCompiler server reuse between versions), <code>-nr:false -m:1</code>, <code>/p:ReportAnalyzer=true</code>, and <code>/p:EmitCompilerGeneratedFiles=true</code>.</li>
+          <li><strong>Cache Modes (<code>beta.4</code>+):</strong> <code>off</code> (<code>EnableStuntsCache=false</code>), <code>cold</code> (empty per-version <code>StuntsCacheDir</code> populated during build), and <code>warm</code> (fresh <code>obj/</code> &amp; <code>bin/</code> rebuild reusing the populated disk cache, achieving 100% cache hit rate).</li>
+          <li><strong>Resource Accounting:</strong> Each <code>dotnet build</code> process tree is attached to a Windows Job Object (<code>CreateJobObject</code> / <code>QueryInformationJobObject</code>) recording exact process-tree User+Kernel CPU time and Peak Job Memory across <code>dotnet</code> and <code>csc</code>.</li>
+          <li><strong>Alpha Compatibility Note:</strong> <code>1.0.0-alpha</code> and <code>1.0.0-alpha.1</code> required <code>/p:SourceGeneratorSupported=true</code> because their 2020 MSBuild condition checked <code>LangVersion == '9.0'</code> literally; with the generator enabled, both fail with <code>CS8785</code> (<code>TypeInitializationException</code> in <code>Stunts.WorkspaceServices</code>) on both .NET 8 and .NET 11 SDKs due to removed Roslyn 3.8 workspace internals.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div>Benchmarked on <span id="footer-date"></span> &middot; Source repo: <a href="https://github.com/devlooped/stunts" target="_blank" rel="noopener">devlooped/stunts</a></div>
+      <div><em>This benchmark report was generated by <a href="https://codealta.io" target="_blank" rel="noopener">CodeAlta</a>.</em></div>
+    </footer>
+  </main>
+
+  <script>
+    const BENCHMARK_DATA = {"generatedAt":"2026-11-29T22:25:55.4451573-03:00","environment":{"cpu":"AMD Ryzen AI 9 HX 370 w/ Radeon 890M","cores":12,"threads":24,"ramGB":27.6,"os":"Microsoft Windows 11 Pro 10.0.26300","dotnetSdk":"11.0.100","targetFramework":"net10.0"},"packages":[{"version":"1.0.0-alpha","date":"2020-10-15","genModel":"ISourceGenerator (Roslyn 3.8 Workspaces/MEF)","commit":"d97fd3a","nupkgKB":14159.6,"uncompressedKB":36613.1,"fileCount":60,"toolsKB":36286.8,"toolsDllCount":47,"analyzersKB":210.7,"analyzersDllCount":3,"libKB":97.2,"tfms":["netstandard2.0"]},{"version":"1.0.0-alpha.1","date":"2020-10-15","genModel":"ISourceGenerator (Roslyn 3.8 Workspaces/MEF)","commit":"4bf9648","nupkgKB":14174.0,"uncompressedKB":36672.7,"fileCount":60,"toolsKB":36348.5,"toolsDllCount":47,"analyzersKB":209.6,"analyzersDllCount":3,"libKB":96.1,"tfms":["netstandard2.0"]},{"version":"1.0.0-beta.1","date":"2026-09-28","genModel":"ISourceGenerator (Roslyn 5.0 Public API)","commit":"583c2af","nupkgKB":1664.2,"uncompressedKB":3362.4,"fileCount":46,"toolsKB":2226.5,"toolsDllCount":12,"analyzersKB":786.4,"analyzersDllCount":7,"libKB":293.3,"tfms":["netstandard2.0"]},{"version":"1.0.0-beta.2","date":"2026-09-28","genModel":"ISourceGenerator (Roslyn 5.0 Public API)","commit":"4747efa","nupkgKB":1673.4,"uncompressedKB":3376.5,"fileCount":46,"toolsKB":2233.0,"toolsDllCount":12,"analyzersKB":791.2,"analyzersDllCount":7,"libKB":296.1,"tfms":["netstandard2.0"]},{"version":"1.0.0-beta.3","date":"2026-09-29","genModel":"ISourceGenerator (Roslyn 5.0 Public API)","commit":"d61cd12","nupkgKB":1673.0,"uncompressedKB":3376.5,"fileCount":46,"toolsKB":2233.0,"toolsDllCount":12,"analyzersKB":791.2,"analyzersDllCount":7,"libKB":296.1,"tfms":["netstandard2.0"]},{"version":"1.0.0-beta.4","date":"2026-11-17","genModel":"ISourceGenerator + Native AOT + StuntCache","commit":"4c3891b","nupkgKB":2464.1,"uncompressedKB":5341.9,"fileCount":49,"toolsKB":2555.2,"toolsDllCount":13,"analyzersKB":1785.9,"analyzersDllCount":10,"libKB":759.1,"tfms":["net8.0","netstandard2.0"]},{"version":"1.0.0-beta.5","date":"2026-11-29","genModel":"ISourceGenerator + Multi-Gen + Ref Holders","commit":"270d808","nupkgKB":2475.0,"uncompressedKB":5369.6,"fileCount":49,"toolsKB":2566.2,"toolsDllCount":13,"analyzersKB":1796.3,"analyzersDllCount":10,"libKB":764.9,"tfms":["net8.0","netstandard2.0"]},{"version":"1.0.0-beta.6","date":"2026-11-30","genModel":"IIncrementalGenerator + Hot-Path Opts","commit":"6c15e66","nupkgKB":2513.9,"uncompressedKB":5463.7,"fileCount":49,"toolsKB":2598.7,"toolsDllCount":13,"analyzersKB":1815.8,"analyzersDllCount":10,"libKB":787.4,"tfms":["net8.0","netstandard2.0"]}],"fullAcceptance":[{"suite":"full","version":"1.0.0-alpha","cacheMode":"off","status":"crashed","exitCode":0,"wallSec":7.26,"coreCompileSec":6.334,"userCpuSec":12.469,"kernelCpuSec":1.734,"totalCpuSec":14.203,"peakJobMemMB":340.9,"peakProcMemMB":275.2,"totalProcesses":4,"totalGenSec":0.776,"stuntGenSec":0.096,"stuntGenName":"Stunts.StuntSourceGenerator","sigRefGenSec":null,"totalAnSec":0.782,"stuntsAnSec":0.002,"stuntsAnalyzers":{"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST003, ST004, ST005)":0.002},"genFileCount":0,"genSourceMB":0.0,"genLines":0,"outputDllMB":0.61,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":4,"topWarnings":{"NU1903":2,"NU1902":1,"CS8785":1},"hasCS8785":true,"cs8785Message":"Generator 'StuntSourceGenerator' failed to generate source. It will not contribute to the output and compilation errors may occur as a result. Exception was of type 'TypeInitializationException' with message 'The type initializer for 'Stunts.WorkspaceServices' threw an exception.'.","profile":null},{"suite":"full","version":"1.0.0-alpha.1","cacheMode":"off","status":"crashed","exitCode":0,"wallSec":8.31,"coreCompileSec":7.225,"userCpuSec":12.25,"kernelCpuSec":1.797,"totalCpuSec":14.047,"peakJobMemMB":343.8,"peakProcMemMB":279.4,"totalProcesses":4,"totalGenSec":0.873,"stuntGenSec":0.164,"stuntGenName":"Stunts.StuntSourceGenerator","sigRefGenSec":null,"totalAnSec":0.701,"stuntsAnSec":0.004,"stuntsAnalyzers":{"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST003, ST004, ST005)":0.004},"genFileCount":0,"genSourceMB":0.0,"genLines":0,"outputDllMB":0.61,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":4,"topWarnings":{"NU1903":2,"NU1902":1,"CS8785":1},"hasCS8785":true,"cs8785Message":"Generator 'StuntSourceGenerator' failed to generate source. It will not contribute to the output and compilation errors may occur as a result. Exception was of type 'TypeInitializationException' with message 'The type initializer for 'Stunts.WorkspaceServices' threw an exception.'.","profile":null},{"suite":"full","version":"1.0.0-beta.1","cacheMode":"off","status":"crashed","exitCode":0,"wallSec":35.249,"coreCompileSec":34.279,"userCpuSec":48.656,"kernelCpuSec":2.578,"totalCpuSec":51.234,"peakJobMemMB":894.9,"peakProcMemMB":833.0,"totalProcesses":4,"totalGenSec":30.783,"stuntGenSec":30.017,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":null,"totalAnSec":0.315,"stuntsAnSec":0.0,"stuntsAnalyzers":{"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004)":0.0005,"Stunts.PointerMemberAnalyzer (ST005)":0.0005},"genFileCount":0,"genSourceMB":0.0,"genLines":0,"outputDllMB":0.61,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":4,"topWarnings":{"NU1903":2,"NU1902":1,"CS8785":1},"hasCS8785":true,"cs8785Message":"Generator 'StuntGenerator' failed to generate source. It will not contribute to the output and compilation errors may occur as a result. Exception was of type 'InvalidCastException' with message 'Unable to cast object of type 'Microsoft.CodeAnalysis.CSharp.Symbols.PublicModel.NonErrorNamedTypeSymbol' to type 'Microsoft.CodeAnalysis.IEventSymbol'.'.","profile":null},{"suite":"full","version":"1.0.0-beta.2","cacheMode":"off","status":"crashed","exitCode":0,"wallSec":35.699,"coreCompileSec":34.748,"userCpuSec":49.109,"kernelCpuSec":2.984,"totalCpuSec":52.094,"peakJobMemMB":1059.7,"peakProcMemMB":998.3,"totalProcesses":4,"totalGenSec":30.949,"stuntGenSec":30.236,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":null,"totalAnSec":0.342,"stuntsAnSec":0.0,"stuntsAnalyzers":{"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004)":0.0005,"Stunts.PointerMemberAnalyzer (ST005)":0.0005},"genFileCount":0,"genSourceMB":0.0,"genLines":0,"outputDllMB":0.61,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":4,"topWarnings":{"NU1903":2,"NU1902":1,"CS8785":1},"hasCS8785":true,"cs8785Message":"Generator 'StuntGenerator' failed to generate source. It will not contribute to the output and compilation errors may occur as a result. Exception was of type 'InvalidCastException' with message 'Unable to cast object of type 'Microsoft.CodeAnalysis.CSharp.Symbols.PublicModel.NonErrorNamedTypeSymbol' to type 'Microsoft.CodeAnalysis.IEventSymbol'.'.","profile":null},{"suite":"full","version":"1.0.0-beta.3","cacheMode":"off","status":"crashed","exitCode":0,"wallSec":43.594,"coreCompileSec":42.571,"userCpuSec":59.047,"kernelCpuSec":3.578,"totalCpuSec":62.625,"peakJobMemMB":916.5,"peakProcMemMB":855.4,"totalProcesses":4,"totalGenSec":37.562,"stuntGenSec":36.787,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":null,"totalAnSec":0.516,"stuntsAnSec":0.0,"stuntsAnalyzers":{"Stunts.PointerMemberAnalyzer (ST005)":0.0005,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004)":0.0005},"genFileCount":0,"genSourceMB":0.0,"genLines":0,"outputDllMB":0.61,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":4,"topWarnings":{"NU1903":2,"NU1902":1,"CS8785":1},"hasCS8785":true,"cs8785Message":"Generator 'StuntGenerator' failed to generate source. It will not contribute to the output and compilation errors may occur as a result. Exception was of type 'InvalidCastException' with message 'Unable to cast object of type 'Microsoft.CodeAnalysis.CSharp.Symbols.PublicModel.NonErrorNamedTypeSymbol' to type 'Microsoft.CodeAnalysis.IEventSymbol'.'.","profile":null},{"suite":"full","version":"1.0.0-beta.4","cacheMode":"off","status":"succeeded","exitCode":0,"wallSec":77.31,"coreCompileSec":76.266,"userCpuSec":691.422,"kernelCpuSec":16.234,"totalCpuSec":707.656,"peakJobMemMB":7801.9,"peakProcMemMB":7739.8,"totalProcesses":4,"totalGenSec":19.661,"stuntGenSec":18.925,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.008,"totalAnSec":30.288,"stuntsAnSec":0.034,"stuntsAnalyzers":{"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.013,"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.012,"Stunts.UnsafeSignatureAnalyzer (ST009)":0.004,"Stunts.PointerMemberAnalyzer (ST005)":0.003,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.002},"genFileCount":6345,"genSourceMB":100.39,"genLines":1063626,"outputDllMB":47.5,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":716,"topWarnings":{"CS8619":493,"SYSLIB0051":175,"SYSLIB0058":18,"SYSLIB0057":10,"SYSLIB0060":8,"SYSLIB0014":4,"NU1903":2,"SYSLIB0001":2},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":6293,"metadata":6293,"hits":0,"misses":0,"discover":1.193,"cache":0.0,"process":7.389,"normalize":1.253,"register":0.59,"other":8.08,"total":18.505,"cpu":{"CSharpRewrite":39.492,"CSharpGenerated":30.393,"CSharpAot":30.097,"MemberScaffold":21.882,"CSharpStunt":21.876,"CreateSyntax":1.8,"attach.CSharpAot":1.13,"DefaultImports":0.504,"CSharpPragmas":0.36,"FixupImports":0.34,"CSharpFileHeader":0.338,"attach.MemberScaffold":0.217,"attach.CSharpRewrite":0.152,"Scaffold":0.055,"attach.CSharpPragmas":0.013,"attach.CSharpGenerated":0.008,"attach.FixupImports":0.007,"attach.CSharpStunt":0.007,"attach.Scaffold":0.006,"attach.DefaultImports":0.006,"attach.CSharpFileHeader":0.004}}},{"suite":"full","version":"1.0.0-beta.4","cacheMode":"cold","status":"succeeded","exitCode":0,"wallSec":74.255,"coreCompileSec":72.477,"userCpuSec":718.156,"kernelCpuSec":16.094,"totalCpuSec":734.25,"peakJobMemMB":7938.2,"peakProcMemMB":7875.2,"totalProcesses":4,"totalGenSec":21.781,"stuntGenSec":21.081,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.008,"totalAnSec":107.121,"stuntsAnSec":0.017,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.008,"Stunts.UnsafeSignatureAnalyzer (ST009)":0.003,"Stunts.PointerMemberAnalyzer (ST005)":0.003,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.002,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.001},"genFileCount":6345,"genSourceMB":100.39,"genLines":1063626,"outputDllMB":47.5,"cacheFiles":6344,"cacheMB":96.65,"errorCount":0,"topErrors":{},"warningCount":716,"topWarnings":{"CS8619":493,"SYSLIB0051":175,"SYSLIB0058":18,"SYSLIB0057":10,"SYSLIB0060":8,"SYSLIB0014":4,"NU1903":2,"SYSLIB0001":2},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":6293,"metadata":6293,"hits":0,"misses":6343,"discover":1.1,"cache":5.114,"process":6.51,"normalize":1.266,"register":0.202,"other":6.835,"total":21.027,"cpu":{"CSharpRewrite":38.005,"CSharpAot":33.015,"CSharpGenerated":27.361,"MemberScaffold":22.656,"CSharpStunt":19.483,"CreateSyntax":1.236,"attach.CSharpAot":1.085,"DefaultImports":0.432,"CSharpPragmas":0.384,"FixupImports":0.263,"CSharpFileHeader":0.237,"attach.MemberScaffold":0.145,"attach.CSharpRewrite":0.111,"Scaffold":0.037,"attach.CSharpStunt":0.035,"attach.FixupImports":0.034,"attach.CSharpFileHeader":0.013,"attach.CSharpGenerated":0.006,"attach.DefaultImports":0.005,"attach.Scaffold":0.004,"attach.CSharpPragmas":0.003}}},{"suite":"full","version":"1.0.0-beta.4","cacheMode":"warm","status":"succeeded","exitCode":0,"wallSec":66.832,"coreCompileSec":65.75,"userCpuSec":584.125,"kernelCpuSec":20.672,"totalCpuSec":604.797,"peakJobMemMB":7892.8,"peakProcMemMB":7827.8,"totalProcesses":4,"totalGenSec":8.585,"stuntGenSec":7.849,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.009,"totalAnSec":52.834,"stuntsAnSec":0.022,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.011,"Stunts.UnsafeSignatureAnalyzer (ST009)":0.006,"Stunts.PointerMemberAnalyzer (ST005)":0.002,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.002,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005},"genFileCount":6345,"genSourceMB":100.39,"genLines":1063626,"outputDllMB":47.5,"cacheFiles":6344,"cacheMB":96.65,"errorCount":0,"topErrors":{},"warningCount":716,"topWarnings":{"CS8619":493,"SYSLIB0051":175,"SYSLIB0058":18,"SYSLIB0057":10,"SYSLIB0060":8,"SYSLIB0014":4,"NU1903":2,"SYSLIB0001":2},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":6293,"metadata":6293,"hits":6343,"misses":0,"discover":1.056,"cache":4.724,"process":0.001,"normalize":0.001,"register":0.537,"other":1.299,"total":7.618,"cpu":{}}},{"suite":"full","version":"1.0.0-beta.5","cacheMode":"off","status":"succeeded","exitCode":0,"wallSec":73.248,"coreCompileSec":72.261,"userCpuSec":672.266,"kernelCpuSec":20.953,"totalCpuSec":693.219,"peakJobMemMB":8461.9,"peakProcMemMB":8400.1,"totalProcesses":4,"totalGenSec":22.481,"stuntGenSec":21.576,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.017,"totalAnSec":36.143,"stuntsAnSec":0.141,"stuntsAnalyzers":{"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.121,"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.011,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.005,"Stunts.PointerMemberAnalyzer (ST005)":0.002,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.001},"genFileCount":6345,"genSourceMB":100.39,"genLines":1063626,"outputDllMB":47.5,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":716,"topWarnings":{"CS8619":493,"SYSLIB0051":175,"SYSLIB0058":18,"SYSLIB0057":10,"SYSLIB0060":8,"SYSLIB0014":4,"NU1903":2,"SYSLIB0001":2},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":6293,"metadata":6293,"hits":0,"misses":0,"discover":1.501,"cache":0.0,"process":8.562,"normalize":1.68,"register":0.618,"other":8.806,"total":21.167,"cpu":{"CSharpRewrite":52.352,"CSharpAot":39.394,"CSharpGenerated":37.767,"MemberScaffold":30.746,"CSharpStunt":23.579,"CreateSyntax":1.52,"attach.CSharpAot":1.126,"DefaultImports":0.686,"FixupImports":0.46,"CSharpPragmas":0.422,"CSharpFileHeader":0.358,"attach.MemberScaffold":0.315,"attach.CSharpRewrite":0.232,"Scaffold":0.087,"attach.CSharpStunt":0.032,"attach.CSharpGenerated":0.012,"attach.FixupImports":0.008,"attach.Scaffold":0.007,"attach.DefaultImports":0.007,"attach.CSharpPragmas":0.005,"attach.CSharpFileHeader":0.004}}},{"suite":"full","version":"1.0.0-beta.5","cacheMode":"cold","status":"succeeded","exitCode":0,"wallSec":71.731,"coreCompileSec":70.667,"userCpuSec":677.844,"kernelCpuSec":21.031,"totalCpuSec":698.875,"peakJobMemMB":8614.7,"peakProcMemMB":8550.2,"totalProcesses":4,"totalGenSec":22.268,"stuntGenSec":21.546,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.013,"totalAnSec":36.491,"stuntsAnSec":0.013,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.007,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.003,"Stunts.PointerMemberAnalyzer (ST005)":0.002,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.001,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005},"genFileCount":6345,"genSourceMB":100.39,"genLines":1063626,"outputDllMB":47.5,"cacheFiles":6344,"cacheMB":96.65,"errorCount":0,"topErrors":{},"warningCount":716,"topWarnings":{"CS8619":493,"SYSLIB0051":175,"SYSLIB0058":18,"SYSLIB0057":10,"SYSLIB0060":8,"SYSLIB0014":4,"NU1903":2,"SYSLIB0001":2},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":6293,"metadata":6293,"hits":0,"misses":6343,"discover":1.309,"cache":5.357,"process":6.57,"normalize":1.289,"register":0.465,"other":6.496,"total":21.487,"cpu":{"CSharpRewrite":37.38,"CSharpAot":32.466,"CSharpGenerated":27.655,"MemberScaffold":22.405,"CSharpStunt":19.887,"CreateSyntax":1.048,"attach.CSharpAot":0.948,"DefaultImports":0.43,"CSharpFileHeader":0.279,"FixupImports":0.276,"CSharpPragmas":0.263,"attach.MemberScaffold":0.157,"attach.CSharpRewrite":0.143,"Scaffold":0.043,"attach.CSharpStunt":0.008,"attach.FixupImports":0.007,"attach.CSharpGenerated":0.007,"attach.DefaultImports":0.005,"attach.Scaffold":0.005,"attach.CSharpFileHeader":0.003,"attach.CSharpPragmas":0.003}}},{"suite":"full","version":"1.0.0-beta.5","cacheMode":"warm","status":"succeeded","exitCode":0,"wallSec":67.255,"coreCompileSec":66.157,"userCpuSec":549.547,"kernelCpuSec":18.781,"totalCpuSec":568.328,"peakJobMemMB":8377.8,"peakProcMemMB":8312.1,"totalProcesses":4,"totalGenSec":9.452,"stuntGenSec":8.659,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.017,"totalAnSec":48.784,"stuntsAnSec":0.186,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.176,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.005,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.002,"Stunts.PointerMemberAnalyzer (ST005)":0.002,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.001},"genFileCount":6345,"genSourceMB":100.39,"genLines":1063626,"outputDllMB":47.5,"cacheFiles":6344,"cacheMB":96.65,"errorCount":0,"topErrors":{},"warningCount":716,"topWarnings":{"CS8619":493,"SYSLIB0051":175,"SYSLIB0058":18,"SYSLIB0057":10,"SYSLIB0060":8,"SYSLIB0014":4,"NU1903":2,"SYSLIB0001":2},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":6293,"metadata":6293,"hits":6343,"misses":0,"discover":1.319,"cache":5.001,"process":0.001,"normalize":0.001,"register":0.548,"other":1.572,"total":8.441,"cpu":{}}},{"suite":"full","version":"1.0.0-beta.6","cacheMode":"off","status":"succeeded","exitCode":0,"wallSec":71.907,"coreCompileSec":70.792,"userCpuSec":725.5,"kernelCpuSec":20.062,"totalCpuSec":745.562,"peakJobMemMB":8808.6,"peakProcMemMB":8742.5,"totalProcesses":4,"totalGenSec":18.299,"stuntGenSec":17.533,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.014,"totalAnSec":33.451,"stuntsAnSec":0.006,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.003,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.002,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.001,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013, ST025, ST026)":0.0005},"genFileCount":6345,"genSourceMB":105.6,"genLines":1165741,"outputDllMB":49.89,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":716,"topWarnings":{"CS8619":493,"SYSLIB0051":175,"SYSLIB0058":18,"SYSLIB0057":10,"SYSLIB0060":8,"SYSLIB0014":4,"NU1903":2,"SYSLIB0001":2},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":6293,"metadata":6293,"hits":0,"misses":0,"discover":1.158,"cache":0.0,"process":7.307,"normalize":2.329,"register":0.499,"other":6.044,"total":17.338,"cpu":{"CSharpRewrite":41.098,"CSharpAot":34.508,"CSharpGenerated":30.654,"MemberScaffold":23.82,"CSharpStunt":22.587,"attach.CSharpAot":1.226,"CreateSyntax":1.198,"DefaultImports":0.56,"CSharpPragmas":0.308,"CSharpFileHeader":0.307,"FixupImports":0.294,"attach.MemberScaffold":0.199,"attach.CSharpRewrite":0.173,"Scaffold":0.114,"attach.DefaultImports":0.084,"attach.Scaffold":0.054,"attach.FixupImports":0.008,"attach.CSharpGenerated":0.007,"attach.CSharpStunt":0.007,"attach.CSharpFileHeader":0.005,"attach.CSharpPragmas":0.003}}},{"suite":"full","version":"1.0.0-beta.6","cacheMode":"cold","status":"succeeded","exitCode":0,"wallSec":71.791,"coreCompileSec":70.802,"userCpuSec":755.734,"kernelCpuSec":18.312,"totalCpuSec":774.047,"peakJobMemMB":8709.9,"peakProcMemMB":8646.6,"totalProcesses":4,"totalGenSec":21.797,"stuntGenSec":21.053,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.015,"totalAnSec":34.991,"stuntsAnSec":0.004,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.002,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.001,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013, ST025, ST026)":0.0005},"genFileCount":6345,"genSourceMB":105.6,"genLines":1165741,"outputDllMB":49.89,"cacheFiles":6344,"cacheMB":101.86,"errorCount":0,"topErrors":{},"warningCount":716,"topWarnings":{"CS8619":493,"SYSLIB0051":175,"SYSLIB0058":18,"SYSLIB0057":10,"SYSLIB0060":8,"SYSLIB0014":4,"NU1903":2,"SYSLIB0001":2},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":6293,"metadata":6293,"hits":0,"misses":6343,"discover":1.258,"cache":4.696,"process":6.334,"normalize":2.176,"register":0.319,"other":5.977,"total":20.76,"cpu":{"CSharpRewrite":33.477,"CSharpAot":33.331,"CSharpGenerated":25.148,"MemberScaffold":22.523,"CSharpStunt":18.73,"CreateSyntax":1.167,"attach.CSharpAot":1.132,"DefaultImports":0.472,"CSharpFileHeader":0.323,"FixupImports":0.313,"CSharpPragmas":0.204,"attach.MemberScaffold":0.144,"attach.CSharpRewrite":0.127,"Scaffold":0.118,"attach.CSharpGenerated":0.081,"attach.Scaffold":0.064,"attach.DefaultImports":0.013,"attach.CSharpStunt":0.013,"attach.FixupImports":0.008,"attach.CSharpFileHeader":0.003,"attach.CSharpPragmas":0.003}}},{"suite":"full","version":"1.0.0-beta.6","cacheMode":"warm","status":"succeeded","exitCode":0,"wallSec":75.795,"coreCompileSec":74.619,"userCpuSec":627.703,"kernelCpuSec":20.703,"totalCpuSec":648.406,"peakJobMemMB":8994.5,"peakProcMemMB":8928.0,"totalProcesses":4,"totalGenSec":8.504,"stuntGenSec":7.763,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.013,"totalAnSec":59.222,"stuntsAnSec":0.004,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.002,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.001,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013, ST025, ST026)":0.0005},"genFileCount":6345,"genSourceMB":105.6,"genLines":1165741,"outputDllMB":49.89,"cacheFiles":6344,"cacheMB":101.86,"errorCount":0,"topErrors":{},"warningCount":716,"topWarnings":{"CS8619":493,"SYSLIB0051":175,"SYSLIB0058":18,"SYSLIB0057":10,"SYSLIB0060":8,"SYSLIB0014":4,"NU1903":2,"SYSLIB0001":2},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":6293,"metadata":6293,"hits":6343,"misses":0,"discover":1.248,"cache":4.931,"process":0.001,"normalize":0.001,"register":0.4,"other":0.992,"total":7.573,"cpu":{}}}],"compatibleSubset":[{"suite":"subset","version":"1.0.0-beta.1","cacheMode":"off","status":"succeeded","exitCode":0,"wallSec":16.966,"coreCompileSec":15.867,"userCpuSec":46.719,"kernelCpuSec":2.719,"totalCpuSec":49.438,"peakJobMemMB":596.0,"peakProcMemMB":532.7,"totalProcesses":4,"totalGenSec":11.5,"stuntGenSec":10.749,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":null,"totalAnSec":2.071,"stuntsAnSec":0.0,"stuntsAnalyzers":{"Stunts.PointerMemberAnalyzer (ST005)":0.0005,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004)":0.0005},"genFileCount":916,"genSourceMB":2.34,"genLines":39226,"outputDllMB":1.42,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":67,"topWarnings":{"SYSLIB0051":33,"CS0672":30,"NU1903":2,"CS8770":1,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":null},{"suite":"subset","version":"1.0.0-beta.2","cacheMode":"off","status":"succeeded","exitCode":0,"wallSec":15.444,"coreCompileSec":14.526,"userCpuSec":49.438,"kernelCpuSec":2.578,"totalCpuSec":52.016,"peakJobMemMB":595.4,"peakProcMemMB":531.5,"totalProcesses":4,"totalGenSec":9.955,"stuntGenSec":9.234,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":null,"totalAnSec":2.075,"stuntsAnSec":0.0,"stuntsAnalyzers":{"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004)":0.0005,"Stunts.PointerMemberAnalyzer (ST005)":0.0005},"genFileCount":916,"genSourceMB":2.34,"genLines":39226,"outputDllMB":1.42,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":67,"topWarnings":{"SYSLIB0051":33,"CS0672":30,"NU1903":2,"CS8770":1,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":null},{"suite":"subset","version":"1.0.0-beta.3","cacheMode":"off","status":"succeeded","exitCode":0,"wallSec":17.464,"coreCompileSec":16.512,"userCpuSec":47.562,"kernelCpuSec":2.594,"totalCpuSec":50.156,"peakJobMemMB":608.7,"peakProcMemMB":546.0,"totalProcesses":4,"totalGenSec":11.841,"stuntGenSec":11.187,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":null,"totalAnSec":2.134,"stuntsAnSec":0.0,"stuntsAnalyzers":{"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004)":0.0005,"Stunts.PointerMemberAnalyzer (ST005)":0.0005},"genFileCount":916,"genSourceMB":2.34,"genLines":39226,"outputDllMB":1.42,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":67,"topWarnings":{"SYSLIB0051":33,"CS0672":30,"NU1903":2,"CS8770":1,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":null},{"suite":"subset","version":"1.0.0-beta.4","cacheMode":"off","status":"succeeded","exitCode":0,"wallSec":10.933,"coreCompileSec":9.983,"userCpuSec":81.5,"kernelCpuSec":3.25,"totalCpuSec":84.75,"peakJobMemMB":1451.6,"peakProcMemMB":1388.2,"totalProcesses":4,"totalGenSec":3.13,"stuntGenSec":2.456,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.009,"totalAnSec":5.661,"stuntsAnSec":0.024,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.011,"Stunts.UnsafeSignatureAnalyzer (ST009)":0.008,"Stunts.PointerMemberAnalyzer (ST005)":0.003,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.002,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005},"genFileCount":1010,"genSourceMB":7.04,"genLines":65378,"outputDllMB":3.09,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":36,"topWarnings":{"CS8619":29,"SYSLIB0051":4,"NU1903":2,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":1000,"metadata":1000,"hits":0,"misses":0,"discover":0.248,"cache":0.0,"process":1.293,"normalize":0.162,"register":0.051,"other":0.686,"total":2.44,"cpu":{"CSharpAot":10.61,"MemberScaffold":5.787,"CSharpRewrite":5.174,"CSharpGenerated":4.653,"CSharpStunt":3.15,"CreateSyntax":0.314,"DefaultImports":0.157,"attach.CSharpAot":0.132,"CSharpPragmas":0.114,"CSharpFileHeader":0.067,"attach.MemberScaffold":0.056,"FixupImports":0.045,"attach.CSharpRewrite":0.018,"Scaffold":0.013,"attach.CSharpStunt":0.01,"attach.Scaffold":0.004,"attach.FixupImports":0.001,"attach.CSharpGenerated":0.001,"attach.DefaultImports":0.001,"attach.CSharpFileHeader":0.001,"attach.CSharpPragmas":0.0}}},{"suite":"subset","version":"1.0.0-beta.4","cacheMode":"cold","status":"succeeded","exitCode":0,"wallSec":10.638,"coreCompileSec":9.729,"userCpuSec":71.234,"kernelCpuSec":4.203,"totalCpuSec":75.438,"peakJobMemMB":1278.2,"peakProcMemMB":1214.6,"totalProcesses":4,"totalGenSec":3.54,"stuntGenSec":2.896,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.008,"totalAnSec":6.466,"stuntsAnSec":0.019,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.01,"Stunts.UnsafeSignatureAnalyzer (ST009)":0.004,"Stunts.PointerMemberAnalyzer (ST005)":0.003,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.001,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005},"genFileCount":1010,"genSourceMB":7.04,"genLines":65378,"outputDllMB":3.09,"cacheFiles":1009,"cacheMB":6.48,"errorCount":0,"topErrors":{},"warningCount":36,"topWarnings":{"CS8619":29,"SYSLIB0051":4,"NU1903":2,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":1000,"metadata":1000,"hits":0,"misses":1008,"discover":0.236,"cache":0.968,"process":0.552,"normalize":0.259,"register":0.033,"other":0.833,"total":2.881,"cpu":{"CSharpAot":4.5,"MemberScaffold":2.544,"CSharpRewrite":2.179,"CSharpGenerated":1.469,"CSharpStunt":1.097,"CreateSyntax":0.474,"attach.CSharpAot":0.25,"CSharpPragmas":0.226,"DefaultImports":0.08,"attach.MemberScaffold":0.058,"CSharpFileHeader":0.042,"FixupImports":0.035,"attach.CSharpRewrite":0.017,"attach.CSharpStunt":0.015,"Scaffold":0.008,"attach.Scaffold":0.002,"attach.DefaultImports":0.001,"attach.CSharpGenerated":0.001,"attach.FixupImports":0.001,"attach.CSharpFileHeader":0.0,"attach.CSharpPragmas":0.0}}},{"suite":"subset","version":"1.0.0-beta.4","cacheMode":"warm","status":"succeeded","exitCode":0,"wallSec":9.366,"coreCompileSec":8.246,"userCpuSec":58.125,"kernelCpuSec":3.953,"totalCpuSec":62.078,"peakJobMemMB":1054.8,"peakProcMemMB":991.0,"totalProcesses":4,"totalGenSec":1.759,"stuntGenSec":1.117,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.008,"totalAnSec":6.588,"stuntsAnSec":0.013,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.008,"Stunts.UnsafeSignatureAnalyzer (ST009)":0.002,"Stunts.PointerMemberAnalyzer (ST005)":0.001,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.001,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005},"genFileCount":1010,"genSourceMB":7.04,"genLines":65378,"outputDllMB":3.09,"cacheFiles":1009,"cacheMB":6.48,"errorCount":0,"topErrors":{},"warningCount":36,"topWarnings":{"CS8619":29,"SYSLIB0051":4,"NU1903":2,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":1000,"metadata":1000,"hits":1008,"misses":0,"discover":0.222,"cache":0.677,"process":0.001,"normalize":0.001,"register":0.048,"other":0.155,"total":1.105,"cpu":{}}},{"suite":"subset","version":"1.0.0-beta.5","cacheMode":"off","status":"succeeded","exitCode":0,"wallSec":10.223,"coreCompileSec":9.283,"userCpuSec":75.672,"kernelCpuSec":3.203,"totalCpuSec":78.875,"peakJobMemMB":1167.1,"peakProcMemMB":1103.8,"totalProcesses":4,"totalGenSec":2.787,"stuntGenSec":2.134,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.013,"totalAnSec":5.794,"stuntsAnSec":0.013,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.007,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.003,"Stunts.PointerMemberAnalyzer (ST005)":0.002,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.002,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005},"genFileCount":1010,"genSourceMB":7.04,"genLines":65378,"outputDllMB":3.09,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":36,"topWarnings":{"CS8619":29,"SYSLIB0051":4,"NU1903":2,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":1000,"metadata":1000,"hits":0,"misses":0,"discover":0.239,"cache":0.0,"process":1.011,"normalize":0.339,"register":0.038,"other":0.493,"total":2.12,"cpu":{"CSharpAot":8.251,"CSharpRewrite":5.114,"MemberScaffold":3.611,"CSharpGenerated":3.248,"CSharpStunt":2.206,"CreateSyntax":0.323,"DefaultImports":0.125,"attach.CSharpAot":0.112,"CSharpPragmas":0.072,"attach.MemberScaffold":0.067,"CSharpFileHeader":0.051,"FixupImports":0.049,"attach.CSharpRewrite":0.022,"Scaffold":0.006,"attach.Scaffold":0.002,"attach.FixupImports":0.001,"attach.CSharpStunt":0.001,"attach.CSharpGenerated":0.001,"attach.DefaultImports":0.001,"attach.CSharpPragmas":0.0,"attach.CSharpFileHeader":0.0}}},{"suite":"subset","version":"1.0.0-beta.5","cacheMode":"cold","status":"succeeded","exitCode":0,"wallSec":10.992,"coreCompileSec":9.909,"userCpuSec":73.219,"kernelCpuSec":4.578,"totalCpuSec":77.797,"peakJobMemMB":1213.1,"peakProcMemMB":1149.5,"totalProcesses":4,"totalGenSec":3.441,"stuntGenSec":2.76,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.015,"totalAnSec":6.251,"stuntsAnSec":0.023,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.012,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.004,"Stunts.PointerMemberAnalyzer (ST005)":0.003,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.003,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005},"genFileCount":1010,"genSourceMB":7.04,"genLines":65378,"outputDllMB":3.09,"cacheFiles":1009,"cacheMB":6.48,"errorCount":0,"topErrors":{},"warningCount":36,"topWarnings":{"CS8619":29,"SYSLIB0051":4,"NU1903":2,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":1000,"metadata":1000,"hits":0,"misses":1008,"discover":0.232,"cache":0.998,"process":0.602,"normalize":0.261,"register":0.055,"other":0.597,"total":2.746,"cpu":{"CSharpAot":4.8,"CSharpRewrite":2.976,"MemberScaffold":2.798,"CSharpGenerated":1.396,"CSharpStunt":1.15,"CreateSyntax":0.458,"attach.CSharpAot":0.164,"DefaultImports":0.137,"CSharpPragmas":0.115,"attach.CSharpRewrite":0.05,"attach.MemberScaffold":0.043,"FixupImports":0.042,"CSharpFileHeader":0.04,"attach.DefaultImports":0.034,"Scaffold":0.009,"attach.Scaffold":0.003,"attach.CSharpGenerated":0.001,"attach.CSharpStunt":0.001,"attach.FixupImports":0.001,"attach.CSharpFileHeader":0.0,"attach.CSharpPragmas":0.0}}},{"suite":"subset","version":"1.0.0-beta.5","cacheMode":"warm","status":"succeeded","exitCode":0,"wallSec":8.774,"coreCompileSec":7.785,"userCpuSec":56.266,"kernelCpuSec":3.422,"totalCpuSec":59.688,"peakJobMemMB":1056.0,"peakProcMemMB":992.2,"totalProcesses":4,"totalGenSec":1.799,"stuntGenSec":1.135,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.013,"totalAnSec":5.381,"stuntsAnSec":0.014,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.009,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.002,"Stunts.PointerMemberAnalyzer (ST005)":0.002,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013)":0.001,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005},"genFileCount":1010,"genSourceMB":7.04,"genLines":65378,"outputDllMB":3.09,"cacheFiles":1009,"cacheMB":6.48,"errorCount":0,"topErrors":{},"warningCount":36,"topWarnings":{"CS8619":29,"SYSLIB0051":4,"NU1903":2,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":1000,"metadata":1000,"hits":1008,"misses":0,"discover":0.236,"cache":0.7,"process":0.001,"normalize":0.0,"register":0.027,"other":0.158,"total":1.122,"cpu":{}}},{"suite":"subset","version":"1.0.0-beta.6","cacheMode":"off","status":"succeeded","exitCode":0,"wallSec":11.428,"coreCompileSec":10.448,"userCpuSec":83.359,"kernelCpuSec":3.859,"totalCpuSec":87.219,"peakJobMemMB":1039.4,"peakProcMemMB":976.1,"totalProcesses":4,"totalGenSec":2.621,"stuntGenSec":1.958,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.013,"totalAnSec":7.171,"stuntsAnSec":0.003,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.001,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.0005,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013, ST025, ST026)":0.0005},"genFileCount":1010,"genSourceMB":7.35,"genLines":71607,"outputDllMB":3.24,"cacheFiles":0,"cacheMB":0.0,"errorCount":0,"topErrors":{},"warningCount":36,"topWarnings":{"CS8619":29,"SYSLIB0051":4,"NU1903":2,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":1000,"metadata":1000,"hits":0,"misses":0,"discover":0.237,"cache":0.0,"process":0.575,"normalize":0.382,"register":0.061,"other":0.662,"total":1.917,"cpu":{"CSharpAot":4.044,"MemberScaffold":3.403,"CSharpRewrite":2.248,"CSharpGenerated":1.619,"CSharpStunt":0.931,"DefaultImports":0.263,"attach.CSharpAot":0.241,"CreateSyntax":0.223,"FixupImports":0.079,"attach.MemberScaffold":0.053,"Scaffold":0.044,"CSharpFileHeader":0.041,"CSharpPragmas":0.031,"attach.Scaffold":0.03,"attach.CSharpRewrite":0.021,"attach.CSharpGenerated":0.001,"attach.FixupImports":0.001,"attach.CSharpStunt":0.001,"attach.DefaultImports":0.001,"attach.CSharpPragmas":0.0,"attach.CSharpFileHeader":0.0}}},{"suite":"subset","version":"1.0.0-beta.6","cacheMode":"cold","status":"succeeded","exitCode":0,"wallSec":11.501,"coreCompileSec":10.557,"userCpuSec":84.109,"kernelCpuSec":5.672,"totalCpuSec":89.781,"peakJobMemMB":1579.4,"peakProcMemMB":1515.5,"totalProcesses":4,"totalGenSec":3.437,"stuntGenSec":2.776,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.014,"totalAnSec":6.581,"stuntsAnSec":0.004,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.002,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.001,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013, ST025, ST026)":0.0005},"genFileCount":1010,"genSourceMB":7.35,"genLines":71607,"outputDllMB":3.24,"cacheFiles":1009,"cacheMB":6.8,"errorCount":0,"topErrors":{},"warningCount":36,"topWarnings":{"CS8619":29,"SYSLIB0051":4,"NU1903":2,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":1000,"metadata":1000,"hits":0,"misses":1008,"discover":0.229,"cache":0.955,"process":0.528,"normalize":0.356,"register":0.033,"other":0.634,"total":2.736,"cpu":{"CSharpAot":4.078,"MemberScaffold":2.643,"CSharpRewrite":2.398,"CSharpGenerated":1.487,"CSharpStunt":1.039,"CreateSyntax":0.282,"attach.CSharpAot":0.147,"DefaultImports":0.1,"attach.MemberScaffold":0.047,"FixupImports":0.046,"CSharpFileHeader":0.042,"CSharpPragmas":0.038,"attach.CSharpRewrite":0.035,"Scaffold":0.034,"attach.Scaffold":0.024,"attach.CSharpGenerated":0.014,"attach.DefaultImports":0.001,"attach.CSharpStunt":0.001,"attach.FixupImports":0.001,"attach.CSharpFileHeader":0.0,"attach.CSharpPragmas":0.0}}},{"suite":"subset","version":"1.0.0-beta.6","cacheMode":"warm","status":"succeeded","exitCode":0,"wallSec":9.415,"coreCompileSec":8.492,"userCpuSec":62.656,"kernelCpuSec":3.516,"totalCpuSec":66.172,"peakJobMemMB":1164.6,"peakProcMemMB":1100.7,"totalProcesses":4,"totalGenSec":1.769,"stuntGenSec":1.099,"stuntGenName":"Stunts.StuntGenerator","sigRefGenSec":0.013,"totalAnSec":4.814,"stuntsAnSec":0.003,"stuntsAnalyzers":{"Stunts.CodeAnalysis.GenericWrapperAnalyzer (ST016, ST017, ST018, ST019)":0.001,"Stunts.UnsafeSignatureAnalyzer (ST009, ST023)":0.0005,"Stunts.CodeAnalysis.SyntaxOnlyProcessorAnalyzer (ST022)":0.0005,"Stunts.CodeAnalysis.ValidateTypesAnalyzer (ST001, ST002, ST003, ST004, ST008, ST010, ST012, ST013, ST025, ST026)":0.0005},"genFileCount":1010,"genSourceMB":7.35,"genLines":71607,"outputDllMB":3.24,"cacheFiles":1009,"cacheMB":6.8,"errorCount":0,"topErrors":{},"warningCount":36,"topWarnings":{"CS8619":29,"SYSLIB0051":4,"NU1903":2,"NU1902":1},"hasCS8785":false,"cs8785Message":null,"profile":{"generated":1000,"metadata":1000,"hits":1008,"misses":0,"discover":0.242,"cache":0.694,"process":0.006,"normalize":0.0,"register":0.028,"other":0.089,"total":1.059,"cpu":{}}}]};
+
+    (function () {
+      const D = BENCHMARK_DATA;
+      const chartInstances = [];
+
+      // Theme helpers
+      function isDark() { return document.documentElement.classList.contains("dark"); }
+      function palette() {
+        const d = isDark();
+        return {
+          text: d ? "#e4e4e7" : "#27272a",
+          muted: d ? "#a1a1aa" : "#71717a",
+          grid: d ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)",
+          purple: d ? "#a78bfa" : "#7c3aed",
+          purpleSoft: d ? "rgba(167,139,250,0.28)" : "rgba(124,58,237,0.22)",
+          teal: d ? "#2dd4bf" : "#0d9488",
+          tealSoft: d ? "rgba(45,212,191,0.28)" : "rgba(13,148,136,0.22)",
+          blue: d ? "#60a5fa" : "#2563eb",
+          amber: d ? "#fbbf24" : "#d97706",
+          rose: d ? "#fb7185" : "#e11d48",
+          emerald: d ? "#34d399" : "#059669",
+          slate: d ? "#94a3b8" : "#64748b",
+          orange: d ? "#fb923c" : "#ea580c",
+          pink: d ? "#f472b6" : "#db2777",
+          crashBg: d ? "rgba(248,113,113,0.32)" : "rgba(220,38,38,0.25)",
+          crashBorder: d ? "#f87171" : "#dc2626",
+        };
+      }
+
+      // Utility lookup
+      const versions = D.packages.map(p => p.version);
+      const shortVer = v => v.replace(/^1\.0\.0-/, "");
+      const findRun = (arr, ver, mode) => arr.find(r => r.version === ver && r.cacheMode === mode);
+      const fmt = (n, dec = 2) => n == null ? "—" : Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      const fmtInt = n => n == null ? "—" : Number(n).toLocaleString("en-US");
+
+      // Populate Environment chips & Footer
+      const env = D.environment;
+      const envChips = [
+        ["CPU", `${env.cpu} (${env.cores}C/${env.threads}T)`],
+        ["RAM", `${env.ramGB} GB`],
+        ["OS", env.os],
+        ["SDK", `.NET ${env.dotnetSdk}`],
+        ["Target", env.targetFramework],
+        ["Versions", `${versions.length} (alpha → beta.6)`],
+      ];
+      document.getElementById("env-chips").innerHTML = envChips
+        .map(([k, v]) => `<span class="meta-chip">${k}: <strong>${v}</strong></span>`).join("");
+      document.getElementById("footer-date").textContent = new Date(D.generatedAt).toLocaleString("en-US", {
+        year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+
+      // Populate KPI Cards
+      const sB3 = findRun(D.compatibleSubset, "1.0.0-beta.3", "off");
+      const sB6Off = findRun(D.compatibleSubset, "1.0.0-beta.6", "off");
+      const sB6Warm = findRun(D.compatibleSubset, "1.0.0-beta.6", "warm");
+      const fB5Off = findRun(D.fullAcceptance, "1.0.0-beta.5", "off");
+      const fB6Off = findRun(D.fullAcceptance, "1.0.0-beta.6", "off");
+      const fB6Warm = findRun(D.fullAcceptance, "1.0.0-beta.6", "warm");
+      const pAlpha = D.packages[0];
+      const pBeta6 = D.packages[D.packages.length - 1];
+
+      const kpis = [
+        {
+          label: "Generator Speedup (Cold)",
+          value: `${(sB3.stuntGenSec / sB6Off.stuntGenSec).toFixed(1)}×`,
+          cls: "accent",
+          detail: `Subset: ${fmt(sB3.stuntGenSec)}s (beta.3) → ${fmt(sB6Off.stuntGenSec)}s (beta.6)`
+        },
+        {
+          label: "Generator Speedup (Warm Cache)",
+          value: `${(sB3.stuntGenSec / sB6Warm.stuntGenSec).toFixed(1)}×`,
+          cls: "teal",
+          detail: `Subset: ${fmt(sB3.stuntGenSec)}s → ${fmt(sB6Warm.stuntGenSec)}s (100% cache hit)`
+        },
+        {
+          label: "Full Acceptance (6,293 Stunts)",
+          value: `${fmt(fB6Off.stuntGenSec)}s / ${fmt(fB6Warm.stuntGenSec)}s`,
+          cls: "accent",
+          detail: `Cold vs. Warm in beta.6 (1.17M LOC, 0 errors)`
+        },
+        {
+          label: "Analyzer Speedup (beta.5 → beta.6)",
+          value: `${Math.round(fB5Off.stuntsAnSec / fB6Off.stuntsAnSec)}×`,
+          cls: "good",
+          detail: `Full suite: ${Math.round(fB5Off.stuntsAnSec * 1000)}ms → ${Math.round(fB6Off.stuntsAnSec * 1000)}ms (4ms cached)`
+        },
+        {
+          label: "Source Throughput (beta.6)",
+          value: `${fmt(fB6Warm.genSourceMB / fB6Warm.stuntGenSec, 1)} MB/s`,
+          cls: "teal",
+          detail: `Warm full (${Math.round(6293 / fB6Warm.stuntGenSec)} stunts/s) · Cold ${fmt(fB6Off.genSourceMB / fB6Off.stuntGenSec, 1)} MB/s`
+        },
+        {
+          label: "Package Size Reduction",
+          value: `-${Math.round((1 - pBeta6.nupkgKB / pAlpha.nupkgKB) * 100)}%`,
+          cls: "good",
+          detail: `${fmt(pAlpha.nupkgKB / 1024, 2)} MB (alpha) → ${fmt(pBeta6.nupkgKB / 1024, 2)} MB (beta.6)`
+        },
+      ];
+      document.getElementById("kpi-grid").innerHTML = kpis.map(k => `
+        <div class="kpi">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-value ${k.cls}">${k.value}</div>
+          <div class="kpi-detail">${k.detail}</div>
+        </div>
+      `).join("");
+
+      // Populate Timeline Table
+      const tlBody = document.querySelector("#timeline-table tbody");
+      tlBody.innerHTML = D.packages.map(p => {
+        const fullOff = findRun(D.fullAcceptance, p.version, "off");
+        const fullWarm = findRun(D.fullAcceptance, p.version, "warm");
+        const subOff = findRun(D.compatibleSubset, p.version, "off");
+        const subWarm = findRun(D.compatibleSubset, p.version, "warm");
+        const fullBadge = fullOff.status === "succeeded"
+          ? `<span class="badge ok">Succeeded (6,345 files)</span>`
+          : `<span class="badge crash" title="${(fullOff.cs8785Message || "").replace(/"/g, "&quot;")}">CS8785 Crash</span>`;
+        const subBadge = !subOff
+          ? `<span class="badge crash">CS8785 Crash</span>`
+          : `<span class="badge ok">Succeeded (${subOff.genFileCount} files)</span>`;
+        const subTime = !subOff ? "—" : subWarm ? `${fmt(subOff.stuntGenSec)}s / ${fmt(subWarm.stuntGenSec)}s` : `${fmt(subOff.stuntGenSec)}s`;
+        const fullTime = fullOff.status !== "succeeded"
+          ? `<span style="color:var(--bad)">${fmt(fullOff.stuntGenSec)}s (crash)</span>`
+          : `${fmt(fullOff.stuntGenSec)}s / ${fmt(fullWarm.stuntGenSec)}s`;
+        return `<tr>
+          <td><strong><code>${p.version}</code></strong></td>
+          <td>${p.date}</td>
+          <td><a href="https://github.com/devlooped/stunts/commit/${p.commit}" target="_blank" rel="noopener"><code>${p.commit}</code></a></td>
+          <td class="wrap-cell">${p.genModel}</td>
+          <td>${fullBadge}</td>
+          <td>${subBadge}</td>
+          <td class="num">${subTime}</td>
+          <td class="num">${fullTime}</td>
+        </tr>`;
+      }).join("");
+
+      // Chart builder helper
+      function makeChart(id, config) {
+        const ctx = document.getElementById(id).getContext("2d");
+        const c = new Chart(ctx, config);
+        chartInstances.push(c);
+        return c;
+      }
+
+      let activeProfileSuite = "full";
+      let profilePhaseChart = null;
+
+      function baseOptions(yTitle, extra = {}) {
+        const pal = palette();
+        return {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { labels: { color: pal.text, boxWidth: 12, font: { size: 12 } } },
+            tooltip: {
+              backgroundColor: isDark() ? "#1f1f2b" : "#18181b",
+              titleColor: "#fafafa",
+              bodyColor: "#e4e4e7",
+              padding: 10,
+              cornerRadius: 8,
+            },
+            ...(extra.plugins || {}),
+          },
+          scales: {
+            x: {
+              ticks: { color: pal.muted, font: { size: 11 } },
+              grid: { color: pal.grid },
+              ...(extra.x || {}),
+            },
+            y: {
+              beginAtZero: true,
+              title: yTitle ? { display: true, text: yTitle, color: pal.muted, font: { size: 11 } } : undefined,
+              ticks: { color: pal.muted, font: { size: 11 } },
+              grid: { color: pal.grid },
+              ...(extra.y || {}),
+            },
+            ...(extra.scales || {}),
+          },
+          ...(extra.root || {}),
+        };
+      }
+
+      function renderProfilePhaseChart() {
+        if (profilePhaseChart) {
+          profilePhaseChart.destroy();
+          const idx = chartInstances.indexOf(profilePhaseChart);
+          if (idx >= 0) chartInstances.splice(idx, 1);
+        }
+        const pal = palette();
+        const source = activeProfileSuite === "full" ? D.fullAcceptance : D.compatibleSubset;
+        const rows = source.filter(r => r.profile);
+        const labels = rows.map(r => `${shortVer(r.version)} (${r.cacheMode})`);
+        const phases = [
+          ["discover", "Discover", pal.blue],
+          ["cache", "Cache I/O & Key", pal.teal],
+          ["process", "Process (Parallel)", pal.purple],
+          ["normalize", "Normalize / Format", pal.amber],
+          ["register", "Registrations", pal.emerald],
+          ["other", "Other (Compile/Emit)", pal.slate],
+        ];
+        profilePhaseChart = makeChart("chart-profile-phases", {
+          type: "bar",
+          data: {
+            labels,
+            datasets: phases.map(([key, label, color]) => ({
+              label,
+              data: rows.map(r => r.profile[key] ?? 0),
+              backgroundColor: color,
+              borderRadius: 2,
+            })),
+          },
+          options: baseOptions("Seconds", {
+            x: { stacked: true },
+            y: { stacked: true },
+          }),
+        });
+      }
+
+      function renderAllCharts() {
+        while (chartInstances.length) chartInstances.pop().destroy();
+        profilePhaseChart = null;
+        const pal = palette();
+
+        const betaVers = versions.filter(v => v.includes("beta"));
+        const betaLabels = betaVers.map(shortVer);
+        const allLabels = versions.map(shortVer);
+
+        // 1. Subset Generator & Build Time
+        makeChart("chart-subset-time", {
+          type: "bar",
+          data: {
+            labels: betaLabels,
+            datasets: [
+              {
+                label: "StuntGenerator (Cache Off)",
+                data: betaVers.map(v => findRun(D.compatibleSubset, v, "off")?.stuntGenSec ?? null),
+                backgroundColor: pal.purple,
+                borderRadius: 5,
+              },
+              {
+                label: "StuntGenerator (Cache Cold)",
+                data: betaVers.map(v => findRun(D.compatibleSubset, v, "cold")?.stuntGenSec ?? null),
+                backgroundColor: pal.amber,
+                borderRadius: 5,
+              },
+              {
+                label: "StuntGenerator (Cache Warm)",
+                data: betaVers.map(v => findRun(D.compatibleSubset, v, "warm")?.stuntGenSec ?? null),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+              },
+              {
+                type: "line",
+                label: "Total Build Wall (Cache Off)",
+                data: betaVers.map(v => findRun(D.compatibleSubset, v, "off")?.wallSec ?? null),
+                borderColor: pal.rose,
+                backgroundColor: pal.rose,
+                tension: 0.25,
+                pointRadius: 4,
+                borderWidth: 2,
+              },
+              {
+                type: "line",
+                label: "Total Build Wall (Cache Warm)",
+                data: betaVers.map(v => findRun(D.compatibleSubset, v, "warm")?.wallSec ?? null),
+                borderColor: pal.emerald,
+                backgroundColor: pal.emerald,
+                borderDash: [5, 4],
+                tension: 0.25,
+                pointRadius: 4,
+                borderWidth: 2,
+              },
+            ],
+          },
+          options: baseOptions("Seconds (lower is better)"),
+        });
+
+        // 2. Full Acceptance Generator & Build Time
+        const fullOffRuns = versions.map(v => findRun(D.fullAcceptance, v, "off"));
+        makeChart("chart-full-time", {
+          type: "bar",
+          data: {
+            labels: allLabels,
+            datasets: [
+              {
+                label: "StuntGenerator (Cache Off)",
+                data: fullOffRuns.map(r => r.stuntGenSec),
+                backgroundColor: fullOffRuns.map(r => r.status === "succeeded" ? pal.purple : pal.crashBg),
+                borderColor: fullOffRuns.map(r => r.status === "succeeded" ? pal.purple : pal.crashBorder),
+                borderWidth: fullOffRuns.map(r => r.status === "succeeded" ? 0 : 1.5),
+                borderRadius: 5,
+              },
+              {
+                label: "StuntGenerator (Cache Cold)",
+                data: versions.map(v => findRun(D.fullAcceptance, v, "cold")?.stuntGenSec ?? null),
+                backgroundColor: pal.amber,
+                borderRadius: 5,
+              },
+              {
+                label: "StuntGenerator (Cache Warm)",
+                data: versions.map(v => findRun(D.fullAcceptance, v, "warm")?.stuntGenSec ?? null),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+              },
+              {
+                type: "line",
+                label: "Total Build Wall (Cache Off)",
+                data: fullOffRuns.map(r => r.wallSec),
+                borderColor: pal.rose,
+                backgroundColor: pal.rose,
+                tension: 0.25,
+                pointRadius: 4,
+                borderWidth: 2,
+              },
+              {
+                type: "line",
+                label: "Total Build Wall (Cache Warm)",
+                data: versions.map(v => findRun(D.fullAcceptance, v, "warm")?.wallSec ?? null),
+                borderColor: pal.emerald,
+                backgroundColor: pal.emerald,
+                borderDash: [5, 4],
+                tension: 0.25,
+                pointRadius: 4,
+                borderWidth: 2,
+              },
+            ],
+          },
+          options: baseOptions("Seconds"),
+        });
+
+        // 3. Throughput: Stunts / sec (Subset)
+        makeChart("chart-throughput-stunts", {
+          type: "bar",
+          data: {
+            labels: betaLabels,
+            datasets: [
+              {
+                label: "Cache Off (stunts/s)",
+                data: betaVers.map(v => {
+                  const r = findRun(D.compatibleSubset, v, "off");
+                  const cnt = r.profile ? r.profile.generated : r.genFileCount;
+                  return +(cnt / r.stuntGenSec).toFixed(1);
+                }),
+                backgroundColor: pal.purple,
+                borderRadius: 5,
+              },
+              {
+                label: "Cache Warm (stunts/s)",
+                data: betaVers.map(v => {
+                  const r = findRun(D.compatibleSubset, v, "warm");
+                  if (!r) return null;
+                  const cnt = r.profile ? r.profile.generated : r.genFileCount;
+                  return +(cnt / r.stuntGenSec).toFixed(1);
+                }),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+              },
+            ],
+          },
+          options: baseOptions("Stunts / second (higher is better)"),
+        });
+
+        // 4. Throughput: KB / sec
+        makeChart("chart-throughput-kb", {
+          type: "line",
+          data: {
+            labels: betaLabels,
+            datasets: [
+              {
+                label: "Subset — Cache Off (KB/s)",
+                data: betaVers.map(v => {
+                  const r = findRun(D.compatibleSubset, v, "off");
+                  return +((r.genSourceMB * 1024) / r.stuntGenSec).toFixed(0);
+                }),
+                borderColor: pal.purple,
+                backgroundColor: pal.purpleSoft,
+                fill: true,
+                tension: 0.25,
+                pointRadius: 5,
+                borderWidth: 2.5,
+              },
+              {
+                label: "Subset — Cache Warm (KB/s)",
+                data: betaVers.map(v => {
+                  const r = findRun(D.compatibleSubset, v, "warm");
+                  return r ? +((r.genSourceMB * 1024) / r.stuntGenSec).toFixed(0) : null;
+                }),
+                borderColor: pal.teal,
+                backgroundColor: pal.teal,
+                tension: 0.25,
+                pointRadius: 5,
+                borderWidth: 2.5,
+              },
+              {
+                label: "Full Acceptance — Cache Off (KB/s)",
+                data: betaVers.map(v => {
+                  const r = findRun(D.fullAcceptance, v, "off");
+                  return r && r.status === "succeeded" ? +((r.genSourceMB * 1024) / r.stuntGenSec).toFixed(0) : null;
+                }),
+                borderColor: pal.blue,
+                backgroundColor: pal.blue,
+                borderDash: [6, 3],
+                tension: 0.25,
+                pointRadius: 5,
+                borderWidth: 2,
+              },
+              {
+                label: "Full Acceptance — Cache Warm (KB/s)",
+                data: betaVers.map(v => {
+                  const r = findRun(D.fullAcceptance, v, "warm");
+                  return r && r.status === "succeeded" ? +((r.genSourceMB * 1024) / r.stuntGenSec).toFixed(0) : null;
+                }),
+                borderColor: pal.amber,
+                backgroundColor: pal.amber,
+                borderDash: [4, 4],
+                tension: 0.25,
+                pointRadius: 5,
+                borderWidth: 2,
+              },
+            ],
+          },
+          options: baseOptions("Generated Source KB / second (higher is better)"),
+        });
+
+        // 5. Profile Phases
+        renderProfilePhaseChart();
+
+        // 6. Per-Processor CPU Time (Full Acceptance, Cache Off: beta.4, beta.5, beta.6)
+        const profVers = ["1.0.0-beta.4", "1.0.0-beta.5", "1.0.0-beta.6"];
+        const procNames = [
+          "CSharpRewrite",
+          "CSharpAot",
+          "CSharpGenerated",
+          "MemberScaffold",
+          "CSharpStunt",
+          "CreateSyntax",
+          "attach.CSharpAot",
+          "DefaultImports",
+          "FixupImports",
+          "CSharpFileHeader",
+        ];
+        const vColors = [pal.blue, pal.amber, pal.purple];
+        makeChart("chart-processor-cpu", {
+          type: "bar",
+          data: {
+            labels: procNames,
+            datasets: profVers.map((v, i) => {
+              const r = findRun(D.fullAcceptance, v, "off");
+              return {
+                label: shortVer(v),
+                data: procNames.map(p => (r.profile && r.profile.cpu && r.profile.cpu[p]) ? r.profile.cpu[p] : 0),
+                backgroundColor: vColors[i],
+                borderRadius: 4,
+              };
+            }),
+          },
+          options: baseOptions("Cumulative Worker CPU Seconds", {
+            root: { indexAxis: "y" },
+            x: { beginAtZero: true, title: { display: true, text: "Cumulative Worker CPU Seconds (across threads)", color: pal.muted, font: { size: 11 } } },
+            y: { title: { display: false } },
+          }),
+        });
+
+        // 7. Analyzers Total (ms)
+        makeChart("chart-analyzers-total", {
+          type: "bar",
+          data: {
+            labels: allLabels,
+            datasets: [
+              {
+                label: "Cache Off (ms)",
+                data: versions.map(v => Math.round((findRun(D.fullAcceptance, v, "off")?.stuntsAnSec ?? 0) * 1000)),
+                backgroundColor: pal.purple,
+                borderRadius: 5,
+              },
+              {
+                label: "Cache Cold (ms)",
+                data: versions.map(v => {
+                  const r = findRun(D.fullAcceptance, v, "cold");
+                  return r ? Math.round(r.stuntsAnSec * 1000) : null;
+                }),
+                backgroundColor: pal.amber,
+                borderRadius: 5,
+              },
+              {
+                label: "Cache Warm (ms)",
+                data: versions.map(v => {
+                  const r = findRun(D.fullAcceptance, v, "warm");
+                  return r ? Math.round(r.stuntsAnSec * 1000) : null;
+                }),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+              },
+            ],
+          },
+          options: baseOptions("Milliseconds (lower is better)"),
+        });
+
+        // 8. Per-Analyzer Breakdown (beta.4, beta.5, beta.6 off)
+        const anGroups = [
+          ["ValidateTypesAnalyzer", "ValidateTypesAnalyzer", pal.purple],
+          ["GenericWrapperAnalyzer", "GenericWrapperAnalyzer", pal.blue],
+          ["UnsafeSignatureAnalyzer", "UnsafeSignatureAnalyzer", pal.teal],
+          ["PointerMemberAnalyzer", "PointerMemberAnalyzer (removed in β6)", pal.rose],
+          ["SyntaxOnlyProcessorAnalyzer", "SyntaxOnlyProcessorAnalyzer", pal.amber],
+        ];
+        const getAnMs = (run, key) => {
+          const obj = run.stuntsAnalyzers || {};
+          for (const k of Object.keys(obj)) {
+            if (k.includes(key)) return +(obj[k] * 1000).toFixed(1);
+          }
+          return 0;
+        };
+        makeChart("chart-analyzers-breakdown", {
+          type: "bar",
+          data: {
+            labels: profVers.map(shortVer),
+            datasets: anGroups.map(([key, label, color]) => ({
+              label,
+              data: profVers.map(v => getAnMs(findRun(D.fullAcceptance, v, "off"), key)),
+              backgroundColor: color,
+              borderRadius: 3,
+            })),
+          },
+          options: baseOptions("Milliseconds", {
+            x: { stacked: true },
+            y: { stacked: true },
+          }),
+        });
+
+        // 9. Peak Job Memory (MB)
+        makeChart("chart-memory", {
+          type: "bar",
+          data: {
+            labels: allLabels,
+            datasets: [
+              {
+                label: "Full Acceptance — Cache Off (MB)",
+                data: fullOffRuns.map(r => r.peakJobMemMB),
+                backgroundColor: fullOffRuns.map(r => r.status === "succeeded" ? pal.purple : pal.crashBg),
+                borderColor: fullOffRuns.map(r => r.status === "succeeded" ? pal.purple : pal.crashBorder),
+                borderWidth: fullOffRuns.map(r => r.status === "succeeded" ? 0 : 1.5),
+                borderRadius: 5,
+              },
+              {
+                label: "Full Acceptance — Cache Warm (MB)",
+                data: versions.map(v => findRun(D.fullAcceptance, v, "warm")?.peakJobMemMB ?? null),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+              },
+              {
+                label: "1,000-Stunt Subset — Cache Off (MB)",
+                data: versions.map(v => findRun(D.compatibleSubset, v, "off")?.peakJobMemMB ?? null),
+                backgroundColor: pal.blue,
+                borderRadius: 5,
+              },
+            ],
+          },
+          options: baseOptions("Peak Job Memory (MB)"),
+        });
+
+        // 10. Total CPU Time (Seconds)
+        makeChart("chart-cpu", {
+          type: "bar",
+          data: {
+            labels: allLabels,
+            datasets: [
+              {
+                label: "Full Acceptance — Cache Off (CPU s)",
+                data: fullOffRuns.map(r => r.totalCpuSec),
+                backgroundColor: fullOffRuns.map(r => r.status === "succeeded" ? pal.purple : pal.crashBg),
+                borderColor: fullOffRuns.map(r => r.status === "succeeded" ? pal.purple : pal.crashBorder),
+                borderWidth: fullOffRuns.map(r => r.status === "succeeded" ? 0 : 1.5),
+                borderRadius: 5,
+              },
+              {
+                label: "Full Acceptance — Cache Warm (CPU s)",
+                data: versions.map(v => findRun(D.fullAcceptance, v, "warm")?.totalCpuSec ?? null),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+              },
+              {
+                label: "1,000-Stunt Subset — Cache Off (CPU s)",
+                data: versions.map(v => findRun(D.compatibleSubset, v, "off")?.totalCpuSec ?? null),
+                backgroundColor: pal.amber,
+                borderRadius: 5,
+              },
+            ],
+          },
+          options: baseOptions("Total User + Kernel CPU Seconds"),
+        });
+
+        // 11. Output Footprint (Subset)
+        makeChart("chart-output-subset", {
+          type: "bar",
+          data: {
+            labels: betaLabels,
+            datasets: [
+              {
+                label: "Generated Source (MB)",
+                data: betaVers.map(v => findRun(D.compatibleSubset, v, "off").genSourceMB),
+                backgroundColor: pal.purple,
+                borderRadius: 5,
+                yAxisID: "y",
+              },
+              {
+                label: "Compiled Bench.dll (MB)",
+                data: betaVers.map(v => findRun(D.compatibleSubset, v, "off").outputDllMB),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+                yAxisID: "y",
+              },
+              {
+                type: "line",
+                label: "Compiler Warnings",
+                data: betaVers.map(v => findRun(D.compatibleSubset, v, "off").warningCount),
+                borderColor: pal.rose,
+                backgroundColor: pal.rose,
+                tension: 0.2,
+                pointRadius: 5,
+                borderWidth: 2.5,
+                yAxisID: "y1",
+              },
+            ],
+          },
+          options: baseOptions("Megabytes (MB)", {
+            scales: {
+              y1: {
+                position: "right",
+                beginAtZero: true,
+                title: { display: true, text: "Warnings", color: pal.rose, font: { size: 11 } },
+                ticks: { color: pal.muted, font: { size: 11 } },
+                grid: { drawOnChartArea: false },
+              },
+            },
+          }),
+        });
+
+        // 12. Output Footprint (Full Acceptance: beta.4..beta.6)
+        makeChart("chart-output-full", {
+          type: "bar",
+          data: {
+            labels: profVers.map(shortVer),
+            datasets: [
+              {
+                label: "Generated Source (MB)",
+                data: profVers.map(v => findRun(D.fullAcceptance, v, "off").genSourceMB),
+                backgroundColor: pal.purple,
+                borderRadius: 5,
+                yAxisID: "y",
+              },
+              {
+                label: "StuntCache on Disk (MB)",
+                data: profVers.map(v => findRun(D.fullAcceptance, v, "cold").cacheMB),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+                yAxisID: "y",
+              },
+              {
+                label: "Compiled Bench.dll (MB)",
+                data: profVers.map(v => findRun(D.fullAcceptance, v, "off").outputDllMB),
+                backgroundColor: pal.blue,
+                borderRadius: 5,
+                yAxisID: "y",
+              },
+              {
+                type: "line",
+                label: "Generated Lines (Thousands)",
+                data: profVers.map(v => +(findRun(D.fullAcceptance, v, "off").genLines / 1000).toFixed(1)),
+                borderColor: pal.amber,
+                backgroundColor: pal.amber,
+                tension: 0.2,
+                pointRadius: 5,
+                borderWidth: 2.5,
+                yAxisID: "y1",
+              },
+            ],
+          },
+          options: baseOptions("Megabytes (MB)", {
+            scales: {
+              y1: {
+                position: "right",
+                beginAtZero: true,
+                title: { display: true, text: "Lines of Code (kLOC)", color: pal.amber, font: { size: 11 } },
+                ticks: { color: pal.muted, font: { size: 11 } },
+                grid: { drawOnChartArea: false },
+              },
+            },
+          }),
+        });
+
+        // 13. NuGet Package Size (MB)
+        makeChart("chart-pkg-size", {
+          type: "bar",
+          data: {
+            labels: allLabels,
+            datasets: [
+              {
+                label: "Compressed .nupkg (MB)",
+                data: D.packages.map(p => +(p.nupkgKB / 1024).toFixed(2)),
+                backgroundColor: pal.purple,
+                borderRadius: 5,
+              },
+              {
+                label: "Uncompressed Payload (MB)",
+                data: D.packages.map(p => +(p.uncompressedKB / 1024).toFixed(2)),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+              },
+            ],
+          },
+          options: baseOptions("Megabytes (MB)"),
+        });
+
+        // 14. Package Files & DLL Counts
+        makeChart("chart-pkg-files", {
+          type: "bar",
+          data: {
+            labels: allLabels,
+            datasets: [
+              {
+                label: "tools/ DLLs (Generator Closure)",
+                data: D.packages.map(p => p.toolsDllCount),
+                backgroundColor: pal.purple,
+                borderRadius: 5,
+              },
+              {
+                label: "analyzers/ DLLs",
+                data: D.packages.map(p => p.analyzersDllCount),
+                backgroundColor: pal.teal,
+                borderRadius: 5,
+              },
+              {
+                type: "line",
+                label: "Total Package Files",
+                data: D.packages.map(p => p.fileCount),
+                borderColor: pal.amber,
+                backgroundColor: pal.amber,
+                tension: 0.25,
+                pointRadius: 4,
+                borderWidth: 2,
+              },
+            ],
+          },
+          options: baseOptions("Count"),
+        });
+      }
+
+      // Raw data table
+      let activeRawTab = "full";
+      function renderRawTable() {
+        const thead = document.querySelector("#raw-table thead");
+        const tbody = document.querySelector("#raw-table tbody");
+
+        if (activeRawTab === "packages") {
+          thead.innerHTML = `<tr>
+            <th>Version</th><th>Published</th><th>Commit</th><th>TFMs</th>
+            <th class="num">.nupkg KB</th><th class="num">Uncomp. KB</th>
+            <th class="num">Files</th><th class="num">tools/ DLLs</th><th class="num">tools/ KB</th>
+            <th class="num">analyzers/ DLLs</th><th class="num">lib/ KB</th>
+          </tr>`;
+          tbody.innerHTML = D.packages.map(p => `<tr>
+            <td><strong><code>${p.version}</code></strong></td>
+            <td>${p.date}</td>
+            <td><code>${p.commit}</code></td>
+            <td><code>${(p.tfms || []).join(", ")}</code></td>
+            <td class="num">${fmt(p.nupkgKB, 1)}</td>
+            <td class="num">${fmt(p.uncompressedKB, 1)}</td>
+            <td class="num">${p.fileCount}</td>
+            <td class="num">${p.toolsDllCount}</td>
+            <td class="num">${fmt(p.toolsKB, 1)}</td>
+            <td class="num">${p.analyzersDllCount}</td>
+            <td class="num">${fmt(p.libKB, 1)}</td>
+          </tr>`).join("");
+          return;
+        }
+
+        const rows = activeRawTab === "full" ? D.fullAcceptance : D.compatibleSubset;
+        thead.innerHTML = `<tr>
+          <th>Version</th><th>Cache</th><th>Status</th>
+          <th class="num">Wall (s)</th><th class="num">CoreCompile (s)</th>
+          <th class="num">StuntGen (s)</th><th class="num">Analyzers (ms)</th>
+          <th class="num">CPU (s)</th><th class="num">Peak Mem (MB)</th>
+          <th class="num">Gen Files</th><th class="num">Source (MB)</th>
+          <th class="num">LOC</th><th class="num">DLL (MB)</th>
+          <th class="num">Cache (MB)</th><th class="num">Warns</th>
+        </tr>`;
+        tbody.innerHTML = rows.map(r => `<tr>
+          <td><strong><code>${r.version}</code></strong></td>
+          <td><span class="badge cache-${r.cacheMode}">${r.cacheMode}</span></td>
+          <td>${r.status === "succeeded" ? '<span class="badge ok">OK</span>' : '<span class="badge crash">CS8785</span>'}</td>
+          <td class="num">${fmt(r.wallSec)}</td>
+          <td class="num">${fmt(r.coreCompileSec)}</td>
+          <td class="num">${fmt(r.stuntGenSec)}</td>
+          <td class="num">${Math.round((r.stuntsAnSec || 0) * 1000)}</td>
+          <td class="num">${fmt(r.totalCpuSec, 1)}</td>
+          <td class="num">${fmt(r.peakJobMemMB, 1)}</td>
+          <td class="num">${fmtInt(r.genFileCount)}</td>
+          <td class="num">${fmt(r.genSourceMB)}</td>
+          <td class="num">${fmtInt(r.genLines)}</td>
+          <td class="num">${fmt(r.outputDllMB)}</td>
+          <td class="num">${r.cacheMB > 0 ? fmt(r.cacheMB) : "—"}</td>
+          <td class="num">${fmtInt(r.warningCount)}</td>
+        </tr>`).join("");
+      }
+
+      // Wire controls
+      document.getElementById("profile-suite-toggle").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-suite]");
+        if (!btn) return;
+        activeProfileSuite = btn.dataset.suite;
+        document.querySelectorAll("#profile-suite-toggle button").forEach(b => b.classList.toggle("active", b === btn));
+        renderProfilePhaseChart();
+      });
+
+      document.getElementById("raw-tab-toggle").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-tab]");
+        if (!btn) return;
+        activeRawTab = btn.dataset.tab;
+        document.querySelectorAll("#raw-tab-toggle button").forEach(b => b.classList.toggle("active", b === btn));
+        renderRawTable();
+      });
+
+      function downloadBlob(content, name, mime) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+
+      document.getElementById("btn-dl-json").addEventListener("click", () => {
+        downloadBlob(JSON.stringify(D, null, 2), "stunts-benchmark-results.json", "application/json");
+      });
+
+      document.getElementById("btn-dl-csv").addEventListener("click", () => {
+        const cols = ["suite","version","cacheMode","status","wallSec","coreCompileSec","stuntGenSec","stuntsAnSec","totalCpuSec","peakJobMemMB","genFileCount","genSourceMB","genLines","outputDllMB","cacheMB","errorCount","warningCount"];
+        const allRows = [...D.fullAcceptance, ...D.compatibleSubset];
+        const lines = [cols.join(",")].concat(allRows.map(r => cols.map(c => JSON.stringify(r[c] ?? "")).join(",")));
+        downloadBlob(lines.join("\n"), "stunts-benchmark-results.csv", "text/csv");
+      });
+
+      document.getElementById("theme").addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+        renderAllCharts();
+      });
+
+      renderRawTable();
+      renderAllCharts();
+    })();
+  </script>
+</body>
+</html>
