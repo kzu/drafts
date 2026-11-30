@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frontier AI Models: Astra, Sol, Fable &amp; Neon — Intelligence vs. Cost &amp; Time</title>
+  <meta name="description" content="Comparison of GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable 5.2, and Gemini 4 Neon at high and xhigh reasoning effort on Artificial Analysis Intelligence Index v5.0.2 vs. cost per task and time per task.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316a34a'/%3E%3Cpath d='M7 22 L13 15 L19 17 L25 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='22' r='2.3' fill='%23fff'/%3E%3Ccircle cx='13' cy='15' r='2.3' fill='%23fff'/%3E%3Ccircle cx='19' cy='17' r='2.3' fill='%23fff'/%3E%3Ccircle cx='25' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --radius: 0.75rem;
+      --bg: #ffffff;
+      --fg: #18181b;
+      --card: #ffffff;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --border: #e4e4e7;
+      --grid: rgba(24, 24, 27, 0.07);
+      --grid-strong: rgba(24, 24, 27, 0.14);
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      --astra: #2563eb;
+      --sol: #d97706;
+      --fable: #e11d48;
+      --neon: #16a34a;
+      color-scheme: light;
+    }
+    html.dark {
+      --bg: #0b0b0e;
+      --fg: #fafafa;
+      --card: #15151a;
+      --muted: #222229;
+      --muted-fg: #a1a1aa;
+      --border: #2b2b34;
+      --grid: rgba(255, 255, 255, 0.07);
+      --grid-strong: rgba(255, 255, 255, 0.16);
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      --astra: #60a5fa;
+      --sol: #fbbf24;
+      --fable: #fb7185;
+      --neon: #22c55e;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Geist, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    header.top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 6px;
+    }
+    header.top h1 {
+      font-size: 1.65rem;
+      line-height: 1.2;
+      margin: 0 0 6px;
+      letter-spacing: -0.025em;
+    }
+    header.top .lead {
+      margin: 0;
+      color: var(--muted-fg);
+      max-width: 56rem;
+      font-size: 0.94rem;
+    }
+    header.top .lead a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border);
+    }
+    header.top .lead a:hover {
+      text-decoration-color: var(--fg);
+    }
+
+    .top-tools {
+      display: flex;
+      gap: 8px;
+      flex: none;
+      align-items: center;
+    }
+
+    .icon-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .icon-btn:hover { background: var(--muted); }
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    html.dark .i-moon, html:not(.dark) .i-sun { display: none; }
+
+    /* Toolbar / Legend Bar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .model-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .model-chip:hover { background: var(--muted); }
+    .model-chip.off { opacity: 0.38; }
+    .model-chip .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--c);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 24%, transparent);
+    }
+    .model-chip .creator {
+      font-weight: 400;
+      color: var(--muted-fg);
+      font-size: 0.77rem;
+    }
+
+    .dot-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--muted);
+      font-size: 0.8rem;
+      color: var(--muted-fg);
+    }
+    .dot-key-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--fg);
+    }
+    .dot-ring {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 2.5px solid var(--fg);
+      background: var(--card);
+      display: inline-block;
+    }
+    .dot-solid {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--fg);
+      display: inline-block;
+    }
+
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted-fg);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .seg button.active {
+      background: var(--card);
+      color: var(--fg);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .toggle-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted-fg);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .toggle-btn:hover { background: var(--muted); color: var(--fg); }
+    .toggle-btn.active {
+      background: color-mix(in srgb, var(--neon) 12%, var(--card));
+      border-color: color-mix(in srgb, var(--neon) 45%, var(--border));
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    /* Hero Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1060px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .card-head h2 {
+      margin: 0 0 3px;
+      font-size: 1.08rem;
+      letter-spacing: -0.015em;
+    }
+    .card-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted-fg);
+    }
+    .chart-box {
+      position: relative;
+      height: 430px;
+      width: 100%;
+    }
+    @media (max-width: 640px) {
+      .chart-box { height: 350px; }
+      header.top h1 { font-size: 1.35rem; }
+    }
+
+    /* KPI Strip */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1060px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .kpis { grid-template-columns: 1fr; }
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--c);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .kpi-name .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--c);
+      flex: none;
+    }
+    .kpi-lab {
+      font-size: 0.76rem;
+      color: var(--muted-fg);
+    }
+    .kpi-rows {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 12px;
+      font-size: 0.84rem;
+      align-items: baseline;
+    }
+    .kpi-label {
+      color: var(--muted-fg);
+      font-size: 0.78rem;
+    }
+    .kpi-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .kpi-val .arrow {
+      color: var(--muted-fg);
+      font-weight: 400;
+      margin: 0 3px;
+    }
+    .kpi-delta {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--muted-fg);
+      display: flex;
+      justify-content: space-between;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-delta strong { color: var(--fg); }
+
+    /* Table & Benchmarks Section */
+    .section-gap { margin-bottom: 20px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 9px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted-fg);
+      font-weight: 600;
+      background: color-mix(in srgb, var(--muted) 55%, transparent);
+    }
+    th:first-child, td:first-child,
+    th:nth-child(2), td:nth-child(2) {
+      text-align: left;
+    }
+    tbody tr:hover {
+      background: color-mix(in srgb, var(--muted) 55%, transparent);
+    }
+    .model-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .model-cell .bar {
+      width: 4px;
+      height: 16px;
+      border-radius: 3px;
+      background: var(--c);
+    }
+    .pill {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .pill-high {
+      border: 1.5px solid var(--c);
+      color: var(--c);
+      background: color-mix(in srgb, var(--c) 8%, transparent);
+    }
+    .pill-xhigh {
+      background: var(--c);
+      color: #ffffff;
+    }
+    html.dark .pill-xhigh.dark-ink {
+      color: #0b0b0e;
+    }
+    .pill-other {
+      border: 1px solid var(--border);
+      color: var(--muted-fg);
+      background: var(--muted);
+    }
+    .best-val {
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .sub-num {
+      font-size: 0.76rem;
+      color: var(--muted-fg);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .bench-box {
+      position: relative;
+      height: 360px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted-fg);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Artificial Analysis · Intelligence Index v5.0.2</div>
+        <h1>Frontier Model Efficiency: Astra, Sol, Fable &amp; Neon</h1>
+        <p class="lead">
+          Comparing the latest reasoning releases — <strong>GPT-6.2 Astra</strong>, <strong>GPT-6.2 Sol</strong>,
+          <strong>Claude Fable 5.2</strong>, and <strong>Gemini 4 Neon</strong> — at <strong>high</strong> and <strong>xhigh</strong>
+          reasoning effort across intelligence, cost per task, and time per task.
+          Source: <a href="https://artificialanalysis.ai/?models=gpt-6-2-sol-xhigh%2Cgpt-6-2-astra-xhigh%2Cclaude-fable-5-2-xhigh%2Cgemini-4-neon%2Cgemini-4-neon-high%2Cgpt-6-2-sol-high%2Cclaude-fable-5-2-high%2Cgpt-6-2-astra-high&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">artificialanalysis.ai</a> (snapshot Nov 30, 2026).
+        </p>
+      </div>
+      <div class="top-tools">
+        <button id="themeBtn" class="icon-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Interactive Legend & Global Controls -->
+    <div class="toolbar">
+      <div class="legend-group" id="modelChips"></div>
+      <div class="dot-key" aria-label="Effort marker legend">
+        <span class="dot-key-item"><span class="dot-ring"></span> high</span>
+        <span class="dot-key-item"><span class="dot-solid"></span> xhigh</span>
+      </div>
+      <div class="controls-right">
+        <div class="seg" role="group" aria-label="Effort range">
+          <button type="button" id="effHighXhigh" class="active">High &amp; Xhigh</button>
+          <button type="button" id="effAll">All Efforts</button>
+        </div>
+        <button type="button" id="paretoBtn" class="toggle-btn" title="Overlay Pareto efficiency frontier">
+          <span>Pareto frontier</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Line Charts -->
+    <section class="charts-grid" aria-label="Efficiency line charts">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="intelligence-vs-cost">Intelligence Index vs. Cost per Task</h2>
+            <p class="card-sub">Higher &amp; further left is better · USD per Intelligence Index task</p>
+          </div>
+          <div class="seg" role="group" aria-label="Cost axis scale">
+            <button type="button" id="costLog" class="active">Log</button>
+            <button type="button" id="costLinear">Linear</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="costChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="intelligence-vs-time">Intelligence Index vs. Time per Task</h2>
+            <p class="card-sub">Higher &amp; further left is better · Inference minutes per task</p>
+          </div>
+          <div class="seg" role="group" aria-label="Time axis scale">
+            <button type="button" id="timeLinear" class="active">Linear</button>
+            <button type="button" id="timeLog">Log</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="timeChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Summary KPI Cards -->
+    <section class="kpis" id="kpiGrid" aria-label="Model summary cards"></section>
+
+    <!-- Detailed Metrics Table -->
+    <section class="card section-gap">
+      <div class="card-head">
+        <div>
+          <h2 id="metrics-table">Exact High &amp; Xhigh Metrics</h2>
+          <p class="card-sub">Cost includes input (cached + uncached) and output (reasoning + answer) tokens per task; Neon tops out at xhigh</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Effort</th>
+              <th>Intelligence</th>
+              <th>Cost / Task</th>
+              <th>Time / Task</th>
+              <th>Output Tokens</th>
+              <th>Reasoning Share</th>
+              <th>Δ High → Xhigh</th>
+            </tr>
+          </thead>
+          <tbody id="metricsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Component Benchmarks -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="component-benchmarks">Component Evaluations (Intelligence Index v5.0.2)</h2>
+          <p class="card-sub">Percentage scores across 9 benchmark metrics (Non-Hallucination = 1 − AA-Omniscience hallucination rate)</p>
+        </div>
+        <div class="seg" role="group" aria-label="Benchmark effort level">
+          <button type="button" id="benchXhigh" class="active">xhigh</button>
+          <button type="button" id="benchHigh">high</button>
+        </div>
+      </div>
+      <div class="bench-box">
+        <canvas id="benchChart"></canvas>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        Data extracted from <a href="https://artificialanalysis.ai/?models=gpt-6-2-sol-xhigh%2Cgpt-6-2-astra-xhigh%2Cclaude-fable-5-2-xhigh%2Cgemini-4-neon%2Cgemini-4-neon-high%2Cgpt-6-2-sol-high%2Cclaude-fable-5-2-high%2Cgpt-6-2-astra-high&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">Artificial Analysis</a> on Nov 30, 2026 (Intelligence Index v5.0.2, API Performance Benchmarking v3).
+      </div>
+      <div>
+        Gemini 4 Neon's top reasoning tier is <code>xhigh</code> (no <code>max</code> tier), making <code>high</code> &amp; <code>xhigh</code> the shared frontier band across all four models.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const MODELS = [
+      {
+        id: "astra",
+        shortName: "Astra",
+        name: "GPT-6.2 Astra",
+        creator: "OpenAI",
+        releaseDate: "2026-11-17",
+        colorVar: "--astra",
+        darkInk: true,
+        points: [
+          { effort: "low",    slug: "gpt-6-2-astra-low",    intelligence: 45.65, costTotal: 0.6617, costInput: 0.4531, costOutput: 0.2087, costReasoning: 0.0590, costAnswer: 0.1496, timeSec: 130.49, timeMin: 2.17,  tokensOutput: 5216,  tokensReasoning: 1476,  tokensAnswer: 3741,  benchmarks: { terminalBench41: 51.0, frontierCode20: 32.7, hleDiamond: 47.7, omniscienceAcc: 60.6, nonHallucination: 44.2, gdpPdf: 28.0, tbScience: 51.0, critPtHard: 61.0, automationBench: 68.6 } },
+          { effort: "medium", slug: "gpt-6-2-astra-medium", intelligence: 57.05, costTotal: 1.6177, costInput: 1.0911, costOutput: 0.5266, costReasoning: 0.2219, costAnswer: 0.3047, timeSec: 326.20, timeMin: 5.44,  tokensOutput: 13165, tokensReasoning: 5547,  tokensAnswer: 7617,  benchmarks: { terminalBench41: 59.1, frontierCode20: 46.6, hleDiamond: 56.0, omniscienceAcc: 64.2, nonHallucination: 45.9, gdpPdf: 28.4, tbScience: 74.8, critPtHard: 67.5, automationBench: 72.8 } },
+          { effort: "high",   slug: "gpt-6-2-astra-high",   intelligence: 60.29, costTotal: 2.0739, costInput: 1.3608, costOutput: 0.7131, costReasoning: 0.3173, costAnswer: 0.3959, timeSec: 432.64, timeMin: 7.21,  tokensOutput: 17828, tokensReasoning: 7931,  tokensAnswer: 9897,  benchmarks: { terminalBench41: 62.1, frontierCode20: 47.1, hleDiamond: 65.9, omniscienceAcc: 66.3, nonHallucination: 41.9, gdpPdf: 28.6, tbScience: 75.2, critPtHard: 71.5, automationBench: 76.0 } },
+          { effort: "xhigh",  slug: "gpt-6-2-astra-xhigh",  intelligence: 61.76, costTotal: 2.5211, costInput: 1.6316, costOutput: 0.8895, costReasoning: 0.4438, costAnswer: 0.4457, timeSec: 538.93, timeMin: 8.98,  tokensOutput: 22238, tokensReasoning: 11095, tokensAnswer: 11143, benchmarks: { terminalBench41: 66.2, frontierCode20: 49.0, hleDiamond: 67.3, omniscienceAcc: 67.2, nonHallucination: 42.3, gdpPdf: 28.0, tbScience: 78.6, critPtHard: 70.5, automationBench: 76.1 } },
+          { effort: "max",    slug: "gpt-6-2-astra",        intelligence: 62.19, costTotal: 3.9979, costInput: 2.3567, costOutput: 1.6412, costReasoning: 1.0460, costAnswer: 0.5952, timeSec: 984.38, timeMin: 16.41, tokensOutput: 41029, tokensReasoning: 26150, tokensAnswer: 14880, benchmarks: { terminalBench41: 64.6, frontierCode20: 45.4, hleDiamond: 72.2, omniscienceAcc: 68.6, nonHallucination: 40.9, gdpPdf: 29.8, tbScience: 78.1, critPtHard: 71.5, automationBench: 77.2 } }
+        ]
+      },
+      {
+        id: "sol",
+        shortName: "Sol",
+        name: "GPT-6.2 Sol",
+        creator: "OpenAI",
+        releaseDate: "2026-11-17",
+        colorVar: "--sol",
+        darkInk: true,
+        points: [
+          { effort: "low",    slug: "gpt-6-2-sol-low",    intelligence: 40.55, costTotal: 0.1836, costInput: 0.1238, costOutput: 0.0598, costReasoning: 0.0131, costAnswer: 0.0467, timeSec: 98.22,  timeMin: 1.64,  tokensOutput: 5980,  tokensReasoning: 1310,  tokensAnswer: 4670,  benchmarks: { terminalBench41: 37.9, frontierCode20: 31.4, hleDiamond: 34.5, omniscienceAcc: 54.6, nonHallucination: 34.2, gdpPdf: 28.6, tbScience: 37.1, critPtHard: 58.0, automationBench: 63.2 } },
+          { effort: "medium", slug: "gpt-6-2-sol-medium", intelligence: 52.43, costTotal: 0.4061, costInput: 0.2695, costOutput: 0.1365, costReasoning: 0.0440, costAnswer: 0.0925, timeSec: 222.32, timeMin: 3.71,  tokensOutput: 13651, tokensReasoning: 4402,  tokensAnswer: 9249,  benchmarks: { terminalBench41: 53.5, frontierCode20: 41.4, hleDiamond: 50.7, omniscienceAcc: 59.2, nonHallucination: 38.9, gdpPdf: 29.2, tbScience: 60.5, critPtHard: 64.0, automationBench: 70.3 } },
+          { effort: "high",   slug: "gpt-6-2-sol-high",   intelligence: 54.84, costTotal: 0.5636, costInput: 0.3620, costOutput: 0.2016, costReasoning: 0.0812, costAnswer: 0.1204, timeSec: 327.05, timeMin: 5.45,  tokensOutput: 20160, tokensReasoning: 8116,  tokensAnswer: 12044, benchmarks: { terminalBench41: 58.1, frontierCode20: 40.2, hleDiamond: 58.3, omniscienceAcc: 61.4, nonHallucination: 40.0, gdpPdf: 28.8, tbScience: 67.6, critPtHard: 61.5, automationBench: 69.9 } },
+          { effort: "xhigh",  slug: "gpt-6-2-sol-xhigh",  intelligence: 55.63, costTotal: 0.6480, costInput: 0.4047, costOutput: 0.2432, costReasoning: 0.1105, costAnswer: 0.1327, timeSec: 380.80, timeMin: 6.35,  tokensOutput: 24323, tokensReasoning: 11055, tokensAnswer: 13268, benchmarks: { terminalBench41: 55.1, frontierCode20: 42.8, hleDiamond: 61.8, omniscienceAcc: 60.7, nonHallucination: 43.8, gdpPdf: 28.4, tbScience: 66.7, critPtHard: 62.5, automationBench: 70.6 } },
+          { effort: "max",    slug: "gpt-6-2-sol",        intelligence: 57.26, costTotal: 1.0144, costInput: 0.6108, costOutput: 0.4036, costReasoning: 0.2280, costAnswer: 0.1756, timeSec: 619.72, timeMin: 10.33, tokensOutput: 40360, tokensReasoning: 22800, tokensAnswer: 17561, benchmarks: { terminalBench41: 60.1, frontierCode20: 44.4, hleDiamond: 64.0, omniscienceAcc: 61.6, nonHallucination: 44.6, gdpPdf: 30.0, tbScience: 67.6, critPtHard: 62.5, automationBench: 71.3 } }
+        ]
+      },
+      {
+        id: "fable",
+        shortName: "Fable",
+        name: "Claude Fable 5.2",
+        creator: "Anthropic",
+        releaseDate: "2026-11-09",
+        colorVar: "--fable",
+        darkInk: true,
+        points: [
+          { effort: "low",    slug: "claude-fable-5-2-low",    intelligence: 53.89, costTotal: 3.0972,  costInput: 1.6731,  costOutput: 1.4241,  costReasoning: 0.6537, costAnswer: 0.7704, timeSec: 324.46,  timeMin: 5.41,  tokensOutput: 35860,  tokensReasoning: 16503,  tokensAnswer: 19357, benchmarks: { terminalBench41: 54.5, frontierCode20: 38.4, hleDiamond: 60.8, omniscienceAcc: 76.3, nonHallucination: 43.6, gdpPdf: 26.8, tbScience: 53.8, critPtHard: 60.0, automationBench: 68.0 } },
+          { effort: "medium", slug: "claude-fable-5-2-medium", intelligence: 56.32, costTotal: 3.8026,  costInput: 2.0924,  costOutput: 1.7102,  costReasoning: 0.8170, costAnswer: 0.8932, timeSec: 395.87,  timeMin: 6.60,  tokensOutput: 43131,  tokensReasoning: 20675,  tokensAnswer: 22456, benchmarks: { terminalBench41: 54.5, frontierCode20: 41.3, hleDiamond: 66.3, omniscienceAcc: 77.0, nonHallucination: 41.5, gdpPdf: 23.8, tbScience: 60.5, critPtHard: 61.5, automationBench: 68.8 } },
+          { effort: "high",   slug: "claude-fable-5-2-high",   intelligence: 61.87, costTotal: 9.0784,  costInput: 5.1901,  costOutput: 3.8883,  costReasoning: 2.3148, costAnswer: 1.5735, timeSec: 891.25,  timeMin: 14.85, tokensOutput: 97841,  tokensReasoning: 58241,  tokensAnswer: 39600, benchmarks: { terminalBench41: 60.1, frontierCode20: 49.1, hleDiamond: 73.8, omniscienceAcc: 77.2, nonHallucination: 42.0, gdpPdf: 21.8, tbScience: 70.0, critPtHard: 73.0, automationBench: 71.4 } },
+          { effort: "xhigh",  slug: "claude-fable-5-2-xhigh",  intelligence: 62.22, costTotal: 14.8286, costInput: 8.3979,  costOutput: 6.4307,  costReasoning: 4.2227, costAnswer: 2.2080, timeSec: 1459.46, timeMin: 24.32, tokensOutput: 161944, tokensReasoning: 106356, tokensAnswer: 55588, benchmarks: { terminalBench41: 61.6, frontierCode20: 47.6, hleDiamond: 75.8, omniscienceAcc: 78.0, nonHallucination: 39.6, gdpPdf: 21.4, tbScience: 67.6, critPtHard: 73.5, automationBench: 74.2 } },
+          { effort: "max",    slug: "claude-fable-5-2",        intelligence: 64.77, costTotal: 26.5386, costInput: 15.6468, costOutput: 10.8918, costReasoning: 7.6666, costAnswer: 3.2252, timeSec: 2456.45, timeMin: 40.94, tokensOutput: 273776, tokensReasoning: 192701, tokensAnswer: 81075, benchmarks: { terminalBench41: 61.6, frontierCode20: 48.8, hleDiamond: 80.2, omniscienceAcc: 79.1, nonHallucination: 40.7, gdpPdf: 24.2, tbScience: 73.3, critPtHard: 76.5, automationBench: 76.4 } }
+        ]
+      },
+      {
+        id: "neon",
+        shortName: "Neon",
+        name: "Gemini 4 Neon",
+        creator: "Google",
+        releaseDate: "2026-11-18",
+        colorVar: "--neon",
+        darkInk: true,
+        points: [
+          { effort: "low",    slug: "gemini-4-neon-low",    intelligence: 44.08, costTotal: 0.8819, costInput: 0.5560, costOutput: 0.3259, costReasoning: 0.1336, costAnswer: 0.1923, timeSec: 223.27,  timeMin: 3.72,  tokensOutput: 21726,  tokensReasoning: 8904,  tokensAnswer: 12822, benchmarks: { terminalBench41: 32.8, frontierCode20: 26.9, hleDiamond: 54.2, omniscienceAcc: 56.6, nonHallucination: 81.2, gdpPdf: 31.4, tbScience: 27.1, critPtHard: 62.0, automationBench: 76.0 } },
+          { effort: "medium", slug: "gemini-4-neon-medium", intelligence: 54.91, costTotal: 1.9046, costInput: 1.1546, costOutput: 0.7500, costReasoning: 0.3584, costAnswer: 0.3916, timeSec: 508.73,  timeMin: 8.48,  tokensOutput: 50000,  tokensReasoning: 23894, tokensAnswer: 26106, benchmarks: { terminalBench41: 55.1, frontierCode20: 36.9, hleDiamond: 63.6, omniscienceAcc: 57.9, nonHallucination: 83.8, gdpPdf: 32.8, tbScience: 54.8, critPtHard: 61.5, automationBench: 77.8 } },
+          { effort: "high",   slug: "gemini-4-neon-high",   intelligence: 59.82, costTotal: 3.7427, costInput: 2.3899, costOutput: 1.3528, costReasoning: 0.6942, costAnswer: 0.6586, timeSec: 921.07,  timeMin: 15.35, tokensOutput: 90188,  tokensReasoning: 46280, tokensAnswer: 43907, benchmarks: { terminalBench41: 63.6, frontierCode20: 43.3, hleDiamond: 68.4, omniscienceAcc: 59.4, nonHallucination: 86.1, gdpPdf: 33.4, tbScience: 65.7, critPtHard: 59.0, automationBench: 79.2 } },
+          { effort: "xhigh",  slug: "gemini-4-neon",        intelligence: 61.55, costTotal: 6.4448, costInput: 4.3204, costOutput: 2.1245, costReasoning: 1.2076, costAnswer: 0.9169, timeSec: 1397.41, timeMin: 23.29, tokensOutput: 141631, tokensReasoning: 80503, tokensAnswer: 61127, benchmarks: { terminalBench41: 65.2, frontierCode20: 44.4, hleDiamond: 71.3, omniscienceAcc: 60.5, nonHallucination: 85.6, gdpPdf: 28.0, tbScience: 70.0, critPtHard: 60.5, automationBench: 79.3 } }
+        ]
+      }
+    ];
+
+    const BENCHMARKS = [
+      { key: "terminalBench41",  label: "Terminal-Bench 4.1" },
+      { key: "frontierCode20",   label: "FrontierCode 2.0" },
+      { key: "hleDiamond",       label: "HLE-Diamond" },
+      { key: "omniscienceAcc",   label: "Omniscience Acc." },
+      { key: "nonHallucination", label: "Non-Hallucination" },
+      { key: "tbScience",        label: "TB-Science" },
+      { key: "critPtHard",       label: "CritPt v2 Hard" },
+      { key: "automationBench",  label: "AutomationBench" },
+      { key: "gdpPdf",           label: "GDP.pdf All-Pass" }
+    ];
+
+    const state = {
+      visible: { astra: true, sol: true, fable: true, neon: true },
+      effortMode: "high-xhigh", // "high-xhigh" | "all"
+      costScale: "logarithmic", // "logarithmic" | "linear"
+      timeScale: "linear",      // "linear" | "logarithmic"
+      showPareto: false,
+      benchEffort: "xhigh"
+    };
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function fmtCost(v) {
+      return "$" + v.toFixed(2);
+    }
+
+    function fmtMin(v) {
+      return v.toFixed(1) + "m";
+    }
+
+    function fmtTokens(n) {
+      return (n / 1000).toFixed(1) + "k";
+    }
+
+    function getFilteredPoints(model) {
+      if (state.effortMode === "high-xhigh") {
+        return model.points.filter(p => p.effort === "high" || p.effort === "xhigh");
+      }
+      return model.points;
+    }
+
+    function computePareto(xKey) {
+      const all = [];
+      for (const m of MODELS) {
+        if (!state.visible[m.id]) continue;
+        for (const p of getFilteredPoints(m)) {
+          all.push({ x: p[xKey], y: p.intelligence });
+        }
+      }
+      all.sort((a, b) => a.x - b.x || b.y - a.y);
+      const frontier = [];
+      let bestY = -Infinity;
+      for (const pt of all) {
+        if (pt.y > bestY) {
+          frontier.push(pt);
+          bestY = pt.y;
+        }
+      }
+      return frontier;
+    }
+
+    // Per-chart smart label offsets so no pill ever overlaps another pill, line, or dot
+    const LABEL_OFFSETS = {
+      cost: {
+        "sol:high":    { dx: 0,   dy: 20,  align: "center" },
+        "sol:xhigh":   { dx: 12,  dy: -18, align: "left" },
+        "astra:high":  { dx: 0,   dy: 20,  align: "center" },
+        "astra:xhigh": { dx: 0,   dy: -20, align: "center" },
+        "neon:high":   { dx: 0,   dy: 20,  align: "center" },
+        "neon:xhigh":  { dx: -12, dy: -18, align: "right" },
+        "fable:high":  { dx: 0,   dy: 20,  align: "center" },
+        "fable:xhigh": { dx: -4,  dy: -20, align: "right" }
+      },
+      time: {
+        "sol:high":    { dx: 0,   dy: 20,  align: "center" },
+        "sol:xhigh":   { dx: 12,  dy: -16, align: "left" },
+        "astra:high":  { dx: -12, dy: 4,   align: "right" },
+        "astra:xhigh": { dx: 0,   dy: -20, align: "center" },
+        "neon:high":   { dx: 0,   dy: 20,  align: "center" },
+        "neon:xhigh":  { dx: 0,   dy: 20,  align: "center" },
+        "fable:high":  { dx: 0,   dy: -20, align: "center" },
+        "fable:xhigh": { dx: -4,  dy: -20, align: "right" }
+      }
+    };
+
+    function makeEffortLabelPlugin(chartKind) {
+      return {
+        id: "effortLabels_" + chartKind,
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea } = chart;
+          const isDark = document.documentElement.classList.contains("dark");
+          const cardBg = cssVar("--card");
+          const mutedFg = cssVar("--muted-fg");
+          const placedRects = [];
+
+          function overlaps(r) {
+            return placedRects.some(p =>
+              !(r.x + r.w + 4 < p.x || p.x + p.w + 4 < r.x || r.y + r.h + 3 < p.y || p.y + p.h + 3 < r.y)
+            );
+          }
+
+          function drawPill(x, y, text, color, styleType, align) {
+            ctx.save();
+            ctx.font = styleType === "xhigh"
+              ? "700 11px Geist, Inter, system-ui, sans-serif"
+              : "600 11px Geist, Inter, system-ui, sans-serif";
+            const tw = ctx.measureText(text).width;
+            const padX = 6;
+            const h = 18;
+            const w = tw + padX * 2;
+
+            let rx = x - w / 2;
+            if (align === "left") rx = x;
+            else if (align === "right") rx = x - w;
+            let ry = y - h / 2;
+
+            // Clamp inside chart area
+            rx = Math.max(chartArea.left + 4, Math.min(chartArea.right - w - 4, rx));
+            ry = Math.max(chartArea.top + 4, Math.min(chartArea.bottom - h - 4, ry));
+
+            const rect = { x: rx, y: ry, w, h };
+            if (overlaps(rect)) {
+              for (const shift of [22, -22, 36, -36]) {
+                const cand = { x: rx, y: Math.max(chartArea.top + 4, Math.min(chartArea.bottom - h - 4, ry + shift)), w, h };
+                if (!overlaps(cand)) {
+                  rect.y = cand.y;
+                  break;
+                }
+              }
+            }
+            placedRects.push(rect);
+
+            const r = 9;
+            ctx.beginPath();
+            ctx.roundRect(rect.x, rect.y, rect.w, rect.h, r);
+            if (styleType === "xhigh") {
+              ctx.fillStyle = color;
+              ctx.fill();
+              ctx.fillStyle = isDark ? "#0b0b0e" : "#ffffff";
+            } else if (styleType === "high") {
+              ctx.fillStyle = cardBg;
+              ctx.fill();
+              ctx.lineWidth = 1.5;
+              ctx.strokeStyle = color;
+              ctx.stroke();
+              ctx.fillStyle = color;
+            } else {
+              ctx.fillStyle = cardBg;
+              ctx.fill();
+              ctx.lineWidth = 1;
+              ctx.strokeStyle = cssVar("--border");
+              ctx.stroke();
+              ctx.fillStyle = mutedFg;
+            }
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(text, rect.x + rect.w / 2, rect.y + rect.h / 2 + 0.5);
+            ctx.restore();
+            return rect;
+          }
+
+          chart.data.datasets.forEach((ds, dsIdx) => {
+            if (ds.isPareto) return;
+            const meta = chart.getDatasetMeta(dsIdx);
+            if (meta.hidden) return;
+            const model = ds.modelRef;
+            const color = ds.borderColor;
+
+            // Draw subtle directional arrow midway between consecutive effort points
+            const pts = meta.data;
+            for (let i = 0; i < pts.length - 1; i++) {
+              const p1 = pts[i];
+              const p2 = pts[i + 1];
+              const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+              if (dist > 34) {
+                const mx = (p1.x + p2.x) / 2;
+                const my = (p1.y + p2.y) / 2;
+                const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+                ctx.save();
+                ctx.translate(mx, my);
+                ctx.rotate(angle);
+                ctx.beginPath();
+                ctx.moveTo(5, 0);
+                ctx.lineTo(-3.5, -4);
+                ctx.lineTo(-3.5, 4);
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.restore();
+              }
+            }
+
+            // Draw dot effort labels + model name tag on xhigh pill
+            pts.forEach((ptEl, idx) => {
+              const raw = ds.data[idx];
+              const eff = raw.pointRef.effort;
+              const isHX = eff === "high" || eff === "xhigh";
+              if (state.effortMode === "all" && !isHX && eff !== "max") return;
+
+              const key = model.id + ":" + eff;
+              let cfg = LABEL_OFFSETS[chartKind][key] || { dx: 0, dy: -18, align: "center" };
+              if (state.effortMode === "all" && eff === "max") {
+                cfg = { dx: 10, dy: -14, align: "left" };
+              }
+              if (chartKind === "cost" && state.costScale === "linear" && model.id === "sol") {
+                cfg = eff === "high"
+                  ? { dx: 10, dy: 16, align: "left" }
+                  : { dx: 10, dy: -18, align: "left" };
+              }
+              if (chartKind === "cost" && state.costScale === "linear" && model.id === "astra") {
+                cfg = eff === "high"
+                  ? { dx: 10, dy: 18, align: "left" }
+                  : { dx: 0, dy: -20, align: "center" };
+              }
+
+              const labelText = eff === "xhigh" ? `${model.shortName} · xhigh` : eff;
+              drawPill(ptEl.x + cfg.dx, ptEl.y + cfg.dy, labelText, color, eff, cfg.align);
+            });
+          });
+        }
+      };
+    }
+
+    function buildDatasets(xKey) {
+      const cardBg = cssVar("--card");
+      const mutedFg = cssVar("--muted-fg");
+      const datasets = [];
+
+      if (state.showPareto) {
+        const paretoPts = computePareto(xKey);
+        if (paretoPts.length >= 2) {
+          datasets.push({
+            label: "Pareto Frontier",
+            isPareto: true,
+            data: paretoPts,
+            borderColor: mutedFg,
+            borderWidth: 1.5,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            pointHoverRadius: 0,
+            fill: false,
+            tension: 0,
+            order: 99
+          });
+        }
+      }
+
+      for (const model of MODELS) {
+        if (!state.visible[model.id]) continue;
+        const color = cssVar(model.colorVar);
+        const pts = getFilteredPoints(model);
+
+        const data = pts.map(p => ({
+          x: p[xKey],
+          y: p.intelligence,
+          pointRef: p,
+          modelRef: model
+        }));
+
+        datasets.push({
+          label: model.name,
+          modelRef: model,
+          data,
+          borderColor: color,
+          backgroundColor: color,
+          borderWidth: 3,
+          tension: 0,
+          showLine: true,
+          fill: false,
+          pointRadius: data.map(d => {
+            const e = d.pointRef.effort;
+            if (e === "xhigh") return 7.5;
+            if (e === "high") return 6.5;
+            if (e === "max") return 5.5;
+            return 4;
+          }),
+          pointHoverRadius: data.map(d => (d.pointRef.effort === "xhigh" ? 10 : 9)),
+          pointBackgroundColor: data.map(d => {
+            const e = d.pointRef.effort;
+            if (e === "xhigh") return color;
+            return cardBg;
+          }),
+          pointBorderColor: data.map(d => (d.pointRef.effort === "xhigh" ? cardBg : color)),
+          pointBorderWidth: data.map(d => {
+            const e = d.pointRef.effort;
+            if (e === "high") return 3;
+            return 2;
+          }),
+          pointStyle: data.map(d => (d.pointRef.effort === "max" ? "rectRot" : "circle")),
+          order: model.id === "neon" ? 1 : 2
+        });
+      }
+
+      return datasets;
+    }
+
+    function tooltipConfig(xKey) {
+      const isDark = document.documentElement.classList.contains("dark");
+      return {
+        backgroundColor: isDark ? "rgba(21, 21, 26, 0.96)" : "rgba(24, 24, 27, 0.95)",
+        titleColor: "#ffffff",
+        bodyColor: "#e4e4e7",
+        borderColor: isDark ? "#3f3f46" : "#27272a",
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 10,
+        displayColors: true,
+        filter: (item) => !item.dataset.isPareto,
+        callbacks: {
+          title(items) {
+            if (!items.length) return "";
+            const raw = items[0].raw;
+            return `${raw.modelRef.name} (${raw.pointRef.effort.toUpperCase()})`;
+          },
+          label(item) {
+            const p = item.raw.pointRef;
+            return ` Intelligence Index: ${p.intelligence.toFixed(2)}`;
+          },
+          afterLabel(item) {
+            const p = item.raw.pointRef;
+            const m = item.raw.modelRef;
+            const lines = [
+              ` Cost / task: ${fmtCost(p.costTotal)} (in ${fmtCost(p.costInput)} · out ${fmtCost(p.costOutput)})`,
+              ` Time / task: ${p.timeMin.toFixed(2)} min (${Math.round(p.timeSec)}s)`,
+              ` Output tokens: ${fmtTokens(p.tokensOutput)} (reasoning ${fmtTokens(p.tokensReasoning)})`
+            ];
+            if (p.effort === "xhigh") {
+              const hi = m.points.find(pt => pt.effort === "high");
+              if (hi) {
+                const dIntel = p.intelligence - hi.intelligence;
+                const dCost = p.costTotal - hi.costTotal;
+                const dMin = p.timeMin - hi.timeMin;
+                lines.push(` Δ vs high: +${dIntel.toFixed(2)} pts · +${fmtCost(dCost)} · +${dMin.toFixed(1)}m`);
+              }
+            }
+            return lines;
+          }
+        }
+      };
+    }
+
+    function yBounds() {
+      if (state.effortMode === "high-xhigh") {
+        return { min: 53, max: 64, ticks: [54, 56, 58, 60, 62, 64] };
+      }
+      return { min: 38, max: 67, ticks: [40, 45, 50, 55, 60, 65] };
+    }
+
+    let costChart = null;
+    let timeChart = null;
+    let benchChart = null;
+
+    function renderEfficiencyCharts() {
+      const gridColor = cssVar("--grid");
+      const mutedFg = cssVar("--muted-fg");
+      const yb = yBounds();
+
+      const costXConfig = state.costScale === "logarithmic"
+        ? {
+            type: "logarithmic",
+            min: state.effortMode === "high-xhigh" ? 0.4 : 0.14,
+            max: state.effortMode === "high-xhigh" ? 22 : 35,
+            title: { display: true, text: "Cost per Task (USD, Log Scale)", color: mutedFg, font: { size: 12, weight: "600" } },
+            grid: { color: gridColor },
+            afterBuildTicks(axis) {
+              const vals = state.effortMode === "high-xhigh"
+                ? [0.5, 1, 2, 5, 10, 20]
+                : [0.2, 0.5, 1, 2, 5, 10, 20, 30];
+              axis.ticks = vals.map(v => ({ value: v }));
+            },
+            ticks: {
+              color: mutedFg,
+              callback: val => val < 1 ? "$" + val.toFixed(2) : "$" + val
+            }
+          }
+        : {
+            type: "linear",
+            min: 0,
+            max: state.effortMode === "high-xhigh" ? 16.5 : 29,
+            title: { display: true, text: "Cost per Task (USD, Linear Scale)", color: mutedFg, font: { size: 12, weight: "600" } },
+            grid: { color: gridColor },
+            ticks: {
+              color: mutedFg,
+              stepSize: state.effortMode === "high-xhigh" ? 2 : 5,
+              includeBounds: false,
+              callback: val => "$" + val
+            }
+          };
+
+      const timeXConfig = state.timeScale === "logarithmic"
+        ? {
+            type: "logarithmic",
+            min: state.effortMode === "high-xhigh" ? 4 : 1.2,
+            max: state.effortMode === "high-xhigh" ? 30 : 50,
+            title: { display: true, text: "Time per Task (Minutes, Log Scale)", color: mutedFg, font: { size: 12, weight: "600" } },
+            grid: { color: gridColor },
+            afterBuildTicks(axis) {
+              const vals = state.effortMode === "high-xhigh"
+                ? [5, 10, 15, 20, 30]
+                : [2, 5, 10, 20, 40];
+              axis.ticks = vals.map(v => ({ value: v }));
+            },
+            ticks: {
+              color: mutedFg,
+              callback: val => val + "m"
+            }
+          }
+        : {
+            type: "linear",
+            min: 0,
+            max: state.effortMode === "high-xhigh" ? 27 : 44,
+            title: { display: true, text: "Time per Task (Minutes)", color: mutedFg, font: { size: 12, weight: "600" } },
+            grid: { color: gridColor },
+            afterBuildTicks(axis) {
+              const vals = state.effortMode === "high-xhigh"
+                ? [0, 5, 10, 15, 20, 25]
+                : [0, 10, 20, 30, 40];
+              axis.ticks = vals.map(v => ({ value: v }));
+            },
+            ticks: {
+              color: mutedFg,
+              callback: val => val + "m"
+            }
+          };
+
+      const commonY = {
+        min: yb.min,
+        max: yb.max,
+        title: { display: true, text: "Intelligence Index (v5.0.2)", color: mutedFg, font: { size: 12, weight: "600" } },
+        grid: { color: gridColor },
+        afterBuildTicks(axis) {
+          axis.ticks = yb.ticks.map(v => ({ value: v }));
+        },
+        ticks: { color: mutedFg }
+      };
+
+      if (costChart) costChart.destroy();
+      costChart = new Chart(document.getElementById("costChart"), {
+        type: "scatter",
+        data: { datasets: buildDatasets("costTotal") },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          transitions: { resize: { animation: { duration: 0 } } },
+          layout: { padding: { top: 14, right: 18, bottom: 4, left: 4 } },
+          interaction: { mode: "nearest", intersect: true },
+          plugins: {
+            legend: { display: false },
+            tooltip: tooltipConfig("costTotal")
+          },
+          scales: { x: costXConfig, y: commonY }
+        },
+        plugins: [makeEffortLabelPlugin("cost")]
+      });
+
+      if (timeChart) timeChart.destroy();
+      timeChart = new Chart(document.getElementById("timeChart"), {
+        type: "scatter",
+        data: { datasets: buildDatasets("timeMin") },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          transitions: { resize: { animation: { duration: 0 } } },
+          layout: { padding: { top: 14, right: 18, bottom: 4, left: 4 } },
+          interaction: { mode: "nearest", intersect: true },
+          plugins: {
+            legend: { display: false },
+            tooltip: tooltipConfig("timeMin")
+          },
+          scales: { x: timeXConfig, y: commonY }
+        },
+        plugins: [makeEffortLabelPlugin("time")]
+      });
+    }
+
+    function renderBenchChart() {
+      const gridColor = cssVar("--grid");
+      const mutedFg = cssVar("--muted-fg");
+      const isDark = document.documentElement.classList.contains("dark");
+      const eff = state.benchEffort;
+
+      const datasets = MODELS.filter(m => state.visible[m.id]).map(model => {
+        const pt = model.points.find(p => p.effort === eff);
+        const color = cssVar(model.colorVar);
+        return {
+          label: `${model.shortName} (${eff})`,
+          data: BENCHMARKS.map(b => pt.benchmarks[b.key]),
+          backgroundColor: color,
+          borderRadius: 4,
+          maxBarThickness: 18
+        };
+      });
+
+      if (benchChart) benchChart.destroy();
+      benchChart = new Chart(document.getElementById("benchChart"), {
+        type: "bar",
+        data: {
+          labels: BENCHMARKS.map(b => b.label),
+          datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          transitions: { resize: { animation: { duration: 0 } } },
+          plugins: {
+            legend: {
+              position: "top",
+              align: "end",
+              labels: { color: mutedFg, boxWidth: 11, boxHeight: 11, usePointStyle: true, pointStyle: "circle" }
+            },
+            tooltip: {
+              backgroundColor: isDark ? "rgba(21, 21, 26, 0.96)" : "rgba(24, 24, 27, 0.95)",
+              callbacks: {
+                label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: mutedFg, font: { size: 11 } }
+            },
+            y: {
+              min: 0,
+              max: 100,
+              grid: { color: gridColor },
+              ticks: { color: mutedFg, callback: v => v + "%" }
+            }
+          }
+        }
+      });
+    }
+
+    function renderModelChips() {
+      const wrap = document.getElementById("modelChips");
+      wrap.innerHTML = MODELS.map(m => `
+        <button type="button" class="model-chip ${state.visible[m.id] ? "" : "off"}" data-id="${m.id}" style="--c: var(${m.colorVar})">
+          <span class="swatch"></span>
+          <span>${m.name}</span>
+          <span class="creator">${m.creator}</span>
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll(".model-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const activeCount = Object.values(state.visible).filter(Boolean).length;
+          if (state.visible[id] && activeCount === 1) return; // keep at least one visible
+          state.visible[id] = !state.visible[id];
+          renderAll();
+        });
+      });
+    }
+
+    function renderKpis() {
+      const grid = document.getElementById("kpiGrid");
+      grid.innerHTML = MODELS.map(m => {
+        const hi = m.points.find(p => p.effort === "high");
+        const xh = m.points.find(p => p.effort === "xhigh");
+        const dIntel = xh.intelligence - hi.intelligence;
+        const costMult = xh.costTotal / hi.costTotal;
+        const timeMult = xh.timeMin / hi.timeMin;
+        return `
+          <div class="kpi" style="--c: var(${m.colorVar}); opacity: ${state.visible[m.id] ? 1 : 0.45}">
+            <div class="kpi-head">
+              <div class="kpi-name"><span class="dot"></span>${m.name}</div>
+              <div class="kpi-lab">${m.creator} · ${m.releaseDate.slice(5)}</div>
+            </div>
+            <div class="kpi-rows">
+              <span class="kpi-label">Intelligence</span>
+              <span class="kpi-val">${hi.intelligence.toFixed(1)}<span class="arrow">→</span>${xh.intelligence.toFixed(1)}</span>
+              <span class="kpi-label">Cost / task</span>
+              <span class="kpi-val">${fmtCost(hi.costTotal)}<span class="arrow">→</span>${fmtCost(xh.costTotal)}</span>
+              <span class="kpi-label">Time / task</span>
+              <span class="kpi-val">${fmtMin(hi.timeMin)}<span class="arrow">→</span>${fmtMin(xh.timeMin)}</span>
+            </div>
+            <div class="kpi-delta">
+              <span>xhigh gain: <strong>+${dIntel.toFixed(2)} pts</strong></span>
+              <span>${costMult.toFixed(2)}× $ · ${timeMult.toFixed(2)}× time</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTable() {
+      const body = document.getElementById("metricsBody");
+      const rows = [];
+      const activeModels = MODELS.filter(m => state.visible[m.id]);
+
+      // Find best high/xhigh values among visible models
+      const hxPts = activeModels.flatMap(m => m.points.filter(p => p.effort === "high" || p.effort === "xhigh"));
+      const maxIntel = Math.max(...hxPts.map(p => p.intelligence));
+      const minCost = Math.min(...hxPts.map(p => p.costTotal));
+      const minTime = Math.min(...hxPts.map(p => p.timeMin));
+
+      for (const m of activeModels) {
+        const pts = getFilteredPoints(m);
+        const hi = m.points.find(p => p.effort === "high");
+        for (const p of pts) {
+          const pillClass = p.effort === "xhigh"
+            ? `pill pill-xhigh${m.darkInk ? " dark-ink" : ""}`
+            : p.effort === "high" ? "pill pill-high" : "pill pill-other";
+          const reasonPct = p.tokensOutput ? Math.round((p.tokensReasoning / p.tokensOutput) * 100) : 0;
+          let deltaCell = "—";
+          if (p.effort === "xhigh" && hi) {
+            const dI = p.intelligence - hi.intelligence;
+            const dC = p.costTotal - hi.costTotal;
+            const dT = p.timeMin - hi.timeMin;
+            deltaCell = `<strong>+${dI.toFixed(2)}</strong> pts <span class="sub-num">(+${fmtCost(dC)}, +${dT.toFixed(1)}m)</span>`;
+          }
+          rows.push(`
+            <tr style="--c: var(${m.colorVar})">
+              <td><span class="model-cell"><span class="bar"></span>${m.name}</span></td>
+              <td><span class="${pillClass}">${p.effort}</span></td>
+              <td class="${p.intelligence === maxIntel ? "best-val" : ""}">${p.intelligence.toFixed(2)}</td>
+              <td class="${p.costTotal === minCost ? "best-val" : ""}">${fmtCost(p.costTotal)}<span class="sub-num">(${fmtCost(p.costInput)} in / ${fmtCost(p.costOutput)} out)</span></td>
+              <td class="${p.timeMin === minTime ? "best-val" : ""}">${p.timeMin.toFixed(2)}m<span class="sub-num">(${Math.round(p.timeSec)}s)</span></td>
+              <td>${fmtTokens(p.tokensOutput)}<span class="sub-num">(${fmtTokens(p.tokensReasoning)} reas.)</span></td>
+              <td>${reasonPct}%</td>
+              <td>${deltaCell}</td>
+            </tr>
+          `);
+        }
+      }
+      body.innerHTML = rows.join("");
+    }
+
+    function renderAll() {
+      renderModelChips();
+      renderEfficiencyCharts();
+      renderKpis();
+      renderTable();
+      renderBenchChart();
+    }
+
+    // Wire up controls
+    document.getElementById("effHighXhigh").addEventListener("click", function () {
+      state.effortMode = "high-xhigh";
+      this.classList.add("active");
+      document.getElementById("effAll").classList.remove("active");
+      renderAll();
+    });
+    document.getElementById("effAll").addEventListener("click", function () {
+      state.effortMode = "all";
+      this.classList.add("active");
+      document.getElementById("effHighXhigh").classList.remove("active");
+      renderAll();
+    });
+
+    document.getElementById("paretoBtn").addEventListener("click", function () {
+      state.showPareto = !state.showPareto;
+      this.classList.toggle("active", state.showPareto);
+      renderEfficiencyCharts();
+    });
+
+    document.getElementById("costLog").addEventListener("click", function () {
+      state.costScale = "logarithmic";
+      this.classList.add("active");
+      document.getElementById("costLinear").classList.remove("active");
+      renderEfficiencyCharts();
+    });
+    document.getElementById("costLinear").addEventListener("click", function () {
+      state.costScale = "linear";
+      this.classList.add("active");
+      document.getElementById("costLog").classList.remove("active");
+      renderEfficiencyCharts();
+    });
+
+    document.getElementById("timeLinear").addEventListener("click", function () {
+      state.timeScale = "linear";
+      this.classList.add("active");
+      document.getElementById("timeLog").classList.remove("active");
+      renderEfficiencyCharts();
+    });
+    document.getElementById("timeLog").addEventListener("click", function () {
+      state.timeScale = "logarithmic";
+      this.classList.add("active");
+      document.getElementById("timeLinear").classList.remove("active");
+      renderEfficiencyCharts();
+    });
+
+    document.getElementById("benchXhigh").addEventListener("click", function () {
+      state.benchEffort = "xhigh";
+      this.classList.add("active");
+      document.getElementById("benchHigh").classList.remove("active");
+      renderBenchChart();
+    });
+    document.getElementById("benchHigh").addEventListener("click", function () {
+      state.benchEffort = "high";
+      this.classList.add("active");
+      document.getElementById("benchXhigh").classList.remove("active");
+      renderBenchChart();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      const dark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
