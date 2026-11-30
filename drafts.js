@@ -84,6 +84,38 @@ window.DRAFTS = {
       ]
     },
     {
+      "path": "estado.html",
+      "title": "Size of the State in the 33 Freest Economies — 2026 Economic Freedom Index",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Size of the State in the 33 Freest Economies"
+        },
+        {
+          "level": 2,
+          "text": "Government Spending as % of GDP — Top 33 Freest Economies",
+          "id": "chartTitle"
+        },
+        {
+          "level": 2,
+          "text": "Interactive Country Cards (33)",
+          "id": "cardsHeading"
+        },
+        {
+          "level": 2,
+          "text": "Methodology & Data Sources"
+        },
+        {
+          "level": 3,
+          "text": "Size of the State (% of GDP)"
+        },
+        {
+          "level": 3,
+          "text": "Population, GDP per Capita & Human Development Index"
+        }
+      ]
+    },
+    {
       "path": "jobs-api.html",
       "title": "Jobs API — Design",
       "headings": [
