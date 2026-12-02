@@ -207,7 +207,7 @@ function render() {
   app.textContent = "";
   const ps = Object.keys(PROVIDERS).filter((p) => model.series[p] || model.latest[p]);
   if (!ps.length) {
-    app.append($(`<div class="empty"><strong>No samples yet.</strong><p class="muted">Run <code>node usage/collect.mjs</code> from this folder to take one, and let the hourly CodeAlta automation <em>Usage snapshot</em> take the next ones. Each run appends to <code>usage/data.js</code>, which stays on this computer.</p></div>`));
+    app.append($(`<div class="empty"><strong>No samples yet.</strong><p class="muted">Run <code>node usage/collect.mjs</code> from this folder to take one, and let the hourly CodeAlta automation <em>Usage snapshot</em> take the next ones. Each run appends to <code>usage/data.js</code> and pushes it. <a href="usage.html?demo" style="color:inherit">See it with sample data.</a></p></div>`));
     return;
   }
   const lastOk = Math.max(...ps.map((p) => model.latest[p]?.ok || 0));
@@ -442,6 +442,35 @@ function yearStrip(p, days, max, label) {
   return el;
 }
 
+// ?demo shows six weeks of made-up samples, to see the page before real ones pile up.
+function demoSamples() {
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const out = [];
+  const gen = (p, limit, label, reset, scaleBy, whole) => {
+    while (reset - 7 * D > now) reset -= 7 * D;
+    while (reset < now) reset += 7 * D;
+    for (let k = 6; k >= 0; k--) {
+      const end = reset - k * 7 * D, start = end - 7 * D;
+      let used = 0;
+      for (let t = hourStart(start) + H; t < Math.min(end, now); t += H) {
+        const d = new Date(t), hr = d.getHours(), weekend = d.getDay() === 0 || d.getDay() === 6;
+        const busy = hr >= 9 && hr <= 23 ? (weekend ? 0.35 : 1) : 0.08;
+        used = Math.min(100, used + rnd() * rnd() * 2.6 * busy * scaleBy);
+        out.push({ ts: d.toISOString(), provider: p, limit, label, window: 10080, used: whole ? Math.round(used) : +used.toFixed(1), resetsAt: new Date(end).toISOString() });
+      }
+    }
+  };
+  gen("claude", "week:all models", "Weekly", Date.parse("2026-12-07T23:59:00Z"), 1.05, true);
+  gen("claude", "week:Fable", "Weekly · Fable", Date.parse("2026-12-07T23:59:00Z"), 1.3, true);
+  gen("codex", "week:codex", "Weekly", Date.parse("2026-12-06T18:37:11Z"), 0.85, false);
+  out.push({ ts: new Date(hourStart(now)).toISOString(), provider: "codex", limit: "300m:codex", label: "5h", window: 300, used: 12, resetsAt: new Date(now + 3 * H).toISOString() });
+  return out;
+}
+if (/[?&]demo\b/.test(location.search)) {
+  window.USAGE = demoSamples();
+  document.querySelector("h1").insertAdjacentHTML("beforeend", ` <span class="muted" style="font-size:14px;font-weight:400">· sample data · <a href="usage.html" style="color:inherit">show the real data</a></span>`);
+}
 render();
 </script>
 </body>
