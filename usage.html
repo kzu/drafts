@@ -333,8 +333,7 @@ function render() {
 
     app.append($(`<h2>Hour by hour</h2>`));
     const hourMax = scale(all.flatMap((tr) => tr.periods.flatMap((w) => [...w.hours.values()])));
-    if (state.merged) app.append(weekHeat(tracks, v, hourMax));
-    else for (const tr of tracks) app.append(weekHeat([tr], v, hourMax));
+    for (const group of groups(tracks)) app.append(weekHeat(group, v, hourMax));
 
     app.append($(`<h2>Through the ${tracks.every((tr) => tr.weekly) ? "week" : "period"}</h2>`));
     app.append(chart(tracks, v));
@@ -350,8 +349,21 @@ function render() {
   const days = history.map((tr) => dailyOf(tr));
   const cols = dayColumns(days);
   const dayMax = scale(days.flatMap((d) => [...d.sum.values()]));
-  if (state.merged) app.append(yearStrip(history, days, cols, dayMax, v));
-  else history.forEach((tr, i) => app.append(yearStrip([tr], [days[i]], cols, dayMax, v)));
+  for (const group of groups(history)) app.append(yearStrip(group, group.map((tr) => days[history.indexOf(tr)]), cols, dayMax, v));
+}
+
+// The tracks of each grid: one apiece, or, combined, two that share each cell: the
+// limits of one provider together first (Claude and Fable), then the rest two by two in order.
+function groups(tracks) {
+  if (!state.merged) return tracks.map((tr) => [tr]);
+  const out = [], rest = [];
+  for (const p of [...new Set(tracks.map((tr) => tr.provider))]) {
+    const own = tracks.filter((tr) => tr.provider === p);
+    while (own.length >= 2) out.push(own.splice(0, 2));
+    rest.push(...own);
+  }
+  while (rest.length) out.push(rest.splice(0, 2));
+  return out.sort((a, b) => tracks.indexOf(a[0]) - tracks.indexOf(b[0]));
 }
 
 function topBar(all, v, kmax) {
