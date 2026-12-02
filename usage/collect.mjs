@@ -1,8 +1,9 @@
-// Collects the weekly subscription usage of Claude Code and Codex and appends one
+// Collects the subscription usage of Claude Code, Codex and Copilot and appends one
 // sample per limit to usage/data.js, which usage.html loads (it works from file://).
 // Run hourly by a CodeAlta automation: `node usage/collect.mjs`.
-// Neither source spends tokens: `claude -p /usage` is a local command of the CLI, and
-// the Codex app-server answers `account/rateLimits/read` from the account.
+// No source spends tokens: `claude -p /usage` is a local command of the CLI, the Codex
+// app-server answers `account/rateLimits/read` from the account, and GitHub gives the
+// Copilot quotas at /copilot_internal/user to the account `gh` is signed in with.
 import { spawn, execFile } from "node:child_process";
 import { appendFileSync, existsSync, readdirSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
@@ -149,11 +150,40 @@ function codexSamples(result) {
   return samples;
 }
 
+// The monthly quotas of Copilot that are not unlimited: premium requests on a personal plan.
+function copilot() {
+  return new Promise((resolve, reject) => {
+    execFile("gh", ["api", "/copilot_internal/user"], { timeout: 60000, windowsHide: true, encoding: "utf8" }, (err, stdout, stderr) => {
+      if (err) return reject(new Error("gh api /copilot_internal/user: " + (stderr || err.message).trim().slice(0, 300)));
+      const user = JSON.parse(stdout);
+      const end = user.quota_reset_date_utc ? new Date(user.quota_reset_date_utc) : null;
+      const start = end && new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - 1, end.getUTCDate()));
+      const samples = [];
+      for (const [id, q] of Object.entries(user.quota_snapshots ?? {})) {
+        if (q.unlimited || !(q.entitlement > 0)) continue;
+        samples.push({
+          provider: "copilot",
+          limit: `month:${id}`,
+          label: id === "premium_interactions" ? "Monthly · premium requests" : `Monthly · ${id}`,
+          window: start ? Math.round((end - start) / 60000) : 43200,
+          used: Math.round((100 - q.percent_remaining) * 10) / 10,
+          count: q.entitlement - q.remaining,
+          of: q.entitlement,
+          resetsAt: end ? end.toISOString() : null,
+        });
+      }
+      if (!samples.length) return reject(new Error("copilot: no limited quota in /copilot_internal/user"));
+      resolve(samples);
+    });
+  });
+}
+
 const now = new Date();
-const results = await Promise.allSettled([claude(now), codex()]);
+const sources = { claude: () => claude(now), codex, copilot };
+const results = await Promise.allSettled(Object.values(sources).map((f) => f()));
 const lines = [];
 for (const [i, r] of results.entries()) {
-  const provider = ["claude", "codex"][i];
+  const provider = Object.keys(sources)[i];
   if (r.status === "fulfilled") for (const s of r.value) lines.push({ ts: now.toISOString(), ...s });
   else {
     lines.push({ ts: now.toISOString(), provider, error: String(r.reason?.message ?? r.reason) });
