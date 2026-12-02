@@ -637,6 +637,16 @@ window.DRAFTS = {
       ]
     },
     {
+      "path": "usage.html",
+      "title": "Claude & Codex weekly usage",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Claude & Codex weekly usage"
+        }
+      ]
+    },
+    {
       "path": "chebot/comparison.html",
       "title": "CheBot vs CodeAlta vs Claude Cowork",
       "headings": [
