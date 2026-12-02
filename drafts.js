@@ -638,11 +638,11 @@ window.DRAFTS = {
     },
     {
       "path": "usage.html",
-      "title": "Claude & Codex weekly usage",
+      "title": "AI subscription usage: Claude, Codex, Copilot",
       "headings": [
         {
           "level": 1,
-          "text": "Claude & Codex weekly usage"
+          "text": "AI subscription usage"
         }
       ]
     },
