@@ -57,8 +57,10 @@
     }
     a { color: var(--accent); }
     .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 20px 96px; } /* the bottom leaves room for the floating playback bar */
-    header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-    .top-tools { display: flex; gap: 6px; flex: none; }
+    header.top { margin-bottom: 20px; padding-right: 84px; } /* the padding keeps the title clear of the floating buttons */
+    /* The gear and theme buttons float at the top right of the page's column, so they stay at hand while scrolling. */
+    .top-tools { display: flex; gap: 6px; position: fixed; z-index: 45; top: 20px; right: max(16px, calc((100vw - 1280px) / 2 + 20px)); }
+    .top-tools .icon-btn { box-shadow: 0 4px 14px color-mix(in srgb, var(--fg) 14%, transparent); }
     header.top h1 { font-size: 1.6rem; line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
     .btn {
       border: 1px solid var(--border); background: var(--card); color: var(--fg);
@@ -1442,7 +1444,7 @@ function simulate(o) {
     if (state === "floating") {
       var at = null; try { at = JSON.parse(localStorage.getItem(FLOAT_KEY)); } catch (e) {}
       if (at) moveInputs(at.x, at.y);
-      else { // first time: at the right edge, below the gear and theme buttons when they are in view
+      else { // first time: at the right edge, below the gear and theme buttons
         el.style.left = el.style.right = "";
         var top = Math.max(16, $("gear").getBoundingClientRect().bottom + 10);
         el.style.top = top + "px"; el.style.maxHeight = (innerHeight - top - BAR) + "px";
