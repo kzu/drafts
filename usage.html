@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude &amp; Codex weekly usage</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e;
+    --empty: #1c2128; --nodata: #12161c; --pace: #6e7681;
+    --claude: #e8794d; --codex: #4c9aff;
+    --claude-1: #4a2618; --claude-2: #873f22; --claude-3: #c65b31; --claude-4: #f08a5c;
+    --codex-1: #0f2e55; --codex-2: #1b5296; --codex-3: #2f7fdb; --codex-4: #6cb0ff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #ffffff; --panel: #f6f8fa; --border: #d0d7de; --text: #1f2328; --muted: #656d76;
+      --empty: #ebedf0; --nodata: #f6f8fa; --pace: #8c959f;
+      --claude: #c8592e; --codex: #1f6fd1;
+      --claude-1: #fbd8c6; --claude-2: #f2a27d; --claude-3: #e0743f; --claude-4: #b24a1f;
+      --codex-1: #cfe2ff; --codex-2: #8dbaf6; --codex-3: #4a8de2; --codex-4: #1a5bb0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 -apple-system, "Segoe UI", Inter, system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 34px 0 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .muted { color: var(--muted); }
+  .warn { color: #d29922; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+  .card-head strong { font-size: 15px; }
+  .card-head select { margin-left: auto; }
+  select, button { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 13px; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  .big { font-size: 34px; font-weight: 650; letter-spacing: -.5px; }
+  .meter { position: relative; height: 8px; border-radius: 4px; background: var(--empty); margin: 8px 0 12px; overflow: hidden; }
+  .meter > i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+  .meter > b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--text); opacity: .7; }
+  .stats { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 13px; }
+  .stats dt { color: var(--muted); }
+  .stats dd { margin: 0; }
+  .weeknav { display: inline-flex; gap: 6px; align-items: center; font-weight: 400; font-size: 13px; }
+  .heat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; overflow-x: auto; }
+  .heat-title { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 600; }
+  .heat-title .muted { font-weight: 400; }
+  .hgrid { display: grid; grid-template-columns: 74px repeat(24, minmax(16px, 1fr)) 64px; gap: 3px; min-width: 640px; }
+  .hgrid .lbl { font-size: 11px; color: var(--muted); white-space: nowrap; display: flex; align-items: center; }
+  .hgrid .lbl.top { justify-content: flex-start; height: 14px; }
+  .hgrid .lbl.tot { justify-content: flex-end; font-variant-numeric: tabular-nums; }
+  .c { aspect-ratio: 1; border-radius: 3px; background: var(--empty); outline: 1px solid rgba(127,127,127,.08); outline-offset: -1px; }
+  .c.out { background: transparent; outline: none; }
+  .c.future { background: transparent; outline: 1px dashed var(--border); }
+  .c.nodata { background: var(--nodata); outline: 1px solid var(--border); }
+  .c.now { box-shadow: 0 0 0 1.5px var(--text); }
+  .legend { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin-top: 10px; justify-content: flex-end; }
+  .legend .c { width: 11px; }
+  .legend .sep { width: 14px; }
+  .chart { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px 4px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart text { fill: var(--muted); font-size: 11px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); padding: 4px 6px 8px; }
+  .keys span { display: inline-flex; align-items: center; gap: 6px; }
+  .keys i { display: inline-block; width: 18px; height: 0; border-top: 2px solid; }
+  .year { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; overflow-x: auto; }
+  .ygrid { display: grid; grid-auto-flow: column; grid-template-rows: 16px repeat(7, 13px); gap: 3px; width: max-content; }
+  .ygrid .c { width: 13px; height: 13px; aspect-ratio: auto; border-radius: 2px; }
+  .ygrid .m { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: visible; width: 13px; }
+  .ygrid .d { font-size: 11px; color: var(--muted); width: 30px; line-height: 13px; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding-top: 8px; overflow-x: auto; }
+  .bar { flex: 0 0 34px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; cursor: pointer; font-size: 11px; color: var(--muted); }
+  .bar i { display: block; width: 100%; border-radius: 4px 4px 0 0; min-height: 2px; }
+  .bar.sel span { color: var(--text); font-weight: 600; }
+  .bar.live i { opacity: .55; }
+  .empty { background: var(--panel); border: 1px dashed var(--border); border-radius: 10px; padding: 22px; }
+  code { background: var(--empty); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Claude &amp; Codex weekly usage</h1>
+  <p class="sub" id="sub">Hourly samples of the weekly subscription limits, collected by <code>usage/collect.mjs</code>.</p>
+  <div id="app"></div>
+</main>
+<script>window.USAGE = []; function U(s) { window.USAGE.push(s); }</script>
+<script src="usage/data.js"></script>
+<script>
+"use strict";
+const H = 3600e3, D = 24 * H;
+const PROVIDERS = {
+  claude: { name: "Claude", color: "var(--claude)", ramp: [1, 2, 3, 4].map((i) => `var(--claude-${i})`), prefer: "week:all models" },
+  codex: { name: "Codex", color: "var(--codex)", ramp: [1, 2, 3, 4].map((i) => `var(--codex-${i})`), prefer: "week:codex" },
+};
+const state = { offset: 0, limit: {} };
+const now = Date.now();
+const $ = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtPts = (v) => (v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2));
+const fmtDay = (t) => new Date(t).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+const fmtTime = (t) => new Date(t).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const fmtDur = (ms) => { const d = Math.floor(ms / D), h = Math.round((ms % D) / H); return d ? `${d}d ${h}h` : `${h}h`; };
+const hourStart = (t) => { const d = new Date(t); d.setMinutes(0, 0, 0); return d.getTime(); };
+const dayStart = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const addDays = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d.getTime(); };
+
+// ---- model: samples -> weeks (by reset time) -> hourly percentage points used ----
+function buildModel(raw) {
+  const series = {}; // provider -> limit -> { label, weeks }
+  const latest = {}; // provider -> { ok, error, others }
+  const groups = new Map();
+  for (const s of raw) {
+    const p = s.provider;
+    if (!PROVIDERS[p]) continue;
+    latest[p] ??= { ok: null, error: null, others: new Map() };
+    const t = Date.parse(s.ts);
+    if (s.error) { if (!latest[p].error || t > latest[p].error.t) latest[p].error = { t, msg: s.error }; continue; }
+    if (!latest[p].ok || t >= latest[p].ok) latest[p].ok = t;
+    if (!(s.window >= 7 * 24 * 60 - 60)) { latest[p].others.set(s.limit, { ...s, t }); continue; }
+    const k = p + "|" + s.limit;
+    if (!groups.has(k)) groups.set(k, { p, limit: s.limit, label: s.label, samples: [] });
+    const g = groups.get(k);
+    g.label = s.label;
+    g.samples.push({ t, used: Number(s.used), end: s.resetsAt ? Date.parse(s.resetsAt) : null, window: s.window * 60e3 });
+  }
+  for (const g of groups.values()) {
+    g.samples.sort((a, b) => a.t - b.t);
+    (series[g.p] ??= {})[g.limit] = { label: g.label, weeks: buildWeeks(g.samples) };
+  }
+  return { series, latest };
+}
+
+function buildWeeks(samples) {
+  const weeks = new Map();
+  let prev = null;
+  for (const s of samples) {
+    if (s.end == null) continue;
+    const key = Math.round(s.end / H);
+    let w = weeks.get(key);
+    if (!w) { w = { key, points: [], hours: new Map(), covered: new Set(), origin: null }; weeks.set(key, w); }
+    w.end = s.end; w.start = s.end - s.window;
+    if (prev) {
+      const same = prev.key === key;
+      const from = same ? prev.t : Math.max(w.start, prev.t);
+      const delta = same ? Math.max(0, s.used - prev.used) : s.used;
+      if (!same && w.origin == null) w.origin = from;
+      if (s.t > from) spread(w, from, s.t, delta);
+    }
+    w.points.push({ t: s.t, used: s.used });
+    prev = { t: s.t, used: s.used, key };
+  }
+  return [...weeks.values()].sort((a, b) => a.end - b.end);
+}
+
+// Spreads the points used between two samples over the clock hours they cover.
+function spread(w, from, to, delta) {
+  for (let h = hourStart(from); h < to; h += H) {
+    const overlap = Math.min(to, h + H) - Math.max(from, h);
+    if (overlap <= 0) continue;
+    w.hours.set(h, (w.hours.get(h) || 0) + (delta * overlap) / (to - from));
+    w.covered.add(h);
+  }
+}
+
+// Levels 1-4 against a scale shared by both providers, like GitHub's quartiles.
+function scale(values) {
+  const v = values.filter((x) => x > 0.01).sort((a, b) => a - b);
+  if (!v.length) return 1;
+  return v[Math.min(v.length - 1, Math.floor(v.length * 0.95))] || v.at(-1);
+}
+const level = (v, max) => (v <= 0.01 ? 0 : Math.max(1, Math.min(4, Math.ceil((4 * v) / max))));
+const cellColor = (p, lv) => (lv ? PROVIDERS[p].ramp[lv - 1] : "");
+
+function limitsOf(model, p) {
+  const all = model.series[p] || {};
+  const keys = Object.keys(all);
+  const pick = state.limit[p] && all[state.limit[p]] ? state.limit[p] : keys.includes(PROVIDERS[p].prefer) ? PROVIDERS[p].prefer : keys[0];
+  return { all, keys, pick, s: pick ? all[pick] : null };
+}
+const weekAt = (s, offset) => (s ? s.weeks[s.weeks.length - 1 - offset] : null);
+
+// ---- forecast ----
+function forecast(w) {
+  const pts = w.points;
+  const last = pts.at(-1);
+  const span = w.end - w.start;
+  const elapsed = Math.min(1, Math.max(0, (Math.min(now, w.end) - w.start) / span));
+  const t0 = w.origin ?? w.start, u0 = 0;
+  const rate = last.t > t0 ? (last.used - u0) / (last.t - t0) : 0; // pts per ms, week average
+  const dayAgo = pts.find((p) => p.t >= last.t - D - H / 2);
+  const rate24 = dayAgo && last.t - dayAgo.t >= 6 * H ? (last.used - dayAgo.used) / (last.t - dayAgo.t) : null;
+  const remaining = Math.max(0, w.end - last.t);
+  const proj = last.used + rate * remaining;
+  const proj24 = rate24 != null ? last.used + rate24 * remaining : null;
+  const eta = rate > 0 && proj > 100 ? last.t + (100 - last.used) / rate : null;
+  const perDay = remaining > H ? (100 - last.used) / (remaining / D) : null;
+  return { last, elapsed, pace: elapsed * 100, proj, proj24, eta, perDay, rate, live: w.end > now };
+}
+
+// ---- views ----
+function render() {
+  const model = buildModel(window.USAGE);
+  const app = document.getElementById("app");
+  app.textContent = "";
+  const ps = Object.keys(PROVIDERS).filter((p) => model.series[p] || model.latest[p]);
+  if (!ps.length) {
+    app.append($(`<div class="empty"><strong>No samples yet.</strong><p class="muted">Run <code>node usage/collect.mjs</code> from this folder to take one, and let the hourly CodeAlta automation <em>Usage snapshot</em> take the next ones. Each run appends to <code>usage/data.js</code>, which stays on this computer.</p></div>`));
+    return;
+  }
+  const lastOk = Math.max(...ps.map((p) => model.latest[p]?.ok || 0));
+  document.getElementById("sub").innerHTML = `Hourly samples of the weekly subscription limits · ${window.USAGE.length} records · last sample ${esc(fmtTime(lastOk))}` +
+    (now - lastOk > 2.5 * H ? ` · <span class="warn">no sample for ${fmtDur(now - lastOk)}: is the automation running?</span>` : "");
+
+  // cards
+  const cards = $(`<div class="cards"></div>`).firstChild;
+  for (const p of ps) cards.append(card(model, p));
+  app.append(cards);
+
+  // week heatmaps
+  const maxOffset = Math.max(0, ...ps.map((p) => (limitsOf(model, p).s?.weeks.length || 1) - 1));
+  state.offset = Math.min(state.offset, maxOffset);
+  const nav = $(`<h2>Hour by hour <span class="weeknav"><button data-d="1" ${state.offset >= maxOffset ? "disabled" : ""}>‹ Older</button>
+    <span class="muted">${state.offset === 0 ? "this week" : state.offset === 1 ? "last week" : state.offset + " weeks ago"}</span>
+    <button data-d="-1" ${state.offset === 0 ? "disabled" : ""}>Newer ›</button></span></h2>`);
+  nav.querySelectorAll("button").forEach((b) => (b.onclick = () => { state.offset += Number(b.dataset.d); render(); }));
+  app.append(nav);
+  const hourMax = scale(ps.flatMap((p) => (limitsOf(model, p).s?.weeks || []).flatMap((w) => [...w.hours.values()])));
+  for (const p of ps) app.append(weekHeat(model, p, hourMax));
+
+  // cumulative chart
+  app.append($(`<h2>Through the week</h2>`));
+  app.append(chart(model, ps));
+
+  // weekly totals
+  app.append($(`<h2>Week by week <span class="muted" style="font-weight:400;font-size:13px">usage when each week reset · click one to show it above</span></h2>`));
+  for (const p of ps) app.append(weekBars(model, p));
+
+  // daily history
+  app.append($(`<h2>Day by day</h2>`));
+  const days = {};
+  for (const p of ps) days[p] = dailyOf(limitsOf(model, p).s);
+  const dayMax = scale(ps.flatMap((p) => [...days[p].sum.values()]));
+  for (const p of ps) app.append(yearStrip(p, days[p], dayMax, limitsOf(model, p).s?.label));
+}
+
+function card(model, p) {
+  const P = PROVIDERS[p];
+  const { keys, pick, s, all } = limitsOf(model, p);
+  const el = $(`<div class="card"><div class="card-head"><span class="dot" style="background:${P.color}"></span><strong>${P.name}</strong></div><div class="body"></div></div>`).firstChild;
+  if (keys.length > 1) {
+    const sel = document.createElement("select");
+    for (const k of keys) sel.append(new Option(all[k].label, k, false, k === pick));
+    sel.onchange = () => { state.limit[p] = sel.value; render(); };
+    el.querySelector(".card-head").append(sel);
+  } else if (s) el.querySelector(".card-head").append($(`<span class="muted" style="margin-left:auto">${esc(s.label)}</span>`));
+  const body = el.querySelector(".body");
+  const w = weekAt(s, 0);
+  const err = model.latest[p]?.error;
+  if (err && err.t > (model.latest[p].ok || 0)) body.append($(`<p class="warn">Last sample failed (${esc(fmtTime(err.t))}): ${esc(err.msg)}</p>`));
+  if (!w) { body.append($(`<p class="muted">No weekly samples yet.</p>`)); return el; }
+  const f = forecast(w);
+  const diff = f.last.used - f.pace;
+  const others = [...(model.latest[p]?.others.values() || [])].filter((o) => o.t >= (model.latest[p].ok || 0) - H)
+    .map((o) => `${esc(o.label)} ${o.used}%`).join(" · ");
+  body.append($(`
+    <div class="big">${f.last.used}%<span class="muted" style="font-size:14px;font-weight:400"> used${f.live ? "" : " (week ended)"}</span></div>
+    <div class="meter"><i style="width:${Math.min(100, f.last.used)}%;background:${P.color}"></i><b style="left:calc(${Math.min(100, f.pace)}% - 1px)" title="even pace"></b></div>
+    <dl class="stats">
+      <dt>Resets</dt><dd>${esc(fmtTime(w.end))}${f.live ? ` · in ${fmtDur(w.end - now)}` : ""}</dd>
+      <dt>Even pace</dt><dd>${f.pace.toFixed(0)}% of the week gone · ${Math.abs(diff) < 1 ? "on pace" : `${Math.abs(diff).toFixed(0)} pts ${diff > 0 ? "<span class='warn'>ahead</span>" : "under"}`}</dd>
+      ${f.live ? `<dt>Forecast</dt><dd>${projText(f.proj)} at the week's rate${f.proj24 != null ? ` · ${projText(f.proj24)} at the last 24 h rate` : ""}</dd>` : ""}
+      ${f.eta ? `<dt>Limit reached</dt><dd class="warn">${esc(fmtTime(f.eta))}, at the week's rate</dd>` : ""}
+      ${f.live && f.perDay != null ? `<dt>Budget</dt><dd>${f.perDay.toFixed(1)} pts a day until the reset</dd>` : ""}
+      ${others ? `<dt>Other limits</dt><dd>${others}</dd>` : ""}
+      <dt>Sampled</dt><dd class="muted">${esc(fmtTime(f.last.t))}</dd>
+    </dl>`));
+  return el;
+}
+const projText = (v) => `<strong${v > 100 ? " class='warn'" : ""}>${Math.round(v)}%</strong>`;
+
+function weekHeat(model, p, max) {
+  const P = PROVIDERS[p];
+  const { s } = limitsOf(model, p);
+  const w = weekAt(s, state.offset);
+  const el = $(`<div class="heat"><div class="heat-title"><span class="dot" style="background:${P.color}"></span>${P.name}
+    <span class="muted">${w ? `${esc(fmtTime(w.start))} → ${esc(fmtTime(w.end))} · ${esc(s.label)} · ${w.points.at(-1).used}% at the last sample` : "no data for this week"}</span></div></div>`).firstChild;
+  if (!w) return el;
+  const grid = document.createElement("div");
+  grid.className = "hgrid";
+  let html = `<div class="lbl top"></div>`;
+  for (let h = 0; h < 24; h++) html += `<div class="lbl top">${h % 3 ? "" : new Date(2000, 0, 1, h).toLocaleTimeString(undefined, { hour: "numeric" })}</div>`;
+  html += `<div class="lbl top tot">day</div>`;
+  const nowHour = hourStart(now);
+  for (let day = dayStart(w.start); day < w.end; day = addDays(day, 1)) {
+    html += `<div class="lbl">${esc(fmtDay(day))}</div>`;
+    let total = 0;
+    for (let h = 0; h < 24; h++) {
+      const t = new Date(new Date(day).setHours(h)).getTime();
+      let cls = "c", style = "", tip = "";
+      if (t + H <= w.start || t >= w.end) cls += " out";
+      else if (t > now) cls += " future";
+      else if (!w.covered.has(t)) { cls += " nodata"; tip = "no sample"; }
+      else {
+        const v = w.hours.get(t) || 0;
+        total += v;
+        const lv = level(v, max);
+        if (lv) style = `background:${cellColor(p, lv)}`;
+        tip = `+${fmtPts(v)} pts`;
+      }
+      if (t === nowHour) cls += " now";
+      const when = `${fmtDay(t)} ${new Date(t).toLocaleTimeString(undefined, { hour: "numeric" })}`;
+      html += `<div class="${cls}" style="${style}" title="${esc(when + (tip ? " · " + tip : ""))}"></div>`;
+    }
+    html += `<div class="lbl tot">${total > 0.01 ? "+" + fmtPts(total) : ""}</div>`;
+  }
+  grid.innerHTML = html;
+  el.append(grid);
+  el.append(legend(p, max, "pts an hour"));
+  return el;
+}
+
+function legend(p, max, unit) {
+  const P = PROVIDERS[p];
+  let html = `<div class="legend"><span>Less</span><span class="c" title="0"></span>`;
+  for (let i = 1; i <= 4; i++) html += `<span class="c" style="background:${P.ramp[i - 1]}" title="up to ${fmtPts((max * i) / 4)} ${unit}"></span>`;
+  html += `<span>More</span><span class="sep"></span><span>top level ≥ ${fmtPts((max * 3) / 4)} ${unit}</span></div>`;
+  return $(html);
+}
+
+function chart(model, ps) {
+  const W = 1000, Hh = 330, L = 40, R = 14, T = 14, B = 30;
+  const weekH = 168;
+  let ymax = 100;
+  const lines = [];
+  for (const p of ps) {
+    const { s } = limitsOf(model, p);
+    if (!s) continue;
+    const idx = s.weeks.length - 1 - state.offset;
+    for (let i = Math.max(0, idx - 4); i <= idx; i++) {
+      const w = s.weeks[i];
+      if (!w) continue;
+      const pts = w.points.map((q) => [(q.t - w.start) / H, q.used]);
+      if (w.origin != null) pts.unshift([(w.origin - w.start) / H, 0]);
+      const f = i === idx && w.end > now && w.points.length ? forecast(w) : null;
+      for (const q of pts) ymax = Math.max(ymax, q[1]);
+      if (f) ymax = Math.max(ymax, Math.min(f.proj, 200));
+      lines.push({ p, pts, current: i === idx, f, w });
+    }
+  }
+  ymax = Math.ceil(ymax / 25) * 25;
+  const x = (h) => L + ((W - L - R) * h) / weekH;
+  const y = (v) => T + (Hh - T - B) * (1 - v / ymax);
+  let svg = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Usage through the week">`;
+  for (let v = 0; v <= ymax; v += 25) svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)" ${v === 100 ? "" : 'stroke-dasharray="2 4"'}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`;
+  for (let d = 0; d <= 7; d++) {
+    svg += `<line x1="${x(d * 24)}" x2="${x(d * 24)}" y1="${T}" y2="${Hh - B}" stroke="var(--border)" stroke-dasharray="2 4"/>`;
+    if (d < 7) svg += `<text x="${x(d * 24 + 12)}" y="${Hh - 10}" text-anchor="middle">day ${d + 1}</text>`;
+  }
+  svg += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(weekH)}" y2="${y(100)}" stroke="var(--pace)" stroke-dasharray="6 5"/>`;
+  for (const ln of lines.filter((l) => !l.current)) svg += path(ln.pts, x, y, PROVIDERS[ln.p].color, 1.5, 0.28);
+  for (const ln of lines.filter((l) => l.current)) {
+    const c = PROVIDERS[ln.p].color;
+    svg += path(ln.pts, x, y, c, 2.6, 1);
+    const last = ln.pts.at(-1);
+    if (last) svg += `<circle cx="${x(last[0])}" cy="${y(last[1])}" r="4" fill="${c}"><title>${PROVIDERS[ln.p].name}: ${last[1]}%</title></circle>`;
+    if (ln.f && last) {
+      const endH = (ln.w.end - ln.w.start) / H;
+      svg += `<line x1="${x(last[0])}" y1="${y(last[1])}" x2="${x(endH)}" y2="${y(Math.min(ln.f.proj, ymax))}" stroke="${c}" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>`;
+      svg += `<text x="${x(endH) - 4}" y="${y(Math.min(ln.f.proj, ymax)) - 7}" text-anchor="end" style="fill:${c};font-weight:600">${Math.round(ln.f.proj)}%</text>`;
+    }
+  }
+  svg += `</svg>`;
+  const keys = ps.map((p) => `<span><i style="border-color:${PROVIDERS[p].color}"></i>${PROVIDERS[p].name} · ${esc(limitsOf(model, p).s?.label || "")}</span>`).join("") +
+    `<span><i style="border-color:var(--pace);border-top-style:dashed"></i>even pace</span><span><i style="border-top-style:dashed;border-color:var(--muted)"></i>forecast at the week's rate</span><span><i style="border-color:var(--muted);opacity:.4"></i>4 weeks before</span>`;
+  return $(`<div class="chart">${svg}<div class="keys">${keys}</div></div>`);
+}
+function path(pts, x, y, color, width, opacity) {
+  if (!pts.length) return "";
+  const d = pts.map((q, i) => `${i ? "L" : "M"}${x(q[0]).toFixed(1)},${y(q[1]).toFixed(1)}`).join("");
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" opacity="${opacity}"/>`;
+}
+
+function weekBars(model, p) {
+  const P = PROVIDERS[p];
+  const { s } = limitsOf(model, p);
+  const el = $(`<div class="heat"><div class="heat-title"><span class="dot" style="background:${P.color}"></span>${P.name} <span class="muted">${esc(s?.label || "")}</span></div><div class="bars"></div></div>`).firstChild;
+  if (!s) return el;
+  const bars = el.querySelector(".bars");
+  const n = s.weeks.length;
+  s.weeks.forEach((w, i) => {
+    const used = Math.max(...w.points.map((q) => q.used));
+    const offset = n - 1 - i;
+    const b = $(`<div class="bar${offset === state.offset ? " sel" : ""}${w.end > now ? " live" : ""}" title="${esc(fmtTime(w.start))} → ${esc(fmtTime(w.end))}: ${used}%${w.end > now ? " so far" : ""}">
+      <span>${used}%</span><i style="height:${Math.min(100, used) * 0.8}px;background:${P.color}"></i><span>${new Date(w.end).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span></div>`).firstChild;
+    b.onclick = () => { state.offset = offset; render(); };
+    bars.append(b);
+  });
+  return el;
+}
+
+function dailyOf(s) {
+  const sum = new Map(), covered = new Set();
+  for (const w of s?.weeks || []) {
+    for (const [h, v] of w.hours) sum.set(dayStart(h), (sum.get(dayStart(h)) || 0) + v);
+    for (const h of w.covered) covered.add(dayStart(h));
+  }
+  return { sum, covered };
+}
+
+function yearStrip(p, days, max, label) {
+  const P = PROVIDERS[p];
+  const today = dayStart(now);
+  const lastCol = addDays(today, -new Date(today).getDay()); // Sunday of this week
+  const first = days.covered.size ? Math.min(...days.covered) : today;
+  let firstCol = addDays(first, -new Date(first).getDay());
+  firstCol = Math.min(firstCol, addDays(lastCol, -7 * 25));
+  firstCol = Math.max(firstCol, addDays(lastCol, -7 * 52));
+  const el = $(`<div class="year"><div class="heat-title"><span class="dot" style="background:${P.color}"></span>${P.name} <span class="muted">${esc(label || "")} · points used per day</span></div></div>`).firstChild;
+  const grid = document.createElement("div");
+  grid.className = "ygrid";
+  let html = `<div></div>` + ["", "Mon", "", "Wed", "", "Fri", ""].map((d) => `<div class="d">${d}</div>`).join("");
+  let prevMonth = -1;
+  for (let col = firstCol; col <= lastCol; col = addDays(col, 7)) {
+    const m = new Date(col).getMonth();
+    html += `<div class="m">${m !== prevMonth ? new Date(col).toLocaleDateString(undefined, { month: "short" }) : ""}</div>`;
+    prevMonth = m;
+    for (let i = 0; i < 7; i++) {
+      const d = addDays(col, i);
+      if (d > today) { html += `<div class="c out"></div>`; continue; }
+      const v = days.sum.get(d) || 0;
+      const lv = days.covered.has(d) ? level(v, max) : 0;
+      const cls = days.covered.has(d) ? "c" : "c nodata";
+      html += `<div class="${cls}" style="${lv ? `background:${cellColor(p, lv)}` : ""}" title="${esc(fmtDay(d))}${days.covered.has(d) ? ` · +${fmtPts(v)} pts` : " · no sample"}"></div>`;
+    }
+  }
+  grid.innerHTML = html;
+  el.append(grid);
+  el.append(legend(p, max, "pts a day"));
+  return el;
+}
+
+render();
+</script>
+</body>
+</html>
