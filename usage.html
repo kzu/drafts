@@ -179,7 +179,9 @@ function buildModel(raw) {
     tr.ramp = ramp(tr.hue);
     delete tr.g;
   }
-  return { tracks, latest, first: Math.min(...raw.filter((s) => !s.error).map((s) => Date.parse(s.ts))) };
+  // A limit never used (Copilot at 0% all along) is left out of the page.
+  const used = tracks.filter((tr) => tr.periods.some((w) => w.points.some((q) => q.used > 0)));
+  return { tracks: used, latest, first: Math.min(...raw.filter((s) => !s.error).map((s) => Date.parse(s.ts))) };
 }
 
 function buildPeriods(samples) {
@@ -377,10 +379,11 @@ function topBar(all, v, kmax) {
     <span class="seg"><button data-m="1" class="${state.merged ? "on" : ""}">Combined</button><button data-m="0" class="${state.merged ? "" : "on"}">Separate</button></span>
   </div>`).firstChild;
   const pills = el.querySelector(".pills");
-  for (const tr of all) {
+  // Only the limits used in the week shown get a pill.
+  for (const tr of all.filter((t) => v.used.get(t.id) > 0.01)) {
     const used = v.used.get(tr.id);
     const off = state.hidden.has(tr.id);
-    const note = used > 0.01 ? (tr.weekly ? fmtPct(Math.round(used * 10) / 10) : `+${fmtPts(used)} pts`) : "unused";
+    const note = tr.weekly ? fmtPct(Math.round(used * 10) / 10) : `+${fmtPts(used)} pts`;
     const b = $(`<button class="pill${off ? " off" : ""}" title="${esc(tr.sub)} · ${off ? "show" : "hide"}"><span class="dot" style="background:${tr.color}"></span>${esc(tr.name)} <small>${note}</small></button>`).firstChild;
     b.onclick = () => {
       off ? state.hidden.delete(tr.id) : state.hidden.add(tr.id);
