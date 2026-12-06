@@ -52,6 +52,8 @@
   .card-head strong { font-size: 15px; }
   button { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font: inherit; font-size: 13px; cursor: pointer; }
   button:disabled { opacity: .4; cursor: default; }
+  .card-head .copy { align-self: center; display: inline-flex; padding: 4px; margin-left: 2px; color: var(--muted); background: transparent; border-color: transparent; }
+  .card-head .copy:hover { color: var(--text); border-color: var(--border); background: var(--bg); }
   .seg { display: inline-flex; margin-left: auto; font-weight: 400; }
   .seg button { border-radius: 0; }
   .seg button:first-child { border-radius: 6px 0 0 6px; }
@@ -398,7 +400,19 @@ function topBar(all, v, kmax) {
 }
 
 function card(model, tr, v, showOthers) {
-  const el = $(`<div class="card"><div class="card-head"><span class="dot" style="background:${tr.color}"></span><strong>${esc(tr.name)}</strong><span class="muted">${esc(tr.sub)}</span></div><div class="body"></div></div>`).firstChild;
+  const el = $(`<div class="card"><div class="card-head"><span class="dot" style="background:${tr.color}"></span><strong>${esc(tr.name)}</strong><span class="muted">${esc(tr.sub)}</span><button class="copy" title="Copy as PNG" aria-label="Copy ${esc(tr.name)} card as PNG">${ICON_COPY}</button></div><div class="body"></div></div>`).firstChild;
+  const copyBtn = el.querySelector(".copy");
+  copyBtn.onclick = async () => {
+    try {
+      await copyCardPng(el);
+      copyBtn.innerHTML = ICON_OK;
+    } catch (e) {
+      console.error(e);
+      copyBtn.innerHTML = ICON_FAIL;
+      copyBtn.title = `Could not copy: ${e.message || e}`;
+    }
+    setTimeout(() => { copyBtn.innerHTML = ICON_COPY; copyBtn.title = "Copy as PNG"; }, 1500);
+  };
   const body = el.querySelector(".body");
   const latest = model.latest[tr.provider];
   const w = v.at.get(tr.id);
@@ -424,6 +438,54 @@ function card(model, tr, v, showOthers) {
     </dl>`));
   return el;
 }
+const svgIcon = (d) => `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON_COPY = svgIcon(`<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/>`);
+const ICON_OK = svgIcon(`<path d="M3 8.5l3.2 3.2L13 4.5"/>`);
+const ICON_FAIL = svgIcon(`<path d="M4 4l8 8M12 4l-8 8"/>`);
+
+// Renders a card to a PNG and puts it on the clipboard (the click is the gesture the clipboard needs,
+// so the item is handed over as a promise). The card is copied with its computed styles inline,
+// drawn through an SVG foreignObject, so the theme variables resolve to what is on screen.
+async function copyCardPng(card) {
+  const blob = cardPng(card);
+  if (navigator.clipboard?.write && window.ClipboardItem) {
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+  } else {
+    // No image clipboard here (insecure context, older browser): save the PNG instead.
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(await blob);
+    a.download = "usage-card.png";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+}
+
+async function cardPng(card, scale = 2) {
+  const { width, height } = card.getBoundingClientRect();
+  const clone = card.cloneNode(true);
+  const src = [card, ...card.querySelectorAll("*")], dst = [clone, ...clone.querySelectorAll("*")];
+  src.forEach((s, i) => {
+    const cs = getComputedStyle(s);
+    for (const p of cs) dst[i].style.setProperty(p, cs.getPropertyValue(p), cs.getPropertyPriority(p));
+  });
+  clone.querySelector(".copy").remove();
+  clone.style.margin = "0";
+  clone.style.width = `${width}px`;
+  clone.style.height = `${height}px`;
+  clone.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(clone)}</foreignObject></svg>`;
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  await img.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(width * scale);
+  canvas.height = Math.ceil(height * scale);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+  ctx.drawImage(img, 0, 0, width, height);
+  return new Promise((ok, fail) => canvas.toBlob((b) => (b ? ok(b) : fail(new Error("PNG export failed"))), "image/png"));
+}
+
 const projText = (v) => `<strong${v > 100 ? " class='warn'" : ""}>${Math.round(v)}%</strong>`;
 
 // One grid of days by hours, over the days of the week shown. Each track shows only within its
