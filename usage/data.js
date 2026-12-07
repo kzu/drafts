@@ -650,3 +650,7 @@ U({"ts":"2026-12-07T07:00:00.360Z","provider":"claude","limit":"week:Fable","lab
 U({"ts":"2026-12-07T07:00:00.360Z","provider":"codex","limit":"300m:codex","label":"5h","window":300,"used":0,"resetsAt":"2026-12-07T12:00:03.000Z"});
 U({"ts":"2026-12-07T07:00:00.360Z","provider":"codex","limit":"week:codex","label":"Weekly","window":10080,"used":5,"resetsAt":"2026-12-12T21:48:02.000Z"});
 U({"ts":"2026-12-07T07:00:00.360Z","provider":"copilot","limit":"month:premium_interactions","label":"Monthly · premium requests","window":44640,"used":8.7,"count":608,"of":7000,"resetsAt":"2027-01-01T00:00:00.000Z"});
+U({"ts":"2026-12-07T08:00:00.372Z","provider":"claude","error":"claude /usage: no limit lines in: You are currently using your subscription to power your Claude Code usage\n\nWhat's contributing to your usage?\nApproximate · sessions on this machine only · shares overlap\n\nLast 24h · 864 requests · 9 sessions\n  95%  Start fresh when you switch tasks · run /clear\n  54%  Review sessions active over ma"});
+U({"ts":"2026-12-07T08:00:00.372Z","provider":"codex","limit":"300m:codex","label":"5h","window":300,"used":0,"resetsAt":"2026-12-07T13:00:03.000Z"});
+U({"ts":"2026-12-07T08:00:00.372Z","provider":"codex","limit":"week:codex","label":"Weekly","window":10080,"used":5,"resetsAt":"2026-12-12T21:48:02.000Z"});
+U({"ts":"2026-12-07T08:00:00.372Z","provider":"copilot","limit":"month:premium_interactions","label":"Monthly · premium requests","window":44640,"used":8.7,"count":608,"of":7000,"resetsAt":"2027-01-01T00:00:00.000Z"});
