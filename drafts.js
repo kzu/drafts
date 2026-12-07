@@ -126,11 +126,11 @@ window.DRAFTS = {
     },
     {
       "path": "frontier.html",
-      "title": "Frontier AI Models: Astra, Sol, Fable, Opus & Neon — Intelligence vs. Cost & Time",
+      "title": "Frontier AI Models: Astra, Sol, Fable, Opus, Neon & Carbon — Intelligence vs. Cost & Time",
       "headings": [
         {
           "level": 1,
-          "text": "Frontier Model Efficiency: Astra, Sol, Fable, Opus & Neon"
+          "text": "Frontier Model Efficiency: Astra, Sol, Fable, Opus, Neon & Carbon"
         },
         {
           "level": 2,
