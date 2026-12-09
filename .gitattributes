@@ -1,0 +1,3 @@
+# usage/collect.mjs appends LF lines to usage/data.js: keep the file LF in the working copy too,
+# so the hourly commit does not mix line endings or warn about them.
+usage/data.js text eol=lf
