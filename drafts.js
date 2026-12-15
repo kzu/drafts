@@ -144,6 +144,16 @@ window.DRAFTS = {
         },
         {
           "level": 2,
+          "text": "Coding Agent Index vs. Cost per Task",
+          "id": "coding-vs-cost"
+        },
+        {
+          "level": 2,
+          "text": "Coding Agent Index vs. Execution Time",
+          "id": "coding-vs-time"
+        },
+        {
+          "level": 2,
           "text": "Exact High & Xhigh Metrics",
           "id": "metrics-table"
         },
