@@ -520,11 +520,11 @@ window.DRAFTS = {
     },
     {
       "path": "stunts-benchmark-evolution.html",
-      "title": "Stunts Benchmark Evolution — 1.0.0-alpha to 1.0.0-beta.6",
+      "title": "Stunts Benchmark Evolution — 1.0.0-alpha to 1.0.0-rc",
       "headings": [
         {
           "level": 1,
-          "text": "Evolution of Stunts: 1.0.0-alpha → 1.0.0-beta.6"
+          "text": "Evolution of Stunts: 1.0.0-alpha → 1.0.0-rc"
         },
         {
           "level": 2,
@@ -541,7 +541,11 @@ window.DRAFTS = {
         },
         {
           "level": 4,
-          "text": "Nov 2026 Scale & AOT Era (beta.4 – beta.6)"
+          "text": "Nov–Dec 2026 Scale & Freeze (beta.4 – beta.9)"
+        },
+        {
+          "level": 4,
+          "text": "Dec 2026 DirectEmit Era (1.0.0-rc)"
         },
         {
           "level": 2,
@@ -550,11 +554,11 @@ window.DRAFTS = {
         },
         {
           "level": 3,
-          "text": "1,000-Stunt Compatible Subset (beta.1 → beta.6)"
+          "text": "1,000-Stunt Compatible Subset (beta.1 → 1.0.0-rc)"
         },
         {
           "level": 3,
-          "text": "Full Acceptance Suite (6,293 Concrete Stunts, alpha → beta.6)"
+          "text": "Full Acceptance Suite (6,293 Concrete Stunts, alpha → 1.0.0-rc)"
         },
         {
           "level": 2,
@@ -563,7 +567,7 @@ window.DRAFTS = {
         },
         {
           "level": 3,
-          "text": "Stunts Generated / Second (1,000-Stunt Subset)"
+          "text": "Stunts Generated / Second (1,000-Stunt Subset & Full Acceptance)"
         },
         {
           "level": 3,
@@ -576,7 +580,7 @@ window.DRAFTS = {
         },
         {
           "level": 3,
-          "text": "Generator Wall-Clock Phases (Off / Cold / Warm Cache)"
+          "text": "Generator Wall-Clock Phases"
         },
         {
           "level": 3,
@@ -593,7 +597,7 @@ window.DRAFTS = {
         },
         {
           "level": 3,
-          "text": "Per-Analyzer Breakdown (beta.4 → beta.6, Cache Off)"
+          "text": "Per-Analyzer Breakdown (beta.4 → 1.0.0-rc, Cache Off)"
         },
         {
           "level": 2,
@@ -619,7 +623,7 @@ window.DRAFTS = {
         },
         {
           "level": 3,
-          "text": "Full Acceptance (beta.4 → beta.6): Source MB, LOC, DLL MB & Disk Cache"
+          "text": "Full Acceptance (beta.4 → 1.0.0-rc): Source MB, LOC, DLL MB & Disk Cache"
         },
         {
           "level": 2,
