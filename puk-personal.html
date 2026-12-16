@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What makes the puk personal? — The train test</title>
+  <meta name="description" content="What your Gemini subscription should buy you when you put a puk on your desk, and what Google still needs to make possible.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #faf8f2;
+      --ink: #202720;
+      --muted: #576257;
+      --accent: #12634e;
+      --rule: #c5ccbf;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #141a18; --ink: #f1efe7; --muted: #adb9ae; --accent: #99dfb9; --rule: #404d45; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: clamp(1.125rem, 1rem + .45vw, 1.3rem)/1.6 Georgia, serif;
+    }
+    article { width: min(100% - 2.5rem, 38rem); margin: clamp(2rem, 7vw, 6rem) auto; }
+    header, footer, h2, .label { font-family: system-ui, sans-serif; }
+    header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; color: var(--muted); font-size: .85rem; }
+    header { padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+    h1 { margin: .65em 0; font-size: clamp(2.6rem, 8vw, 4.65rem); line-height: 1.02; letter-spacing: -.05em; font-weight: normal; text-wrap: balance; }
+    h2 { margin: 2.2em 0 .6em; font-size: 1.1em; line-height: 1.25; letter-spacing: -.025em; }
+    p { margin: .85em 0; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    blockquote { margin: 1.7rem 0 2.1rem; padding-left: 1.25rem; border-left: 3px solid var(--accent); }
+    blockquote p { margin: .2em 0 .85em; font-size: 1.22em; line-height: 1.35; }
+    .label { color: var(--accent); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header><a href="./">Drafts</a><span>Product note · <time datetime="2026-12-16">16 December 2026</time></span></header>
+    <h1>What makes the puk personal?</h1>
+    <blockquote>
+      <div class="label">On my phone · 8 am</div>
+      <p>“Gemini, compare the 8 and 9 o’clock trains to Madrid on Friday. My meeting starts at noon.”</p>
+      <div class="label">At my desk, talking to the puk · 9 am</div>
+      <p>“Can I take the later one and still make it?”</p>
+    </blockquote>
+    <p>If the puk asks “Which train?” we’ve lost the very thing I bought it for.</p>
+    <p>I already pay for my assistant. I want to put a little speaker with a screen on my desk and carry on talking to it. The phone can be upstairs. The conversation, the work in progress and the bill should all stay with the same account.</p>
+
+    <h2>One subscription, one conversation</h2>
+    <p>Google’s new <a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Gemini Agent</a> makes this very concrete. It keeps an ongoing conversation across devices. I can ask it to do something, go away and come back to the result. The puk should be one of those devices.</p>
+    <p>That gives us two tests. Does the call count against <strong>my existing subscription</strong>? And can I pick up <strong>my ongoing conversation</strong> from either device? Even access to the exact same voice and model leaves both questions open.</p>
+    <p>We’ll never run personal calls on our own API key. We don’t ask individuals to get their own key either. A business building a custom agent with its own instructions, tools and API budget has a good reason to bring a key. That’s a separate product.</p>
+
+    <h2>What setup should feel like</h2>
+    <p>Scan the QR on the puk. Tap <strong>Connect Gemini</strong>. Choose the Google account that has the subscription. Check the code on the puk and approve it. The setup page says <strong>Gemini connected</strong>. Close the page and put the phone away.</p>
+    <p>That’s the goal. Google would need to let me authorize this particular puk and revoke it later. No extension to install, no key to paste, no copy of my browser session on a speaker.</p>
+    <p>Keybeam can help deliver a credential securely when a provider issues one for a device. Only the provider can decide what that credential lets the device do.</p>
+
+    <h2>What Google still needs to open up</h2>
+    <p>As of December 2026, I couldn’t find a public way for an independent Wi-Fi device to join my personal Agent conversation. Google’s <a href="https://ai.dev/connect">Ultra subscription pilot</a> covers selected coding tools. Its <a href="https://developers.google.com/assistant/accessories">accessory program</a> assumes a phone or another Gemini device stays involved.</p>
+    <p>There’s a useful distinction in Google’s <a href="https://developers.google.com/connected-apps">Connected Apps</a> program, too. It could let me ask Gemini on my phone to show the train times on my puk. I still want to walk up to the puk and ask about the later train.</p>
+    <p>That’s the question I’d take to Google. <strong>Can I add the puk to the devices where my Agent already lives?</strong></p>
+    <footer><span>The puk · Gemini</span><em>Written with <a href="https://codealta.io">CodeAlta</a></em></footer>
+  </article>
+</main>
+</body>
+</html>
