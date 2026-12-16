@@ -471,6 +471,28 @@ window.DRAFTS = {
       ]
     },
     {
+      "path": "puk-personal.html",
+      "title": "What makes the puk personal? — The train test",
+      "headings": [
+        {
+          "level": 1,
+          "text": "What makes the puk personal?"
+        },
+        {
+          "level": 2,
+          "text": "One subscription, one conversation"
+        },
+        {
+          "level": 2,
+          "text": "What setup should feel like"
+        },
+        {
+          "level": 2,
+          "text": "What Google still needs to open up"
+        }
+      ]
+    },
+    {
       "path": "quarantime.html",
       "title": "QuaranTime now — ticks, milliseconds, seconds and minutes in Base62",
       "headings": [
