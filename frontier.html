@@ -622,53 +622,6 @@
       </div>
     </div>
 
-    <!-- Primary Line Charts -->
-    <section class="charts-grid" aria-label="Efficiency line charts">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2 id="intelligence-vs-cost">Intelligence Index vs. Cost per Task</h2>
-            <p class="card-sub">Higher &amp; further left is better · USD per Intelligence Index task</p>
-          </div>
-          <div class="card-actions">
-            <div class="seg" role="group" aria-label="Cost axis scale">
-              <button type="button" id="costLog" class="active">Log</button>
-              <button type="button" id="costLinear">Linear</button>
-            </div>
-            <button type="button" class="copy-png-btn" data-chart="costChart" data-filename="frontier-intelligence-vs-cost.png" data-title="Intelligence Index vs. Cost per Task" data-subtitle="Higher &amp; further left is better · USD per Intelligence Index task" title="Copy chart as PNG">
-              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Copy PNG</span>
-            </button>
-          </div>
-        </div>
-        <div class="chart-box">
-          <canvas id="costChart"></canvas>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2 id="intelligence-vs-time">Intelligence Index vs. Time per Task</h2>
-            <p class="card-sub">Higher &amp; further left is better · Inference minutes per task</p>
-          </div>
-          <div class="card-actions">
-            <div class="seg" role="group" aria-label="Time axis scale">
-              <button type="button" id="timeLinear" class="active">Linear</button>
-              <button type="button" id="timeLog">Log</button>
-            </div>
-            <button type="button" class="copy-png-btn" data-chart="timeChart" data-filename="frontier-intelligence-vs-time.png" data-title="Intelligence Index vs. Time per Task" data-subtitle="Higher &amp; further left is better · Inference minutes per task" title="Copy chart as PNG">
-              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Copy PNG</span>
-            </button>
-          </div>
-        </div>
-        <div class="chart-box">
-          <canvas id="timeChart"></canvas>
-        </div>
-      </div>
-    </section>
-
     <!-- Coding Agent Line Charts -->
     <section class="charts-grid" aria-label="Coding agent line charts">
       <div class="card">
@@ -712,6 +665,53 @@
         </div>
         <div class="chart-box">
           <canvas id="codingTimeChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- General Intelligence Line Charts -->
+    <section class="charts-grid" aria-label="Efficiency line charts">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="intelligence-vs-cost">Intelligence Index vs. Cost per Task</h2>
+            <p class="card-sub">Higher &amp; further left is better · USD per Intelligence Index task</p>
+          </div>
+          <div class="card-actions">
+            <div class="seg" role="group" aria-label="Cost axis scale">
+              <button type="button" id="costLog" class="active">Log</button>
+              <button type="button" id="costLinear">Linear</button>
+            </div>
+            <button type="button" class="copy-png-btn" data-chart="costChart" data-filename="frontier-intelligence-vs-cost.png" data-title="Intelligence Index vs. Cost per Task" data-subtitle="Higher &amp; further left is better · USD per Intelligence Index task" title="Copy chart as PNG">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy PNG</span>
+            </button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="costChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="intelligence-vs-time">Intelligence Index vs. Time per Task</h2>
+            <p class="card-sub">Higher &amp; further left is better · Inference minutes per task</p>
+          </div>
+          <div class="card-actions">
+            <div class="seg" role="group" aria-label="Time axis scale">
+              <button type="button" id="timeLinear" class="active">Linear</button>
+              <button type="button" id="timeLog">Log</button>
+            </div>
+            <button type="button" class="copy-png-btn" data-chart="timeChart" data-filename="frontier-intelligence-vs-time.png" data-title="Intelligence Index vs. Time per Task" data-subtitle="Higher &amp; further left is better · Inference minutes per task" title="Copy chart as PNG">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy PNG</span>
+            </button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="timeChart"></canvas>
         </div>
       </div>
     </section>
