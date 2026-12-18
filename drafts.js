@@ -134,16 +134,6 @@ window.DRAFTS = {
         },
         {
           "level": 2,
-          "text": "Intelligence Index vs. Cost per Task",
-          "id": "intelligence-vs-cost"
-        },
-        {
-          "level": 2,
-          "text": "Intelligence Index vs. Time per Task",
-          "id": "intelligence-vs-time"
-        },
-        {
-          "level": 2,
           "text": "Coding Agent Index vs. Cost per Task",
           "id": "coding-vs-cost"
         },
@@ -151,6 +141,16 @@ window.DRAFTS = {
           "level": 2,
           "text": "Coding Agent Index vs. Execution Time",
           "id": "coding-vs-time"
+        },
+        {
+          "level": 2,
+          "text": "Intelligence Index vs. Cost per Task",
+          "id": "intelligence-vs-cost"
+        },
+        {
+          "level": 2,
+          "text": "Intelligence Index vs. Time per Task",
+          "id": "intelligence-vs-time"
         },
         {
           "level": 2,
