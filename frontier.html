@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Frontier AI Models: Astra, Sol, Fable, Opus, Neon &amp; Carbon — Intelligence vs. Cost &amp; Time</title>
-  <meta name="description" content="Comparison of GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Neon, and Gemini 4 Carbon at high and xhigh reasoning effort on Artificial Analysis Intelligence Index v5.0.2 vs. cost per task and time per task.">
+  <title>Frontier AI Models: GPT, Claude &amp; Gemini — Intelligence vs. Cost &amp; Time</title>
+  <meta name="description" content="Comparison of GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, Claude Fable 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Gemini 4 Neon, Gemini 4 Carbon, and Gemini Helium at high and xhigh reasoning effort on Artificial Analysis Intelligence Index v5.1 and Coding Agent Index v2.1 vs. cost per task and time per task.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316a34a'/%3E%3Cpath d='M7 22 L13 15 L19 17 L25 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='22' r='2.3' fill='%23fff'/%3E%3Ccircle cx='13' cy='15' r='2.3' fill='%23fff'/%3E%3Ccircle cx='19' cy='17' r='2.3' fill='%23fff'/%3E%3Ccircle cx='25' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
   <script>
     (function () {
@@ -31,10 +31,13 @@
       --shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
       --astra: #2563eb;
       --sol: #d97706;
+      --terra: #0d9488;
       --fable: #e11d48;
       --opus: #7c3aed;
+      --sonnet: #c026d3;
       --neon: #16a34a;
       --carbon: #71717a;
+      --helium: #ea580c;
       color-scheme: light;
     }
     html.dark {
@@ -49,10 +52,13 @@
       --shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
       --astra: #60a5fa;
       --sol: #fbbf24;
+      --terra: #2dd4bf;
       --fable: #fb7185;
       --opus: #a78bfa;
+      --sonnet: #e879f9;
       --neon: #22c55e;
       --carbon: #b4b4bd;
+      --helium: #fb923c;
       color-scheme: dark;
     }
 
@@ -195,6 +201,52 @@
       font-weight: 400;
       color: var(--muted-fg);
       font-size: 0.77rem;
+    }
+    .chip-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .family-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px 4px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--muted);
+      color: var(--fg);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    .family-chip:hover { background: var(--bg); }
+    .family-chip.off { opacity: 0.38; }
+    .family-chip .swatches { display: inline-flex; }
+    .family-chip .swatches i {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--c);
+      border: 1.5px solid var(--muted);
+      margin-left: -3px;
+    }
+    .family-chip .swatches i:first-child { margin-left: 0; }
+    .family-chip .state {
+      font-weight: 400;
+      color: var(--muted-fg);
+      font-size: 0.74rem;
+    }
+    .group-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted-fg);
+      margin-right: 2px;
     }
 
     .controls-right {
@@ -340,12 +392,9 @@
     /* KPI Strip */
     .kpis {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 20px;
-    }
-    @media (max-width: 1220px) {
-      .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 780px) {
       .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -537,14 +586,15 @@
   <div class="wrap">
     <header class="top">
       <div>
-        <div class="eyebrow">Artificial Analysis · Intelligence Index v5.0.2 · Coding Agent Index v2.1</div>
-        <h1>Frontier Model Efficiency: Astra, Sol, Fable, Opus, Neon &amp; Carbon</h1>
+        <div class="eyebrow">Artificial Analysis · Intelligence Index v5.1 · Coding Agent Index v2.1</div>
+        <h1>Frontier Model Efficiency: GPT, Claude &amp; Gemini</h1>
         <p class="lead">
-          Comparing the latest reasoning releases — <strong>GPT-6.3 Astra</strong>, <strong>GPT-6.2 Sol</strong>,
-          <strong>Claude Fable 5.2</strong>, <strong>Claude Opus 5.5</strong>, <strong>Gemini 4 Neon</strong>, and <strong>Gemini 4 Carbon</strong> — at <strong>high</strong> and <strong>xhigh</strong>
+          Comparing the latest reasoning releases of three families — OpenAI's <strong>GPT-6.3 Astra</strong>, <strong>GPT-6.2 Sol</strong>, and <strong>GPT-6.1 Terra</strong>;
+          Anthropic's <strong>Claude Fable 5.2</strong>, <strong>Claude Opus 5.5</strong>, and <strong>Claude Sonnet 5.5</strong>; and Google's
+          <strong>Gemini 4 Neon</strong>, <strong>Gemini 4 Carbon</strong>, and <strong>Gemini Helium</strong> — at <strong>high</strong> and <strong>xhigh</strong>
           reasoning effort across intelligence, cost per task, and time per task, plus each model's
           Coding Agent Index in its own harness (Codex, Claude Code, Antigravity CLI).
-          Source: <a href="https://artificialanalysis.ai/?models=gpt-6-2-sol-xhigh%2Cgpt-6-3-astra-xhigh%2Cclaude-fable-5-2-xhigh%2Cclaude-opus-5-5-xhigh%2Cgemini-4-neon%2Cgemini-4-neon-high%2Cgpt-6-2-sol-high%2Cclaude-fable-5-2-high%2Cclaude-opus-5-5-high%2Cgpt-6-3-astra-high%2Cgemini-4-carbon&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">artificialanalysis.ai</a> (snapshot Dec 15, 2026).
+          Source: <a href="https://artificialanalysis.ai/?models=gpt-6-3-astra-high%2Cgpt-6-3-astra-xhigh%2Cgpt-6-2-sol-high%2Cgpt-6-2-sol-xhigh%2Cgpt-6-1-terra-high%2Cgpt-6-1-terra-xhigh%2Cclaude-fable-5-2-high%2Cclaude-fable-5-2-xhigh%2Cclaude-opus-5-5-high%2Cclaude-opus-5-5-xhigh%2Cclaude-sonnet-5-5-high%2Cclaude-sonnet-5-5-xhigh%2Cgemini-4-neon-high%2Cgemini-4-neon%2Cgemini-4-carbon%2Cgemini-helium-high%2Cgemini-helium&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">artificialanalysis.ai</a> (snapshot Dec 18, 2026).
         </p>
       </div>
       <div class="top-tools">
@@ -557,7 +607,10 @@
 
     <!-- Interactive Legend & Global Controls -->
     <div class="toolbar">
-      <div class="legend-group" id="modelChips"></div>
+      <div class="chip-rows">
+        <div class="legend-group" id="familyChips" role="group" aria-label="Model families"></div>
+        <div class="legend-group" id="modelChips" role="group" aria-label="Models"></div>
+      </div>
       <div class="controls-right">
         <div class="seg" role="group" aria-label="Effort range">
           <button type="button" id="effHighXhigh" class="active">High &amp; Xhigh</button>
@@ -671,7 +724,7 @@
       <div class="card-head">
         <div>
           <h2 id="metrics-table">Exact High &amp; Xhigh Metrics</h2>
-          <p class="card-sub">Cost includes input (cached + uncached) and output (reasoning + answer) tokens per task; Neon tops out at xhigh, Carbon at high</p>
+          <p class="card-sub">Cost includes input (cached + uncached) and output (reasoning + answer) tokens per task; Neon and Helium top out at xhigh, Carbon at high</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -697,7 +750,7 @@
     <section class="card">
       <div class="card-head">
         <div>
-          <h2 id="component-benchmarks">Component Evaluations (Intelligence Index v5.0.2)</h2>
+          <h2 id="component-benchmarks">Component Evaluations (Intelligence Index v5.1)</h2>
           <p class="card-sub">Percentage scores across 9 benchmark metrics (Non-Hallucination = 1 − AA-Omniscience hallucination rate)</p>
         </div>
         <div class="card-actions">
@@ -705,7 +758,7 @@
             <button type="button" id="benchXhigh" class="active">xhigh</button>
             <button type="button" id="benchHigh">high</button>
           </div>
-          <button type="button" class="copy-png-btn" data-chart="benchChart" data-filename="frontier-component-evaluations.png" data-title="Component Evaluations (Intelligence Index v5.0.2)" data-subtitle="Percentage scores across 9 benchmark metrics" title="Copy chart as PNG">
+          <button type="button" class="copy-png-btn" data-chart="benchChart" data-filename="frontier-component-evaluations.png" data-title="Component Evaluations (Intelligence Index v5.1)" data-subtitle="Percentage scores across 9 benchmark metrics" title="Copy chart as PNG">
             <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span>Copy PNG</span>
           </button>
@@ -718,13 +771,14 @@
 
     <footer>
       <div>
-        Data extracted from <a href="https://artificialanalysis.ai/?models=gpt-6-2-sol-xhigh%2Cgpt-6-3-astra-xhigh%2Cclaude-fable-5-2-xhigh%2Cclaude-opus-5-5-xhigh%2Cgemini-4-neon%2Cgemini-4-neon-high%2Cgpt-6-2-sol-high%2Cclaude-fable-5-2-high%2Cclaude-opus-5-5-high%2Cgpt-6-3-astra-high%2Cgemini-4-carbon&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">Artificial Analysis</a> on Dec 15, 2026 (Intelligence Index v5.0.2, API Performance Benchmarking v3) and from the <a href="https://artificialanalysis.ai/agents/coding-agents" target="_blank" rel="noopener">Coding Agents</a> page (Coding Agent Index v2.1).
+        Data extracted from <a href="https://artificialanalysis.ai/?models=gpt-6-3-astra-high%2Cgpt-6-3-astra-xhigh%2Cgpt-6-2-sol-high%2Cgpt-6-2-sol-xhigh%2Cgpt-6-1-terra-high%2Cgpt-6-1-terra-xhigh%2Cclaude-fable-5-2-high%2Cclaude-fable-5-2-xhigh%2Cclaude-opus-5-5-high%2Cclaude-opus-5-5-xhigh%2Cclaude-sonnet-5-5-high%2Cclaude-sonnet-5-5-xhigh%2Cgemini-4-neon-high%2Cgemini-4-neon%2Cgemini-4-carbon%2Cgemini-helium-high%2Cgemini-helium&amp;intelligence-efficiency=time-per-task#intelligence-efficiency-tabs" target="_blank" rel="noopener">Artificial Analysis</a> on Dec 18, 2026 (Intelligence Index v5.1, API Performance Benchmarking v3) and from the <a href="https://artificialanalysis.ai/agents/coding-agents" target="_blank" rel="noopener">Coding Agents</a> page (Coding Agent Index v2.1).
+        Intelligence Index v5.1 replaces CritPt v2 (Hard Subset) with FrontierPhysics and moves to AutomationBench-AA 1.5 and GDP.pdf v1.1; its scores are not directly comparable with v5.0.2.
       </div>
       <div>
-        Gemini 4 Neon's top reasoning tier is <code>xhigh</code> (no <code>max</code>), and Gemini 4 Carbon's is <code>high</code> (no <code>xhigh</code> or <code>max</code>), so Carbon appears as a single <code>high</code> point in the High &amp; Xhigh view.
+        Gemini 4 Neon's and Gemini Helium's top reasoning tier is <code>xhigh</code> (no <code>max</code>), and Gemini 4 Carbon's is <code>high</code> (no <code>xhigh</code> or <code>max</code>), so Carbon appears as a single <code>high</code> point in the High &amp; Xhigh view.
       </div>
       <div>
-        Coding Agents: Artificial Analysis runs GPT-6.3 Astra and GPT-6.2 Sol in Codex (low → max), Claude Fable 5.2 in Claude Code (low → max), Claude Opus 5.5 in Claude Code at <code>max</code> only, Gemini 4 Neon in Antigravity CLI at <code>xhigh</code> only, and Gemini 4 Carbon in Antigravity CLI at <code>high</code> only. A model without a high or xhigh run shows its only run (Opus at <code>max</code>) in the High &amp; Xhigh view.
+        Coding Agents: Artificial Analysis runs GPT-6.3 Astra and GPT-6.2 Sol in Codex (low → max), GPT-6.1 Terra in Codex at <code>max</code> only, Claude Fable 5.2 in Claude Code (low → max), Claude Opus 5.5 and Claude Sonnet 5.5 in Claude Code at <code>medium</code> and <code>max</code>, Gemini 4 Neon in Antigravity CLI at <code>high</code> and <code>xhigh</code>, Gemini 4 Carbon at <code>high</code> only, and Gemini Helium in Antigravity CLI (low → xhigh). A model without a high or xhigh run shows the runs it has (Terra at <code>max</code>; Opus and Sonnet at <code>medium</code> and <code>max</code>) in the High &amp; Xhigh view.
       </div>
     </footer>
   </div>
@@ -742,19 +796,19 @@
         coding: {
           harness: "Codex",
           points: [
-            { effort: "low",    index: 34.36, costTotal: 0.5203, timeMin: 6.06,  timeSec: 363.51 },
-            { effort: "medium", index: 49.96, costTotal: 1.0543, timeMin: 8.06,  timeSec: 483.69 },
-            { effort: "high",   index: 53.58, costTotal: 2.1484, timeMin: 10.52, timeSec: 631.01 },
-            { effort: "xhigh",  index: 53.62, costTotal: 3.3478, timeMin: 14.37, timeSec: 862.19 },
-            { effort: "max",    index: 55.29, costTotal: 6.1972, timeMin: 22.67, timeSec: 1360.29 }
+            { effort: "low",     index: 34.36, costTotal: 0.5203, timeMin: 6.06, timeSec: 363.51 },
+            { effort: "medium",  index: 49.96, costTotal: 1.0543, timeMin: 8.06, timeSec: 483.69 },
+            { effort: "high",    index: 53.58, costTotal: 2.1484, timeMin: 10.52, timeSec: 631.01 },
+            { effort: "xhigh",   index: 53.62, costTotal: 3.3478, timeMin: 14.37, timeSec: 862.19 },
+            { effort: "max",     index: 55.29, costTotal: 6.1972, timeMin: 22.67, timeSec: 1360.29 }
           ]
         },
         points: [
-          { effort: "low", slug: "gpt-6-3-astra-low", intelligence: 43.24, costTotal: 0.3854, costInput: 0.2603, costOutput: 0.1251, costReasoning: 0.0076, costAnswer: 0.1175, timeSec: 55.11, timeMin: 0.92, tokensOutput: 3128, tokensReasoning: 191, tokensAnswer: 2937, benchmarks: { terminalBench41: 48.5, frontierCode20: 23.3, hleDiamond: 45.9, omniscienceAcc: 58.7, nonHallucination: 48.8, gdpPdf: 33.4, tbScience: 41.9, critPtHard: 58.0, automationBench: 64.8 } },
-          { effort: "medium", slug: "gpt-6-3-astra-medium", intelligence: 57.24, costTotal: 1.0136, costInput: 0.6960, costOutput: 0.3176, costReasoning: 0.0466, costAnswer: 0.2710, timeSec: 132.07, timeMin: 2.20, tokensOutput: 7939, tokensReasoning: 1164, tokensAnswer: 6775, benchmarks: { terminalBench41: 60.6, frontierCode20: 44.8, hleDiamond: 56.2, omniscienceAcc: 60.4, nonHallucination: 50.0, gdpPdf: 32.4, tbScience: 73.3, critPtHard: 66.5, automationBench: 72.3 } },
-          { effort: "high", slug: "gpt-6-3-astra-high", intelligence: 61.05, costTotal: 1.9510, costInput: 1.3913, costOutput: 0.5597, costReasoning: 0.1462, costAnswer: 0.4135, timeSec: 237.00, timeMin: 3.95, tokensOutput: 13992, tokensReasoning: 3654, tokensAnswer: 10338, benchmarks: { terminalBench41: 64.1, frontierCode20: 45.0, hleDiamond: 66.0, omniscienceAcc: 62.8, nonHallucination: 47.0, gdpPdf: 32.0, tbScience: 78.1, critPtHard: 70.5, automationBench: 74.1 } },
-          { effort: "xhigh", slug: "gpt-6-3-astra-xhigh", intelligence: 62.17, costTotal: 2.7371, costInput: 1.9306, costOutput: 0.8065, costReasoning: 0.2921, costAnswer: 0.5144, timeSec: 329.79, timeMin: 5.50, tokensOutput: 20164, tokensReasoning: 7303, tokensAnswer: 12861, benchmarks: { terminalBench41: 66.7, frontierCode20: 44.6, hleDiamond: 69.1, omniscienceAcc: 65.2, nonHallucination: 41.8, gdpPdf: 33.2, tbScience: 79.0, critPtHard: 71.0, automationBench: 74.7 } },
-          { effort: "max", slug: "gpt-6-3-astra", intelligence: 64.03, costTotal: 6.1309, costInput: 4.3456, costOutput: 1.7853, costReasoning: 0.9852, costAnswer: 0.8001, timeSec: 721.93, timeMin: 12.03, tokensOutput: 44633, tokensReasoning: 24631, tokensAnswer: 20002, benchmarks: { terminalBench41: 66.2, frontierCode20: 48.4, hleDiamond: 73.9, omniscienceAcc: 65.4, nonHallucination: 36.0, gdpPdf: 31.6, tbScience: 82.9, critPtHard: 72.0, automationBench: 76.2 } }
+          { effort: "low", slug: "gpt-6-3-astra-low", intelligence: 38.63, costTotal: 0.4077, costInput: 0.2508, costOutput: 0.1569, costReasoning: 0.0095, costAnswer: 0.1474, timeSec: 72.73, timeMin: 1.21, tokensOutput: 3923, tokensReasoning: 237, tokensAnswer: 3686, benchmarks: { terminalBench41: 48.5, frontierCode20: 23.3, hleDiamond: 45.9, omniscienceAcc: 58.7, nonHallucination: 48.8, gdpPdf: 42.2, tbScience: 41.9, frontierPhysics: 9.3, automationBench: 61.0 } },
+          { effort: "medium", slug: "gpt-6-3-astra-medium", intelligence: 53.68, costTotal: 1.2046, costInput: 0.8108, costOutput: 0.3938, costReasoning: 0.0529, costAnswer: 0.3409, timeSec: 175.01, timeMin: 2.92, tokensOutput: 9845, tokensReasoning: 1322, tokensAnswer: 8523, benchmarks: { terminalBench41: 60.6, frontierCode20: 44.8, hleDiamond: 56.2, omniscienceAcc: 60.4, nonHallucination: 50.0, gdpPdf: 45.2, tbScience: 73.3, frontierPhysics: 25.0, automationBench: 71.3 } },
+          { effort: "high", slug: "gpt-6-3-astra-high", intelligence: 57.64, costTotal: 2.3916, costInput: 1.7092, costOutput: 0.6824, costReasoning: 0.1541, costAnswer: 0.5284, timeSec: 293.17, timeMin: 4.89, tokensOutput: 17061, tokensReasoning: 3852, tokensAnswer: 13209, benchmarks: { terminalBench41: 64.1, frontierCode20: 45.0, hleDiamond: 66.0, omniscienceAcc: 62.8, nonHallucination: 47.0, gdpPdf: 45.8, tbScience: 78.1, frontierPhysics: 27.7, automationBench: 77.7 } },
+          { effort: "xhigh", slug: "gpt-6-3-astra-xhigh", intelligence: 58.93, costTotal: 3.3667, costInput: 2.4094, costOutput: 0.9573, costReasoning: 0.2972, costAnswer: 0.6601, timeSec: 420.06, timeMin: 7.00, tokensOutput: 23932, tokensReasoning: 7430, tokensAnswer: 16503, benchmarks: { terminalBench41: 66.7, frontierCode20: 44.6, hleDiamond: 69.1, omniscienceAcc: 65.2, nonHallucination: 41.8, gdpPdf: 47.0, tbScience: 79.0, frontierPhysics: 29.1, automationBench: 80.0 } },
+          { effort: "max", slug: "gpt-6-3-astra", intelligence: 61.46, costTotal: 8.0647, costInput: 5.9255, costOutput: 2.1392, costReasoning: 1.0725, costAnswer: 1.0667, timeSec: 921.97, timeMin: 15.37, tokensOutput: 52586, tokensReasoning: 26468, tokensAnswer: 26117, benchmarks: { terminalBench41: 66.2, frontierCode20: 48.4, hleDiamond: 73.9, omniscienceAcc: 65.4, nonHallucination: 36.0, gdpPdf: 47.6, tbScience: 82.9, frontierPhysics: 35.2, automationBench: 82.4 } }
         ]
       },
       {
@@ -768,19 +822,41 @@
         coding: {
           harness: "Codex",
           points: [
-            { effort: "low",    index: 37.16, costTotal: 0.3253, timeMin: 7.20, timeSec: 431.73 },
-            { effort: "medium", index: 45.35, costTotal: 0.5718, timeMin: 8.43, timeSec: 505.94 },
-            { effort: "high",   index: 47.46, costTotal: 0.7638, timeMin: 10.59, timeSec: 635.38 },
-            { effort: "xhigh",  index: 49.79, costTotal: 0.8980, timeMin: 12.60, timeSec: 755.82 },
-            { effort: "max",    index: 48.62, costTotal: 1.2157, timeMin: 17.52, timeSec: 1051.38 }
+            { effort: "low",     index: 37.16, costTotal: 0.3253, timeMin: 7.20, timeSec: 431.73 },
+            { effort: "medium",  index: 45.35, costTotal: 0.5718, timeMin: 8.43, timeSec: 505.94 },
+            { effort: "high",    index: 47.46, costTotal: 0.7638, timeMin: 10.59, timeSec: 635.38 },
+            { effort: "xhigh",   index: 49.79, costTotal: 0.8980, timeMin: 12.60, timeSec: 755.82 },
+            { effort: "max",     index: 48.62, costTotal: 1.2157, timeMin: 17.52, timeSec: 1051.38 }
           ]
         },
         points: [
-          { effort: "low", slug: "gpt-6-2-sol-low", intelligence: 40.55, costTotal: 0.1836, costInput: 0.1238, costOutput: 0.0598, costReasoning: 0.0131, costAnswer: 0.0467, timeSec: 91.74, timeMin: 1.53, tokensOutput: 5980, tokensReasoning: 1310, tokensAnswer: 4670, benchmarks: { terminalBench41: 37.9, frontierCode20: 31.4, hleDiamond: 34.5, omniscienceAcc: 54.6, nonHallucination: 34.2, gdpPdf: 28.6, tbScience: 37.1, critPtHard: 58.0, automationBench: 63.2 } },
-          { effort: "medium", slug: "gpt-6-2-sol-medium", intelligence: 52.43, costTotal: 0.4061, costInput: 0.2695, costOutput: 0.1365, costReasoning: 0.0440, costAnswer: 0.0925, timeSec: 200.37, timeMin: 3.34, tokensOutput: 13651, tokensReasoning: 4402, tokensAnswer: 9249, benchmarks: { terminalBench41: 53.5, frontierCode20: 41.4, hleDiamond: 50.7, omniscienceAcc: 59.2, nonHallucination: 38.9, gdpPdf: 29.2, tbScience: 60.5, critPtHard: 64.0, automationBench: 70.3 } },
-          { effort: "high", slug: "gpt-6-2-sol-high", intelligence: 54.84, costTotal: 0.5636, costInput: 0.3620, costOutput: 0.2016, costReasoning: 0.0812, costAnswer: 0.1204, timeSec: 297.67, timeMin: 4.96, tokensOutput: 20160, tokensReasoning: 8116, tokensAnswer: 12044, benchmarks: { terminalBench41: 58.1, frontierCode20: 40.2, hleDiamond: 58.3, omniscienceAcc: 61.4, nonHallucination: 40.0, gdpPdf: 28.8, tbScience: 67.6, critPtHard: 61.5, automationBench: 69.9 } },
-          { effort: "xhigh", slug: "gpt-6-2-sol-xhigh", intelligence: 55.63, costTotal: 0.6480, costInput: 0.4047, costOutput: 0.2432, costReasoning: 0.1105, costAnswer: 0.1327, timeSec: 356.11, timeMin: 5.94, tokensOutput: 24323, tokensReasoning: 11055, tokensAnswer: 13268, benchmarks: { terminalBench41: 55.1, frontierCode20: 42.8, hleDiamond: 61.8, omniscienceAcc: 60.7, nonHallucination: 43.8, gdpPdf: 28.4, tbScience: 66.7, critPtHard: 62.5, automationBench: 70.6 } },
-          { effort: "max", slug: "gpt-6-2-sol", intelligence: 57.26, costTotal: 1.0144, costInput: 0.6108, costOutput: 0.4036, costReasoning: 0.2280, costAnswer: 0.1756, timeSec: 587.18, timeMin: 9.79, tokensOutput: 40360, tokensReasoning: 22800, tokensAnswer: 17561, benchmarks: { terminalBench41: 60.1, frontierCode20: 44.4, hleDiamond: 64.0, omniscienceAcc: 61.6, nonHallucination: 44.6, gdpPdf: 30.0, tbScience: 67.6, critPtHard: 62.5, automationBench: 71.3 } }
+          { effort: "low", slug: "gpt-6-2-sol-low", intelligence: 35.91, costTotal: 0.2201, costInput: 0.1392, costOutput: 0.0809, costReasoning: 0.0171, costAnswer: 0.0638, timeSec: 138.24, timeMin: 2.30, tokensOutput: 8092, tokensReasoning: 1711, tokensAnswer: 6381, benchmarks: { terminalBench41: 37.9, frontierCode20: 31.4, hleDiamond: 34.5, omniscienceAcc: 54.6, nonHallucination: 34.2, gdpPdf: 40.0, tbScience: 37.1, frontierPhysics: 11.1, automationBench: 52.8 } },
+          { effort: "medium", slug: "gpt-6-2-sol-medium", intelligence: 47.89, costTotal: 0.4736, costInput: 0.3055, costOutput: 0.1681, costReasoning: 0.0494, costAnswer: 0.1187, timeSec: 270.07, timeMin: 4.50, tokensOutput: 16811, tokensReasoning: 4943, tokensAnswer: 11868, benchmarks: { terminalBench41: 53.5, frontierCode20: 41.4, hleDiamond: 50.7, omniscienceAcc: 59.2, nonHallucination: 38.9, gdpPdf: 41.2, tbScience: 60.5, frontierPhysics: 15.5, automationBench: 64.7 } },
+          { effort: "high", slug: "gpt-6-2-sol-high", intelligence: 51.06, costTotal: 0.6483, costInput: 0.4097, costOutput: 0.2386, costReasoning: 0.0868, costAnswer: 0.1518, timeSec: 376.85, timeMin: 6.28, tokensOutput: 23859, tokensReasoning: 8679, tokensAnswer: 15180, benchmarks: { terminalBench41: 58.1, frontierCode20: 40.2, hleDiamond: 58.3, omniscienceAcc: 61.4, nonHallucination: 40.0, gdpPdf: 42.8, tbScience: 67.6, frontierPhysics: 17.9, automationBench: 67.4 } },
+          { effort: "xhigh", slug: "gpt-6-2-sol-xhigh", intelligence: 51.79, costTotal: 0.7326, costInput: 0.4539, costOutput: 0.2788, costReasoning: 0.1137, costAnswer: 0.1651, timeSec: 453.00, timeMin: 7.55, tokensOutput: 27876, tokensReasoning: 11366, tokensAnswer: 16511, benchmarks: { terminalBench41: 55.1, frontierCode20: 42.8, hleDiamond: 61.8, omniscienceAcc: 60.7, nonHallucination: 43.8, gdpPdf: 45.2, tbScience: 66.7, frontierPhysics: 16.7, automationBench: 68.6 } },
+          { effort: "max", slug: "gpt-6-2-sol", intelligence: 53.81, costTotal: 1.1421, costInput: 0.6883, costOutput: 0.4538, costReasoning: 0.2352, costAnswer: 0.2186, timeSec: 722.13, timeMin: 12.04, tokensOutput: 45378, tokensReasoning: 23519, tokensAnswer: 21859, benchmarks: { terminalBench41: 60.1, frontierCode20: 44.4, hleDiamond: 64.0, omniscienceAcc: 61.6, nonHallucination: 44.6, gdpPdf: 44.8, tbScience: 67.6, frontierPhysics: 21.8, automationBench: 68.9 } }
+        ]
+      },
+      {
+        id: "terra",
+        shortName: "Terra",
+        name: "GPT-6.1 Terra",
+        creator: "OpenAI",
+        releaseDate: "2026-10-26",
+        colorVar: "--terra",
+        darkInk: true,
+        coding: {
+          harness: "Codex",
+          points: [
+            { effort: "max",     index: 48.65, costTotal: 1.5308, timeMin: 28.09, timeSec: 1685.53 }
+          ]
+        },
+        points: [
+          { effort: "low", slug: "gpt-6-1-terra-low", intelligence: 25.02, costTotal: 0.0783, costInput: 0.0504, costOutput: 0.0279, costReasoning: 0.0060, costAnswer: 0.0219, timeSec: 107.79, timeMin: 1.80, tokensOutput: 5576, tokensReasoning: 1195, tokensAnswer: 4380, benchmarks: { terminalBench41: 15.2, frontierCode20: 24.5, hleDiamond: 24.9, omniscienceAcc: 45.6, nonHallucination: 58.4, gdpPdf: 37.0, tbScience: 7.6, frontierPhysics: 2.5, automationBench: 52.9 } },
+          { effort: "medium", slug: "gpt-6-1-terra-medium", intelligence: 33.70, costTotal: 0.2037, costInput: 0.1351, costOutput: 0.0686, costReasoning: 0.0247, costAnswer: 0.0439, timeSec: 267.96, timeMin: 4.47, tokensOutput: 13722, tokensReasoning: 4934, tokensAnswer: 8788, benchmarks: { terminalBench41: 31.8, frontierCode20: 34.5, hleDiamond: 31.3, omniscienceAcc: 47.4, nonHallucination: 60.4, gdpPdf: 41.8, tbScience: 24.8, frontierPhysics: 6.1, automationBench: 56.8 } },
+          { effort: "high", slug: "gpt-6-1-terra-high", intelligence: 37.93, costTotal: 0.3121, costInput: 0.2097, costOutput: 0.1024, costReasoning: 0.0444, costAnswer: 0.0580, timeSec: 379.43, timeMin: 6.32, tokensOutput: 20477, tokensReasoning: 8873, tokensAnswer: 11605, benchmarks: { terminalBench41: 42.9, frontierCode20: 37.5, hleDiamond: 35.4, omniscienceAcc: 47.3, nonHallucination: 63.0, gdpPdf: 42.0, tbScience: 33.3, frontierPhysics: 7.6, automationBench: 60.3 } },
+          { effort: "xhigh", slug: "gpt-6-1-terra-xhigh", intelligence: 41.07, costTotal: 0.4592, costInput: 0.3081, costOutput: 0.1511, costReasoning: 0.0770, costAnswer: 0.0741, timeSec: 601.33, timeMin: 10.02, tokensOutput: 30217, tokensReasoning: 15392, tokensAnswer: 14825, benchmarks: { terminalBench41: 46.5, frontierCode20: 36.9, hleDiamond: 42.3, omniscienceAcc: 48.0, nonHallucination: 63.2, gdpPdf: 41.0, tbScience: 41.9, frontierPhysics: 10.2, automationBench: 62.5 } },
+          { effort: "max", slug: "gpt-6-1-terra", intelligence: 46.99, costTotal: 1.0824, costInput: 0.7503, costOutput: 0.3320, costReasoning: 0.2079, costAnswer: 0.1242, timeSec: 1250.12, timeMin: 20.84, tokensOutput: 66404, tokensReasoning: 41571, tokensAnswer: 24833, benchmarks: { terminalBench41: 56.6, frontierCode20: 42.1, hleDiamond: 47.3, omniscienceAcc: 47.6, nonHallucination: 65.5, gdpPdf: 42.6, tbScience: 57.6, frontierPhysics: 15.1, automationBench: 64.0 } }
         ]
       },
       {
@@ -794,19 +870,19 @@
         coding: {
           harness: "Claude Code",
           points: [
-            { effort: "low",    index: 47.96, costTotal: 2.4950, timeMin: 13.35, timeSec: 801.23 },
-            { effort: "medium", index: 53.04, costTotal: 2.8904, timeMin: 15.13, timeSec: 907.76 },
-            { effort: "high",   index: 58.24, costTotal: 7.5068, timeMin: 31.32, timeSec: 1878.96 },
-            { effort: "xhigh",  index: 58.47, costTotal: 15.4693, timeMin: 53.26, timeSec: 3195.41 },
-            { effort: "max",    index: 55.74, costTotal: 44.2245, timeMin: 129.46, timeSec: 7767.60 }
+            { effort: "low",     index: 47.96, costTotal: 2.4950, timeMin: 13.35, timeSec: 801.23 },
+            { effort: "medium",  index: 53.04, costTotal: 2.8904, timeMin: 15.13, timeSec: 907.76 },
+            { effort: "high",    index: 58.24, costTotal: 7.5068, timeMin: 31.32, timeSec: 1878.96 },
+            { effort: "xhigh",   index: 58.47, costTotal: 15.4693, timeMin: 53.26, timeSec: 3195.41 },
+            { effort: "max",     index: 55.74, costTotal: 44.2245, timeMin: 129.46, timeSec: 7767.60 }
           ]
         },
         points: [
-          { effort: "low", slug: "claude-fable-5-2-low", intelligence: 53.89, costTotal: 3.0972, costInput: 1.6731, costOutput: 1.4241, costReasoning: 0.6537, costAnswer: 0.7704, timeSec: 331.47, timeMin: 5.52, tokensOutput: 35860, tokensReasoning: 16503, tokensAnswer: 19357, benchmarks: { terminalBench41: 54.5, frontierCode20: 38.4, hleDiamond: 60.8, omniscienceAcc: 76.3, nonHallucination: 43.6, gdpPdf: 26.8, tbScience: 53.8, critPtHard: 60.0, automationBench: 68.0 } },
-          { effort: "medium", slug: "claude-fable-5-2-medium", intelligence: 56.32, costTotal: 3.8026, costInput: 2.0924, costOutput: 1.7102, costReasoning: 0.8170, costAnswer: 0.8932, timeSec: 400.48, timeMin: 6.67, tokensOutput: 43131, tokensReasoning: 20675, tokensAnswer: 22456, benchmarks: { terminalBench41: 54.5, frontierCode20: 41.3, hleDiamond: 66.3, omniscienceAcc: 77.0, nonHallucination: 41.5, gdpPdf: 23.8, tbScience: 60.5, critPtHard: 61.5, automationBench: 68.8 } },
-          { effort: "high", slug: "claude-fable-5-2-high", intelligence: 61.87, costTotal: 9.0784, costInput: 5.1901, costOutput: 3.8883, costReasoning: 2.3148, costAnswer: 1.5735, timeSec: 924.37, timeMin: 15.41, tokensOutput: 97841, tokensReasoning: 58241, tokensAnswer: 39600, benchmarks: { terminalBench41: 60.1, frontierCode20: 49.1, hleDiamond: 73.8, omniscienceAcc: 77.2, nonHallucination: 42.0, gdpPdf: 21.8, tbScience: 70.0, critPtHard: 73.0, automationBench: 71.4 } },
-          { effort: "xhigh", slug: "claude-fable-5-2-xhigh", intelligence: 62.22, costTotal: 14.8286, costInput: 8.3979, costOutput: 6.4307, costReasoning: 4.2227, costAnswer: 2.2080, timeSec: 1510.15, timeMin: 25.17, tokensOutput: 161944, tokensReasoning: 106356, tokensAnswer: 55588, benchmarks: { terminalBench41: 61.6, frontierCode20: 47.6, hleDiamond: 75.8, omniscienceAcc: 78.0, nonHallucination: 39.6, gdpPdf: 21.4, tbScience: 67.6, critPtHard: 73.5, automationBench: 74.2 } },
-          { effort: "max", slug: "claude-fable-5-2", intelligence: 64.77, costTotal: 26.5386, costInput: 15.6468, costOutput: 10.8918, costReasoning: 7.6666, costAnswer: 3.2252, timeSec: 2544.63, timeMin: 42.41, tokensOutput: 273776, tokensReasoning: 192701, tokensAnswer: 81075, benchmarks: { terminalBench41: 61.6, frontierCode20: 48.8, hleDiamond: 80.2, omniscienceAcc: 79.1, nonHallucination: 40.7, gdpPdf: 24.2, tbScience: 73.3, critPtHard: 76.5, automationBench: 76.4 } }
+          { effort: "low", slug: "claude-fable-5-2-low", intelligence: 50.64, costTotal: 3.7401, costInput: 1.9193, costOutput: 1.8208, costReasoning: 0.8050, costAnswer: 1.0158, timeSec: 413.50, timeMin: 6.89, tokensOutput: 45778, tokensReasoning: 20285, tokensAnswer: 25494, benchmarks: { terminalBench41: 54.5, frontierCode20: 38.4, hleDiamond: 60.8, omniscienceAcc: 76.3, nonHallucination: 43.6, gdpPdf: 39.8, tbScience: 53.8, frontierPhysics: 22.8, automationBench: 64.3 } },
+          { effort: "medium", slug: "claude-fable-5-2-medium", intelligence: 53.54, costTotal: 4.6116, costInput: 2.4244, costOutput: 2.1872, costReasoning: 1.0024, costAnswer: 1.1848, timeSec: 497.63, timeMin: 8.29, tokensOutput: 55057, tokensReasoning: 25310, tokensAnswer: 29747, benchmarks: { terminalBench41: 54.5, frontierCode20: 41.3, hleDiamond: 66.3, omniscienceAcc: 77.0, nonHallucination: 41.5, gdpPdf: 40.4, tbScience: 60.5, frontierPhysics: 28.1, automationBench: 63.4 } },
+          { effort: "high", slug: "claude-fable-5-2-high", intelligence: 58.05, costTotal: 11.0031, costInput: 6.1636, costOutput: 4.8395, costReasoning: 2.7453, costAnswer: 2.0941, timeSec: 1112.38, timeMin: 18.54, tokensOutput: 121622, tokensReasoning: 69004, tokensAnswer: 52618, benchmarks: { terminalBench41: 60.1, frontierCode20: 49.1, hleDiamond: 73.8, omniscienceAcc: 77.2, nonHallucination: 42.0, gdpPdf: 41.6, tbScience: 70.0, frontierPhysics: 26.3, automationBench: 68.6 } },
+          { effort: "xhigh", slug: "claude-fable-5-2-xhigh", intelligence: 58.99, costTotal: 18.2600, costInput: 10.3671, costOutput: 7.8928, costReasoning: 4.9373, costAnswer: 2.9555, timeSec: 1806.90, timeMin: 30.11, tokensOutput: 198503, tokensReasoning: 124225, tokensAnswer: 74279, benchmarks: { terminalBench41: 61.6, frontierCode20: 47.6, hleDiamond: 75.8, omniscienceAcc: 78.0, nonHallucination: 39.6, gdpPdf: 42.8, tbScience: 67.6, frontierPhysics: 32.0, automationBench: 71.1 } },
+          { effort: "max", slug: "claude-fable-5-2", intelligence: 61.62, costTotal: 32.6296, costInput: 19.3511, costOutput: 13.2785, costReasoning: 8.9185, costAnswer: 4.3600, timeSec: 3074.69, timeMin: 51.24, tokensOutput: 333452, tokensReasoning: 224003, tokensAnswer: 109449, benchmarks: { terminalBench41: 61.6, frontierCode20: 48.8, hleDiamond: 80.2, omniscienceAcc: 79.1, nonHallucination: 40.7, gdpPdf: 43.6, tbScience: 73.3, frontierPhysics: 32.9, automationBench: 81.3 } }
         ]
       },
       {
@@ -820,15 +896,39 @@
         coding: {
           harness: "Claude Code",
           points: [
-            { effort: "max",    index: 58.16, costTotal: 12.6132, timeMin: 65.32, timeSec: 3919.21 }
+            { effort: "medium",  index: 46.84, costTotal: 1.8813, timeMin: 17.36, timeSec: 1041.75 },
+            { effort: "max",     index: 58.16, costTotal: 12.6132, timeMin: 65.32, timeSec: 3919.21 }
           ]
         },
         points: [
-          { effort: "low", slug: "claude-opus-5-5-low", intelligence: 34.75, costTotal: 0.9755, costInput: 0.5943, costOutput: 0.3813, costReasoning: 0.1373, costAnswer: 0.2439, timeSec: 177.28, timeMin: 2.95, tokensOutput: 19060, tokensReasoning: 6864, tokensAnswer: 12196, benchmarks: { terminalBench41: 31.3, frontierCode20: 15.8, hleDiamond: 41.7, omniscienceAcc: 63.3, nonHallucination: 33.7, gdpPdf: 25.6, tbScience: 24.3, critPtHard: 36.0, automationBench: 52.9 } },
-          { effort: "medium", slug: "claude-opus-5-5-medium", intelligence: 48.26, costTotal: 2.4511, costInput: 1.5747, costOutput: 0.8764, costReasoning: 0.4136, costAnswer: 0.4628, timeSec: 410.40, timeMin: 6.84, tokensOutput: 43817, tokensReasoning: 20676, tokensAnswer: 23140, benchmarks: { terminalBench41: 53.0, frontierCode20: 33.1, hleDiamond: 51.4, omniscienceAcc: 63.9, nonHallucination: 33.1, gdpPdf: 25.6, tbScience: 43.3, critPtHard: 54.0, automationBench: 61.2 } },
-          { effort: "high", slug: "claude-opus-5-5-high", intelligence: 51.79, costTotal: 3.4647, costInput: 2.2631, costOutput: 1.2015, costReasoning: 0.6313, costAnswer: 0.5702, timeSec: 534.78, timeMin: 8.91, tokensOutput: 60071, tokensReasoning: 31561, tokensAnswer: 28510, benchmarks: { terminalBench41: 56.1, frontierCode20: 35.9, hleDiamond: 55.6, omniscienceAcc: 64.8, nonHallucination: 36.1, gdpPdf: 28.8, tbScience: 49.0, critPtHard: 59.5, automationBench: 63.2 } },
-          { effort: "xhigh", slug: "claude-opus-5-5-xhigh", intelligence: 57.52, costTotal: 6.0472, costInput: 3.9792, costOutput: 2.0680, costReasoning: 1.2754, costAnswer: 0.7927, timeSec: 915.16, timeMin: 15.25, tokensOutput: 103395, tokensReasoning: 63763, tokensAnswer: 39632, benchmarks: { terminalBench41: 59.6, frontierCode20: 44.2, hleDiamond: 64.0, omniscienceAcc: 65.5, nonHallucination: 35.0, gdpPdf: 26.6, tbScience: 61.9, critPtHard: 67.5, automationBench: 65.0 } },
-          { effort: "max", slug: "claude-opus-5-5", intelligence: 59.12, costTotal: 10.0364, costInput: 6.5700, costOutput: 3.4665, costReasoning: 2.4094, costAnswer: 1.0571, timeSec: 1559.06, timeMin: 25.98, tokensOutput: 173313, tokensReasoning: 120460, tokensAnswer: 52853, benchmarks: { terminalBench41: 59.1, frontierCode20: 46.9, hleDiamond: 67.9, omniscienceAcc: 65.5, nonHallucination: 49.7, gdpPdf: 26.2, tbScience: 59.0, critPtHard: 68.0, automationBench: 69.5 } }
+          { effort: "low", slug: "claude-opus-5-5-low", intelligence: 31.77, costTotal: 1.1643, costInput: 0.6883, costOutput: 0.4760, costReasoning: 0.1723, costAnswer: 0.3037, timeSec: 219.21, timeMin: 3.65, tokensOutput: 23592, tokensReasoning: 8485, tokensAnswer: 15107, benchmarks: { terminalBench41: 31.3, frontierCode20: 15.8, hleDiamond: 41.7, omniscienceAcc: 63.3, nonHallucination: 33.7, gdpPdf: 32.8, tbScience: 24.3, frontierPhysics: 5.6, automationBench: 46.9 } },
+          { effort: "medium", slug: "claude-opus-5-5-medium", intelligence: 44.71, costTotal: 2.9117, costInput: 1.8377, costOutput: 1.0740, costReasoning: 0.4971, costAnswer: 0.5769, timeSec: 490.49, timeMin: 8.17, tokensOutput: 53333, tokensReasoning: 24629, tokensAnswer: 28705, benchmarks: { terminalBench41: 53.0, frontierCode20: 33.1, hleDiamond: 51.4, omniscienceAcc: 63.9, nonHallucination: 33.1, gdpPdf: 39.8, tbScience: 43.3, frontierPhysics: 15.5, automationBench: 52.9 } },
+          { effort: "high", slug: "claude-opus-5-5-high", intelligence: 47.64, costTotal: 4.1666, costInput: 2.6954, costOutput: 1.4712, costReasoning: 0.7546, costAnswer: 0.7166, timeSec: 665.94, timeMin: 11.10, tokensOutput: 72909, tokensReasoning: 37314, tokensAnswer: 35596, benchmarks: { terminalBench41: 56.1, frontierCode20: 35.9, hleDiamond: 55.6, omniscienceAcc: 64.8, nonHallucination: 36.1, gdpPdf: 38.0, tbScience: 49.0, frontierPhysics: 17.7, automationBench: 54.7 } },
+          { effort: "xhigh", slug: "claude-opus-5-5-xhigh", intelligence: 53.57, costTotal: 7.3980, costInput: 4.8832, costOutput: 2.5148, costReasoning: 1.4951, costAnswer: 1.0197, timeSec: 1122.44, timeMin: 18.71, tokensOutput: 124859, tokensReasoning: 74183, tokensAnswer: 50676, benchmarks: { terminalBench41: 59.6, frontierCode20: 44.2, hleDiamond: 64.0, omniscienceAcc: 65.5, nonHallucination: 35.0, gdpPdf: 41.8, tbScience: 61.9, frontierPhysics: 22.7, automationBench: 60.4 } },
+          { effort: "max", slug: "claude-opus-5-5", intelligence: 55.13, costTotal: 12.2221, costInput: 8.1575, costOutput: 4.0646, costReasoning: 2.6970, costAnswer: 1.3676, timeSec: 1748.65, timeMin: 29.14, tokensOutput: 201839, tokensReasoning: 133879, tokensAnswer: 67959, benchmarks: { terminalBench41: 59.1, frontierCode20: 46.9, hleDiamond: 67.9, omniscienceAcc: 65.5, nonHallucination: 49.7, gdpPdf: 39.4, tbScience: 59.0, frontierPhysics: 23.9, automationBench: 64.7 } }
+        ]
+      },
+      {
+        id: "sonnet",
+        shortName: "Sonnet",
+        name: "Claude Sonnet 5.5",
+        creator: "Anthropic",
+        releaseDate: "2026-09-28",
+        colorVar: "--sonnet",
+        darkInk: true,
+        coding: {
+          harness: "Claude Code",
+          points: [
+            { effort: "medium",  index: 29.49, costTotal: 0.6311, timeMin: 11.12, timeSec: 666.97 },
+            { effort: "max",     index: 56.33, costTotal: 11.3986, timeMin: 86.79, timeSec: 5207.28 }
+          ]
+        },
+        points: [
+          { effort: "low", slug: "claude-sonnet-5-5-low", intelligence: 23.09, costTotal: 0.6284, costInput: 0.3570, costOutput: 0.2714, costReasoning: 0.1169, costAnswer: 0.1546, timeSec: 201.14, timeMin: 3.35, tokensOutput: 27141, tokensReasoning: 11686, tokensAnswer: 15455, benchmarks: { terminalBench41: 20.2, frontierCode20: 7.1, hleDiamond: 20.6, omniscienceAcc: 46.0, nonHallucination: 52.3, gdpPdf: 25.2, tbScience: 10.5, frontierPhysics: 1.3, automationBench: 39.6 } },
+          { effort: "medium", slug: "claude-sonnet-5-5-medium", intelligence: 27.87, costTotal: 0.9412, costInput: 0.5525, costOutput: 0.3887, costReasoning: 0.1836, costAnswer: 0.2052, timeSec: 269.26, timeMin: 4.49, tokensOutput: 38874, tokensReasoning: 18356, tokensAnswer: 20519, benchmarks: { terminalBench41: 30.3, frontierCode20: 11.0, hleDiamond: 23.8, omniscienceAcc: 45.8, nonHallucination: 50.0, gdpPdf: 27.6, tbScience: 16.2, frontierPhysics: 4.7, automationBench: 45.0 } },
+          { effort: "high", slug: "claude-sonnet-5-5-high", intelligence: 37.67, costTotal: 1.9796, costInput: 1.2488, costOutput: 0.7308, costReasoning: 0.3921, costAnswer: 0.3387, timeSec: 491.01, timeMin: 8.18, tokensOutput: 73076, tokensReasoning: 39209, tokensAnswer: 33867, benchmarks: { terminalBench41: 43.9, frontierCode20: 25.5, hleDiamond: 33.8, omniscienceAcc: 50.3, nonHallucination: 36.4, gdpPdf: 34.8, tbScience: 34.3, frontierPhysics: 13.4, automationBench: 49.6 } },
+          { effort: "xhigh", slug: "claude-sonnet-5-5-xhigh", intelligence: 46.40, costTotal: 4.9636, costInput: 3.4461, costOutput: 1.5175, costReasoning: 0.9577, costAnswer: 0.5598, timeSec: 1064.29, timeMin: 17.74, tokensOutput: 151752, tokensReasoning: 95768, tokensAnswer: 55984, benchmarks: { terminalBench41: 56.6, frontierCode20: 35.6, hleDiamond: 44.1, omniscienceAcc: 50.9, nonHallucination: 38.3, gdpPdf: 41.6, tbScience: 52.4, frontierPhysics: 18.4, automationBench: 57.2 } },
+          { effort: "max", slug: "claude-sonnet-5-5", intelligence: 51.96, costTotal: 12.2482, costInput: 8.7735, costOutput: 3.4747, costReasoning: 2.4350, costAnswer: 1.0397, timeSec: 2335.77, timeMin: 38.93, tokensOutput: 347468, tokensReasoning: 243501, tokensAnswer: 103966, benchmarks: { terminalBench41: 65.2, frontierCode20: 41.9, hleDiamond: 53.3, omniscienceAcc: 51.5, nonHallucination: 56.7, gdpPdf: 44.0, tbScience: 53.3, frontierPhysics: 23.4, automationBench: 69.3 } }
         ]
       },
       {
@@ -842,14 +942,15 @@
         coding: {
           harness: "Antigravity CLI",
           points: [
-            { effort: "xhigh",  index: 58.64, costTotal: 6.8603, timeMin: 30.48, timeSec: 1829.09 }
+            { effort: "high",    index: 55.16, costTotal: 4.0975, timeMin: 23.43, timeSec: 1405.88 },
+            { effort: "xhigh",   index: 58.64, costTotal: 6.8603, timeMin: 30.48, timeSec: 1829.09 }
           ]
         },
         points: [
-          { effort: "low", slug: "gemini-4-neon-low", intelligence: 44.08, costTotal: 0.8819, costInput: 0.5560, costOutput: 0.3259, costReasoning: 0.1336, costAnswer: 0.1923, timeSec: 170.84, timeMin: 2.85, tokensOutput: 21726, tokensReasoning: 8904, tokensAnswer: 12822, benchmarks: { terminalBench41: 32.8, frontierCode20: 26.9, hleDiamond: 54.2, omniscienceAcc: 56.6, nonHallucination: 81.2, gdpPdf: 31.4, tbScience: 27.1, critPtHard: 62.0, automationBench: 76.0 } },
-          { effort: "medium", slug: "gemini-4-neon-medium", intelligence: 54.91, costTotal: 1.9046, costInput: 1.1546, costOutput: 0.7500, costReasoning: 0.3584, costAnswer: 0.3916, timeSec: 375.87, timeMin: 6.26, tokensOutput: 50000, tokensReasoning: 23894, tokensAnswer: 26106, benchmarks: { terminalBench41: 55.1, frontierCode20: 36.9, hleDiamond: 63.6, omniscienceAcc: 57.9, nonHallucination: 83.8, gdpPdf: 32.8, tbScience: 54.8, critPtHard: 61.5, automationBench: 77.8 } },
-          { effort: "high", slug: "gemini-4-neon-high", intelligence: 59.82, costTotal: 3.7427, costInput: 2.3899, costOutput: 1.3528, costReasoning: 0.6942, costAnswer: 0.6586, timeSec: 690.86, timeMin: 11.51, tokensOutput: 90188, tokensReasoning: 46280, tokensAnswer: 43907, benchmarks: { terminalBench41: 63.6, frontierCode20: 43.3, hleDiamond: 68.4, omniscienceAcc: 59.4, nonHallucination: 86.1, gdpPdf: 33.4, tbScience: 65.7, critPtHard: 59.0, automationBench: 79.2 } },
-          { effort: "xhigh", slug: "gemini-4-neon", intelligence: 61.55, costTotal: 6.4448, costInput: 4.3204, costOutput: 2.1245, costReasoning: 1.2076, costAnswer: 0.9169, timeSec: 1290.10, timeMin: 21.50, tokensOutput: 141631, tokensReasoning: 80503, tokensAnswer: 61127, benchmarks: { terminalBench41: 65.2, frontierCode20: 44.4, hleDiamond: 71.3, omniscienceAcc: 60.5, nonHallucination: 85.6, gdpPdf: 28.0, tbScience: 70.0, critPtHard: 60.5, automationBench: 79.3 } }
+          { effort: "low", slug: "gemini-4-neon-low", intelligence: 38.80, costTotal: 1.0164, costInput: 0.6322, costOutput: 0.3842, costReasoning: 0.1432, costAnswer: 0.2411, timeSec: 202.85, timeMin: 3.38, tokensOutput: 25615, tokensReasoning: 9544, tokensAnswer: 16071, benchmarks: { terminalBench41: 32.8, frontierCode20: 26.9, hleDiamond: 54.2, omniscienceAcc: 56.6, nonHallucination: 81.2, gdpPdf: 43.6, tbScience: 27.1, frontierPhysics: 5.8, automationBench: 70.4 } },
+          { effort: "medium", slug: "gemini-4-neon-medium", intelligence: 50.51, costTotal: 2.1793, costInput: 1.3238, costOutput: 0.8555, costReasoning: 0.3713, costAnswer: 0.4842, timeSec: 451.15, timeMin: 7.52, tokensOutput: 57031, tokensReasoning: 24751, tokensAnswer: 32279, benchmarks: { terminalBench41: 55.1, frontierCode20: 36.9, hleDiamond: 63.6, omniscienceAcc: 57.9, nonHallucination: 83.8, gdpPdf: 43.2, tbScience: 54.8, frontierPhysics: 12.0, automationBench: 78.4 } },
+          { effort: "high", slug: "gemini-4-neon-high", intelligence: 56.83, costTotal: 4.3887, costInput: 2.8463, costOutput: 1.5424, costReasoning: 0.7138, costAnswer: 0.8286, timeSec: 821.97, timeMin: 13.70, tokensOutput: 102828, tokensReasoning: 47590, tokensAnswer: 55239, benchmarks: { terminalBench41: 63.6, frontierCode20: 43.3, hleDiamond: 68.4, omniscienceAcc: 59.4, nonHallucination: 86.1, gdpPdf: 42.0, tbScience: 65.7, frontierPhysics: 20.8, automationBench: 87.3 } },
+          { effort: "xhigh", slug: "gemini-4-neon", intelligence: 59.10, costTotal: 7.5210, costInput: 5.1523, costOutput: 2.3687, costReasoning: 1.2180, costAnswer: 1.1506, timeSec: 1288.71, timeMin: 21.48, tokensOutput: 157912, tokensReasoning: 81202, tokensAnswer: 76709, benchmarks: { terminalBench41: 65.2, frontierCode20: 44.4, hleDiamond: 71.3, omniscienceAcc: 60.5, nonHallucination: 85.6, gdpPdf: 41.0, tbScience: 70.0, frontierPhysics: 24.6, automationBench: 89.3 } }
         ]
       },
       {
@@ -863,13 +964,38 @@
         coding: {
           harness: "Antigravity CLI",
           points: [
-            { effort: "high",   index: 55.47, costTotal: 9.7501, timeMin: 33.59, timeSec: 2015.47 }
+            { effort: "high",    index: 55.47, costTotal: 9.7501, timeMin: 33.59, timeSec: 2015.47 }
           ]
         },
         points: [
-          { effort: "low", slug: "gemini-4-carbon-low", intelligence: 54.17, costTotal: 7.1866, costInput: 5.4633, costOutput: 1.7233, costReasoning: 0.6479, costAnswer: 1.0754, timeSec: 1072.71, timeMin: 17.88, tokensOutput: 86165, tokensReasoning: 32396, tokensAnswer: 53769, benchmarks: { terminalBench41: 62.1, frontierCode20: 29.6, hleDiamond: 61.9, omniscienceAcc: 49.2, nonHallucination: 80.2, gdpPdf: 28.6, tbScience: 61.9, critPtHard: 65.0, automationBench: 63.5 } },
-          { effort: "medium", slug: "gemini-4-carbon-medium", intelligence: 58.36, costTotal: 6.5858, costInput: 4.5255, costOutput: 2.0602, costReasoning: 1.1241, costAnswer: 0.9362, timeSec: 1227.85, timeMin: 20.46, tokensOutput: 103012, tokensReasoning: 56204, tokensAnswer: 46808, benchmarks: { terminalBench41: 61.6, frontierCode20: 39.5, hleDiamond: 67.4, omniscienceAcc: 48.9, nonHallucination: 95.8, gdpPdf: 29.6, tbScience: 62.4, critPtHard: 69.0, automationBench: 77.6 } },
-          { effort: "high", slug: "gemini-4-carbon", intelligence: 60.13, costTotal: 7.7555, costInput: 5.3002, costOutput: 2.4554, costReasoning: 1.4436, costAnswer: 1.0118, timeSec: 1596.33, timeMin: 26.61, tokensOutput: 122768, tokensReasoning: 72178, tokensAnswer: 50590, benchmarks: { terminalBench41: 66.2, frontierCode20: 40.6, hleDiamond: 69.1, omniscienceAcc: 58.3, nonHallucination: 88.6, gdpPdf: 28.4, tbScience: 64.8, critPtHard: 69.0, automationBench: 77.8 } }
+          { effort: "low", slug: "gemini-4-carbon-low", intelligence: 50.22, costTotal: 8.0108, costInput: 6.1775, costOutput: 1.8333, costReasoning: 0.5119, costAnswer: 1.3214, timeSec: 1195.33, timeMin: 19.92, tokensOutput: 91664, tokensReasoning: 25593, tokensAnswer: 66071, benchmarks: { terminalBench41: 62.1, frontierCode20: 29.6, hleDiamond: 61.9, omniscienceAcc: 49.2, nonHallucination: 80.2, gdpPdf: 43.4, tbScience: 61.9, frontierPhysics: 12.0, automationBench: 75.6 } },
+          { effort: "medium", slug: "gemini-4-carbon-medium", intelligence: 53.39, costTotal: 7.5263, costInput: 5.2339, costOutput: 2.2924, costReasoning: 1.1578, costAnswer: 1.1346, timeSec: 1400.03, timeMin: 23.33, tokensOutput: 114618, tokensReasoning: 57889, tokensAnswer: 56729, benchmarks: { terminalBench41: 61.6, frontierCode20: 39.5, hleDiamond: 67.4, omniscienceAcc: 48.9, nonHallucination: 95.8, gdpPdf: 38.0, tbScience: 62.4, frontierPhysics: 15.6, automationBench: 76.7 } },
+          { effort: "high", slug: "gemini-4-carbon", intelligence: 55.12, costTotal: 8.7998, costInput: 6.1249, costOutput: 2.6749, costReasoning: 1.4468, costAnswer: 1.2280, timeSec: 1609.49, timeMin: 26.82, tokensOutput: 133744, tokensReasoning: 72342, tokensAnswer: 61402, benchmarks: { terminalBench41: 66.2, frontierCode20: 40.6, hleDiamond: 69.1, omniscienceAcc: 58.3, nonHallucination: 88.6, gdpPdf: 41.2, tbScience: 64.8, frontierPhysics: 12.7, automationBench: 77.5 } }
+        ]
+      },
+      {
+        id: "helium",
+        shortName: "Helium",
+        name: "Gemini Helium",
+        creator: "Google",
+        releaseDate: "2026-12-18",
+        colorVar: "--helium",
+        darkInk: true,
+        coding: {
+          harness: "Antigravity CLI",
+          points: [
+            { effort: "low",     index: 13.77, costTotal: 0.2236, timeMin: 3.86, timeSec: 231.75 },
+            { effort: "medium",  index: 33.79, costTotal: 0.6294, timeMin: 8.34, timeSec: 500.43 },
+            { effort: "high",    index: 46.71, costTotal: 1.2704, timeMin: 13.39, timeSec: 803.23 },
+            { effort: "xhigh",   index: 49.69, costTotal: 1.7459, timeMin: 13.33, timeSec: 799.78 }
+          ]
+        },
+        points: [
+          { effort: "minimal", slug: "gemini-helium-minimal", intelligence: 20.88, costTotal: 0.1499, costInput: 0.0686, costOutput: 0.0813, costReasoning: 0.0204, costAnswer: 0.0609, timeSec: 45.55, timeMin: 0.76, tokensOutput: 10838, tokensReasoning: 2720, tokensAnswer: 8118, benchmarks: { terminalBench41: 7.1, frontierCode20: 6.1, hleDiamond: 27.1, omniscienceAcc: 48.7, nonHallucination: 40.8, gdpPdf: 32.6, tbScience: 1.9, frontierPhysics: 1.0, automationBench: 57.6 } },
+          { effort: "low", slug: "gemini-helium-low", intelligence: 25.11, costTotal: 0.2093, costInput: 0.1049, costOutput: 0.1044, costReasoning: 0.0284, costAnswer: 0.0760, timeSec: 63.12, timeMin: 1.05, tokensOutput: 13916, tokensReasoning: 3783, tokensAnswer: 10133, benchmarks: { terminalBench41: 9.6, frontierCode20: 9.6, hleDiamond: 33.7, omniscienceAcc: 51.2, nonHallucination: 70.3, gdpPdf: 38.0, tbScience: 2.4, frontierPhysics: 1.8, automationBench: 60.7 } },
+          { effort: "medium", slug: "gemini-helium-medium", intelligence: 39.92, costTotal: 0.9090, costInput: 0.5770, costOutput: 0.3321, costReasoning: 0.1119, costAnswer: 0.2202, timeSec: 172.06, timeMin: 2.87, tokensOutput: 44277, tokensReasoning: 14915, tokensAnswer: 29361, benchmarks: { terminalBench41: 39.4, frontierCode20: 23.8, hleDiamond: 45.0, omniscienceAcc: 52.9, nonHallucination: 80.1, gdpPdf: 42.0, tbScience: 31.4, frontierPhysics: 6.7, automationBench: 69.8 } },
+          { effort: "high", slug: "gemini-helium-high", intelligence: 49.81, costTotal: 2.2802, costInput: 1.5528, costOutput: 0.7274, costReasoning: 0.2858, costAnswer: 0.4416, timeSec: 382.42, timeMin: 6.37, tokensOutput: 96988, tokensReasoning: 38101, tokensAnswer: 58887, benchmarks: { terminalBench41: 58.1, frontierCode20: 37.1, hleDiamond: 57.1, omniscienceAcc: 53.8, nonHallucination: 84.2, gdpPdf: 36.4, tbScience: 50.0, frontierPhysics: 11.3, automationBench: 80.5 } },
+          { effort: "xhigh", slug: "gemini-helium", intelligence: 54.76, costTotal: 3.7997, costInput: 2.5560, costOutput: 1.2437, costReasoning: 0.6124, costAnswer: 0.6312, timeSec: 661.10, timeMin: 11.02, tokensOutput: 165826, tokensReasoning: 81660, tokensAnswer: 84166, benchmarks: { terminalBench41: 61.6, frontierCode20: 40.2, hleDiamond: 64.7, omniscienceAcc: 55.9, nonHallucination: 81.9, gdpPdf: 37.4, tbScience: 59.0, frontierPhysics: 20.1, automationBench: 85.2 } }
         ]
       }
     ];
@@ -881,13 +1007,19 @@
       { key: "omniscienceAcc",   label: "Omniscience Acc." },
       { key: "nonHallucination", label: "Non-Hallucination" },
       { key: "tbScience",        label: "TB-Science" },
-      { key: "critPtHard",       label: "CritPt v2 Hard" },
+      { key: "frontierPhysics",  label: "FrontierPhysics" },
       { key: "automationBench",  label: "AutomationBench" },
       { key: "gdpPdf",           label: "GDP.pdf All-Pass" }
     ];
 
+    const FAMILIES = [
+      { creator: "OpenAI",    label: "OpenAI",    line: "GPT" },
+      { creator: "Anthropic", label: "Anthropic", line: "Claude" },
+      { creator: "Google",    label: "Google",    line: "Gemini" }
+    ];
+
     const state = {
-      visible: { astra: true, sol: true, fable: true, opus: true, neon: true, carbon: true },
+      visible: Object.fromEntries(MODELS.map(m => [m.id, true])),
       effortMode: "high-xhigh", // "high-xhigh" | "all"
       costScale: "logarithmic", // "logarithmic" | "linear"
       timeScale: "linear",      // "linear" | "logarithmic"
@@ -920,7 +1052,7 @@
       return model.points;
     }
 
-    // Coding Agent runs; a model without a high or xhigh run (Opus: max only) keeps its only run
+    // Coding Agent runs; a model without a high or xhigh run (Terra, Opus, Sonnet) keeps the runs it has
     function getCodingPoints(model) {
       const all = model.coding ? model.coding.points : [];
       if (state.effortMode === "high-xhigh") {
@@ -1091,7 +1223,10 @@
           });
 
           // 2. Draw effort legend in the bottom-right corner only for effort levels present in plotted entries
+          const lowerEfforts = ["minimal", "low", "medium"].filter(e => presentEfforts.has(e));
+          if (lowerEfforts.length) presentEfforts.add("lower");
           const legendItems = [
+            { kind: "lower", label: lowerEfforts.join("/") },
             { kind: "high", label: "high" },
             { kind: "xhigh", label: "xhigh" },
             { kind: "max", label: "max" }
@@ -1133,7 +1268,15 @@
             const cy = legendRect.y + legendRect.h / 2;
             for (const it of measured) {
               const cx = curX + iconW / 2;
-              if (it.kind === "high") {
+              if (it.kind === "lower") {
+                ctx.beginPath();
+                ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+                ctx.fillStyle = cardBg;
+                ctx.fill();
+                ctx.lineWidth = 1.8;
+                ctx.strokeStyle = fg;
+                ctx.stroke();
+              } else if (it.kind === "high") {
                 ctx.beginPath();
                 ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
                 ctx.fillStyle = cardBg;
@@ -1495,9 +1638,9 @@
 
     function yBounds() {
       if (state.effortMode === "high-xhigh") {
-        return { min: 50, max: 64, ticks: [50, 52, 54, 56, 58, 60, 62, 64] };
+        return { min: 36, max: 61, ticks: [36, 40, 44, 48, 52, 56, 60] };
       }
-      return { min: 32, max: 67, ticks: [35, 40, 45, 50, 55, 60, 65] };
+      return { min: 18, max: 64, ticks: [20, 25, 30, 35, 40, 45, 50, 55, 60] };
     }
 
     let costChart = null;
@@ -1522,10 +1665,10 @@
     function renderCodingCharts() {
       const mutedFg = cssVar("--muted-fg");
       const hx = state.effortMode === "high-xhigh";
-      const yTicks = hx ? [46, 48, 50, 52, 54, 56, 58, 60] : [30, 35, 40, 45, 50, 55, 60];
+      const yTicks = hx ? [30, 35, 40, 45, 50, 55, 60] : [10, 20, 30, 40, 50, 60];
       const y = {
-        min: hx ? 46 : 30,
-        max: hx ? 60 : 62,
+        min: hx ? 27 : 10,
+        max: hx ? 61 : 62,
         title: { display: true, text: "Coding Agent Index (v2.1)", color: mutedFg, font: { size: 12, weight: "600" } },
         grid: { color: cssVar("--grid") },
         afterBuildTicks(axis) {
@@ -1537,17 +1680,17 @@
       const costX = xAxis(state.codingCostScale, {
         min: 0, max: hx ? 17 : 46,
         ticks: hx ? [0, 2, 4, 6, 8, 10, 12, 14, 16] : [0, 10, 20, 30, 40],
-        logMin: hx ? 0.5 : 0.25, logMax: hx ? 22 : 60,
-        logTicks: hx ? [0.5, 1, 2, 5, 10, 20] : [0.5, 1, 2, 5, 10, 20, 50],
+        logMin: hx ? 0.5 : 0.18, logMax: hx ? 22 : 60,
+        logTicks: hx ? [0.5, 1, 2, 5, 10, 20] : [0.2, 0.5, 1, 2, 5, 10, 20, 50],
         title: scale => `Cost per Task (USD, ${scale} Scale)`,
         fmt: val => val < 1 ? "$" + val.toFixed(2) : "$" + val
       });
 
       const timeX = xAxis(state.codingTimeScale, {
-        min: 0, max: hx ? 70 : 135,
-        ticks: hx ? [0, 10, 20, 30, 40, 50, 60, 70] : [0, 20, 40, 60, 80, 100, 120],
-        logMin: hx ? 8 : 5, logMax: hx ? 80 : 150,
-        logTicks: hx ? [10, 20, 30, 50, 70] : [5, 10, 20, 50, 100],
+        min: 0, max: hx ? 92 : 135,
+        ticks: hx ? [0, 15, 30, 45, 60, 75, 90] : [0, 20, 40, 60, 80, 100, 120],
+        logMin: hx ? 8 : 3, logMax: hx ? 100 : 150,
+        logTicks: hx ? [10, 20, 30, 50, 100] : [5, 10, 20, 50, 100],
         title: scale => `Execution Time per Task (Minutes, ${scale} Scale)`,
         fmt: val => val + "m"
       });
@@ -1577,14 +1720,14 @@
       const costXConfig = state.costScale === "logarithmic"
         ? {
             type: "logarithmic",
-            min: state.effortMode === "high-xhigh" ? 0.4 : 0.14,
-            max: state.effortMode === "high-xhigh" ? 22 : 35,
+            min: state.effortMode === "high-xhigh" ? 0.25 : 0.06,
+            max: state.effortMode === "high-xhigh" ? 25 : 40,
             title: { display: true, text: "Cost per Task (USD, Log Scale)", color: mutedFg, font: { size: 12, weight: "600" } },
             grid: { color: gridColor },
             afterBuildTicks(axis) {
               const vals = state.effortMode === "high-xhigh"
-                ? [0.5, 1, 2, 5, 10, 20]
-                : [0.2, 0.5, 1, 2, 5, 10, 20, 30];
+                ? [0.3, 0.5, 1, 2, 5, 10, 20]
+                : [0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
               axis.ticks = vals.map(v => ({ value: v }));
             },
             ticks: {
@@ -1595,7 +1738,7 @@
         : {
             type: "linear",
             min: 0,
-            max: state.effortMode === "high-xhigh" ? 16.5 : 29,
+            max: state.effortMode === "high-xhigh" ? 20 : 35,
             title: { display: true, text: "Cost per Task (USD, Linear Scale)", color: mutedFg, font: { size: 12, weight: "600" } },
             grid: { color: gridColor },
             ticks: {
@@ -1609,14 +1752,14 @@
       const timeXConfig = state.timeScale === "logarithmic"
         ? {
             type: "logarithmic",
-            min: state.effortMode === "high-xhigh" ? 3 : 0.8,
-            max: state.effortMode === "high-xhigh" ? 32 : 50,
+            min: state.effortMode === "high-xhigh" ? 4 : 0.6,
+            max: state.effortMode === "high-xhigh" ? 35 : 60,
             title: { display: true, text: "Time per Task (Minutes, Log Scale)", color: mutedFg, font: { size: 12, weight: "600" } },
             grid: { color: gridColor },
             afterBuildTicks(axis) {
               const vals = state.effortMode === "high-xhigh"
-                ? [3, 5, 10, 15, 20, 30]
-                : [1, 2, 5, 10, 20, 40];
+                ? [5, 10, 15, 20, 30]
+                : [1, 2, 5, 10, 20, 50];
               axis.ticks = vals.map(v => ({ value: v }));
             },
             ticks: {
@@ -1627,13 +1770,13 @@
         : {
             type: "linear",
             min: 0,
-            max: state.effortMode === "high-xhigh" ? 30 : 44,
+            max: state.effortMode === "high-xhigh" ? 32 : 54,
             title: { display: true, text: "Time per Task (Minutes)", color: mutedFg, font: { size: 12, weight: "600" } },
             grid: { color: gridColor },
             afterBuildTicks(axis) {
               const vals = state.effortMode === "high-xhigh"
                 ? [0, 5, 10, 15, 20, 25, 30]
-                : [0, 10, 20, 30, 40];
+                : [0, 10, 20, 30, 40, 50];
               axis.ticks = vals.map(v => ({ value: v }));
             },
             ticks: {
@@ -1645,7 +1788,7 @@
       const commonY = {
         min: yb.min,
         max: yb.max,
-        title: { display: true, text: "Intelligence Index (v5.0.2)", color: mutedFg, font: { size: 12, weight: "600" } },
+        title: { display: true, text: "Intelligence Index (v5.1)", color: mutedFg, font: { size: 12, weight: "600" } },
         grid: { color: gridColor },
         afterBuildTicks(axis) {
           axis.ticks = yb.ticks.map(v => ({ value: v }));
@@ -1754,9 +1897,37 @@
       });
     }
 
+    // Family chips toggle every model of a family: all on → all off, otherwise all on.
+    // At least one model stays visible, so the last visible family cannot be turned off.
+    function renderFamilyChips() {
+      const wrap = document.getElementById("familyChips");
+      wrap.innerHTML = `<span class="group-label">Families</span>` + FAMILIES.map(f => {
+        const models = MODELS.filter(m => m.creator === f.creator);
+        const on = models.filter(m => state.visible[m.id]).length;
+        const stateLabel = on === models.length ? "all" : on === 0 ? "off" : `${on}/${models.length}`;
+        return `
+          <button type="button" class="family-chip ${on === 0 ? "off" : ""}" data-creator="${f.creator}" aria-pressed="${on === models.length}" title="Show or hide every ${f.label} (${f.line}) model">
+            <span class="swatches">${models.map(m => `<i style="--c: var(${m.colorVar})"></i>`).join("")}</span>
+            <span>${f.label} <span class="state">${f.line} · ${stateLabel}</span></span>
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".family-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const models = MODELS.filter(m => m.creator === btn.dataset.creator);
+          const allOn = models.every(m => state.visible[m.id]);
+          if (allOn && MODELS.every(m => m.creator === btn.dataset.creator || !state.visible[m.id])) return;
+          for (const m of models) state.visible[m.id] = !allOn;
+          renderAll();
+        });
+      });
+    }
+
     function renderModelChips() {
+      renderFamilyChips();
       const wrap = document.getElementById("modelChips");
-      wrap.innerHTML = MODELS.map(m => `
+      wrap.innerHTML = `<span class="group-label">Models</span>` + MODELS.map(m => `
         <button type="button" class="model-chip ${state.visible[m.id] ? "" : "off"}" data-id="${m.id}" style="--c: var(${m.colorVar})">
           <span class="swatch"></span>
           <span>${m.name}</span>
@@ -1777,7 +1948,7 @@
 
     function renderKpis() {
       const grid = document.getElementById("kpiGrid");
-      grid.innerHTML = MODELS.map(m => {
+      grid.innerHTML = MODELS.filter(m => state.visible[m.id]).map(m => {
         const hi = m.points.find(p => p.effort === "high");
         const xh = m.points.find(p => p.effort === "xhigh");
         // A model whose top tier is high (Carbon) shows its high values and no high → xhigh delta
@@ -1788,7 +1959,7 @@
           : `<span><strong>high only</strong></span>
               <span>no xhigh tier</span>`;
         return `
-          <div class="kpi" style="--c: var(${m.colorVar}); opacity: ${state.visible[m.id] ? 1 : 0.45}">
+          <div class="kpi" style="--c: var(${m.colorVar})">
             <div class="kpi-head">
               <div class="kpi-name"><span class="dot"></span>${m.name}</div>
               <div class="kpi-lab">${m.creator} · ${m.releaseDate.slice(5)}</div>
@@ -2018,8 +2189,8 @@
       ctx.fillStyle = mutedColor;
       ctx.font = "500 11px Inter, system-ui, -apple-system, sans-serif";
       const source = chartId.startsWith("coding")
-        ? "Source: Artificial Analysis · Coding Agent Index v2.1 (Dec 15, 2026)"
-        : "Source: Artificial Analysis · Intelligence Index v5.0.2 (Nov 30, 2026)";
+        ? "Source: Artificial Analysis · Coding Agent Index v2.1 (Dec 18, 2026)"
+        : "Source: Artificial Analysis · Intelligence Index v5.1 (Dec 18, 2026)";
       ctx.fillText(source, padX, footerY);
 
       return out;
