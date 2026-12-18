@@ -304,6 +304,171 @@
       font-weight: 600;
     }
 
+    .effort-dropdown {
+      position: relative;
+    }
+    .effort-btn {
+      color: var(--fg);
+    }
+    .effort-btn[aria-expanded="true"] {
+      background: color-mix(in srgb, var(--neon) 12%, var(--card));
+      border-color: color-mix(in srgb, var(--neon) 45%, var(--border));
+    }
+    .effort-badge {
+      background: var(--muted);
+      color: var(--fg);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .effort-chevron {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      color: var(--muted-fg);
+      transition: transform 0.15s ease;
+    }
+    .effort-btn[aria-expanded="true"] .effort-chevron {
+      transform: rotate(180deg);
+    }
+    .effort-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 50;
+      min-width: 238px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      padding: 8px;
+    }
+    .effort-menu.align-left {
+      left: 0;
+      right: auto;
+    }
+    .effort-menu[hidden] {
+      display: none;
+    }
+    .effort-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 6px 8px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted-fg);
+    }
+    .effort-presets {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .effort-preset {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted-fg);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font: inherit;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      cursor: pointer;
+      transition: background 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+    }
+    .effort-preset:hover { background: var(--muted); color: var(--fg); }
+    .effort-preset.active {
+      background: color-mix(in srgb, var(--neon) 14%, var(--card));
+      border-color: color-mix(in srgb, var(--neon) 45%, var(--border));
+      color: var(--fg);
+    }
+    .effort-options {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .effort-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--fg);
+      transition: background 0.1s ease;
+    }
+    .effort-option:hover { background: var(--muted); }
+    .effort-option-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .effort-option input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+    .effort-option.locked { cursor: default; }
+    .effort-option.locked input[type="checkbox"] { cursor: not-allowed; }
+    .effort-shape-wrap {
+      width: 12px;
+      height: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .effort-shape-lower {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: 1.6px solid var(--fg);
+      background: var(--card);
+    }
+    .effort-shape-high {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 2px solid var(--fg);
+      background: var(--card);
+    }
+    .effort-shape-xhigh {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--fg);
+    }
+    .effort-shape-max {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      border: 1.6px solid var(--fg);
+      background: var(--card);
+    }
+    .effort-count {
+      font-size: 0.74rem;
+      color: var(--muted-fg);
+      font-variant-numeric: tabular-nums;
+    }
+
     .card-actions {
       display: flex;
       align-items: center;
@@ -612,9 +777,22 @@
         <div class="legend-group" id="modelChips" role="group" aria-label="Models"></div>
       </div>
       <div class="controls-right">
-        <div class="seg" role="group" aria-label="Effort range">
-          <button type="button" id="effHighXhigh" class="active">High &amp; Xhigh</button>
-          <button type="button" id="effAll">All Efforts</button>
+        <div class="effort-dropdown" id="effortDropdown">
+          <button type="button" id="effortBtn" class="toggle-btn effort-btn" aria-haspopup="true" aria-expanded="false">
+            <span>Effort levels</span>
+            <span class="effort-badge" id="effortSummary">high, xhigh</span>
+            <svg class="effort-chevron" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="effort-menu" id="effortMenu" role="dialog" aria-label="Select effort levels" hidden>
+            <div class="effort-menu-head">
+              <span>Efforts</span>
+              <div class="effort-presets">
+                <button type="button" class="effort-preset active" id="effortPresetHx">High &amp; Xhigh</button>
+                <button type="button" class="effort-preset" id="effortPresetAll">All</button>
+              </div>
+            </div>
+            <div class="effort-options" id="effortOptions"></div>
+          </div>
         </div>
         <button type="button" id="paretoBtn" class="toggle-btn" title="Overlay Pareto efficiency frontier">
           <span>Pareto frontier</span>
@@ -1018,9 +1196,11 @@
       { creator: "Google",    label: "Google",    line: "Gemini" }
     ];
 
+    const EFFORT_LEVELS = ["minimal", "low", "medium", "high", "xhigh", "max"];
+
     const state = {
       visible: Object.fromEntries(MODELS.map(m => [m.id, true])),
-      effortMode: "high-xhigh", // "high-xhigh" | "all"
+      efforts: new Set(["high", "xhigh"]),
       costScale: "logarithmic", // "logarithmic" | "linear"
       timeScale: "linear",      // "linear" | "logarithmic"
       codingCostScale: "logarithmic",
@@ -1031,6 +1211,35 @@
       pinnedModel: null,
       suppressedHoverModel: null
     };
+
+    function isHighXhighSelection() {
+      return state.efforts.size === 2 && state.efforts.has("high") && state.efforts.has("xhigh");
+    }
+
+    function isAllEffortsSelection() {
+      return EFFORT_LEVELS.every(e => state.efforts.has(e));
+    }
+
+    function isTightHighXhighBounds() {
+      return !state.efforts.has("minimal") && !state.efforts.has("low") && !state.efforts.has("medium") && !state.efforts.has("max");
+    }
+
+    function getSelectedEfforts() {
+      return EFFORT_LEVELS.filter(e => state.efforts.has(e));
+    }
+
+    function formatEffortsLabel() {
+      if (isHighXhighSelection()) return "High & Xhigh";
+      if (isAllEffortsSelection()) return "All efforts";
+      return getSelectedEfforts().join(", ");
+    }
+
+    function formatEffortsBadge() {
+      const selected = getSelectedEfforts();
+      if (isAllEffortsSelection()) return "all";
+      if (selected.length <= 2) return selected.join(", ");
+      return `${selected.length}/${EFFORT_LEVELS.length}`;
+    }
 
     function getHighlightedModelId() {
       const id = state.hoveredModel || state.pinnedModel;
@@ -1076,20 +1285,15 @@
     }
 
     function getFilteredPoints(model) {
-      if (state.effortMode === "high-xhigh") {
-        return model.points.filter(p => p.effort === "high" || p.effort === "xhigh");
-      }
-      return model.points;
+      return model.points.filter(p => state.efforts.has(p.effort));
     }
 
-    // Coding Agent runs; a model without a high or xhigh run (Terra, Opus, Sonnet) keeps the runs it has
+    // Coding Agent runs; in High & Xhigh mode, a model without a high or xhigh run (Terra, Opus, Sonnet) keeps the runs it has
     function getCodingPoints(model) {
       const all = model.coding ? model.coding.points : [];
-      if (state.effortMode === "high-xhigh") {
-        const hx = all.filter(p => p.effort === "high" || p.effort === "xhigh");
-        return hx.length ? hx : all;
-      }
-      return all;
+      const filtered = all.filter(p => state.efforts.has(p.effort));
+      if (isHighXhighSelection() && !filtered.length) return all;
+      return filtered;
     }
 
     const SERIES = {
@@ -1761,7 +1965,7 @@
     }
 
     function yBounds() {
-      if (state.effortMode === "high-xhigh") {
+      if (isTightHighXhighBounds()) {
         return { min: 36, max: 61, ticks: [36, 40, 44, 48, 52, 56, 60] };
       }
       return { min: 18, max: 64, ticks: [20, 25, 30, 35, 40, 45, 50, 55, 60] };
@@ -1788,7 +1992,7 @@
 
     function renderCodingCharts() {
       const mutedFg = cssVar("--muted-fg");
-      const hx = state.effortMode === "high-xhigh";
+      const hx = isTightHighXhighBounds();
       const yTicks = hx ? [30, 35, 40, 45, 50, 55, 60] : [10, 20, 30, 40, 50, 60];
       const y = {
         min: hx ? 27 : 10,
@@ -1844,12 +2048,12 @@
       const costXConfig = state.costScale === "logarithmic"
         ? {
             type: "logarithmic",
-            min: state.effortMode === "high-xhigh" ? 0.25 : 0.06,
-            max: state.effortMode === "high-xhigh" ? 25 : 40,
+            min: isTightHighXhighBounds() ? 0.25 : 0.06,
+            max: isTightHighXhighBounds() ? 25 : 40,
             title: { display: true, text: "Cost per Task (USD, Log Scale)", color: mutedFg, font: { size: 12, weight: "600" } },
             grid: { color: gridColor },
             afterBuildTicks(axis) {
-              const vals = state.effortMode === "high-xhigh"
+              const vals = isTightHighXhighBounds()
                 ? [0.3, 0.5, 1, 2, 5, 10, 20]
                 : [0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
               axis.ticks = vals.map(v => ({ value: v }));
@@ -1862,12 +2066,12 @@
         : {
             type: "linear",
             min: 0,
-            max: state.effortMode === "high-xhigh" ? 20 : 35,
+            max: isTightHighXhighBounds() ? 20 : 35,
             title: { display: true, text: "Cost per Task (USD, Linear Scale)", color: mutedFg, font: { size: 12, weight: "600" } },
             grid: { color: gridColor },
             ticks: {
               color: mutedFg,
-              stepSize: state.effortMode === "high-xhigh" ? 2 : 5,
+              stepSize: isTightHighXhighBounds() ? 2 : 5,
               includeBounds: false,
               callback: val => "$" + val
             }
@@ -1876,12 +2080,12 @@
       const timeXConfig = state.timeScale === "logarithmic"
         ? {
             type: "logarithmic",
-            min: state.effortMode === "high-xhigh" ? 4 : 0.6,
-            max: state.effortMode === "high-xhigh" ? 35 : 60,
+            min: isTightHighXhighBounds() ? 4 : 0.6,
+            max: isTightHighXhighBounds() ? 35 : 60,
             title: { display: true, text: "Time per Task (Minutes, Log Scale)", color: mutedFg, font: { size: 12, weight: "600" } },
             grid: { color: gridColor },
             afterBuildTicks(axis) {
-              const vals = state.effortMode === "high-xhigh"
+              const vals = isTightHighXhighBounds()
                 ? [5, 10, 15, 20, 30]
                 : [1, 2, 5, 10, 20, 50];
               axis.ticks = vals.map(v => ({ value: v }));
@@ -1894,11 +2098,11 @@
         : {
             type: "linear",
             min: 0,
-            max: state.effortMode === "high-xhigh" ? 32 : 54,
+            max: isTightHighXhighBounds() ? 32 : 54,
             title: { display: true, text: "Time per Task (Minutes)", color: mutedFg, font: { size: 12, weight: "600" } },
             grid: { color: gridColor },
             afterBuildTicks(axis) {
-              const vals = state.effortMode === "high-xhigh"
+              const vals = isTightHighXhighBounds()
                 ? [0, 5, 10, 15, 20, 25, 30]
                 : [0, 10, 20, 30, 40, 50];
               axis.ticks = vals.map(v => ({ value: v }));
@@ -2233,7 +2437,16 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && (state.pinnedModel || state.hoveredModel)) {
+      if (e.key !== "Escape") return;
+      const effortMenu = document.getElementById("effortMenu");
+      const effortBtn = document.getElementById("effortBtn");
+      if (effortMenu && !effortMenu.hidden) {
+        effortMenu.hidden = true;
+        effortBtn.setAttribute("aria-expanded", "false");
+        effortBtn.focus();
+        return;
+      }
+      if (state.pinnedModel || state.hoveredModel) {
         state.suppressedHoverModel = state.hoveredModel;
         state.pinnedModel = null;
         state.hoveredModel = null;
@@ -2328,16 +2541,69 @@
       }).join("");
     }
 
+    function effortShapeClass(effort) {
+      if (effort === "high") return "effort-shape-high";
+      if (effort === "xhigh") return "effort-shape-xhigh";
+      if (effort === "max") return "effort-shape-max";
+      return "effort-shape-lower";
+    }
+
+    function renderEffortDropdown() {
+      const summary = document.getElementById("effortSummary");
+      const optionsWrap = document.getElementById("effortOptions");
+      const presetHx = document.getElementById("effortPresetHx");
+      const presetAll = document.getElementById("effortPresetAll");
+
+      summary.textContent = formatEffortsBadge();
+      presetHx.classList.toggle("active", isHighXhighSelection());
+      presetAll.classList.toggle("active", isAllEffortsSelection());
+
+      const activeModels = MODELS.filter(m => state.visible[m.id]);
+      const onlyOneSelected = state.efforts.size === 1;
+
+      optionsWrap.innerHTML = EFFORT_LEVELS.map(eff => {
+        const checked = state.efforts.has(eff);
+        const locked = checked && onlyOneSelected;
+        const count = activeModels.filter(m => m.points.some(p => p.effort === eff)).length;
+        return `
+          <label class="effort-option${locked ? " locked" : ""}" title="${locked ? "Keep at least one effort level selected" : `Toggle ${eff} effort level`}">
+            <span class="effort-option-left">
+              <input type="checkbox" value="${eff}" ${checked ? "checked" : ""} ${locked ? "disabled" : ""}>
+              <span class="effort-shape-wrap" aria-hidden="true"><span class="${effortShapeClass(eff)}"></span></span>
+              <span>${eff}</span>
+            </span>
+            <span class="effort-count">${count}/${activeModels.length}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
     function renderTable() {
       const body = document.getElementById("metricsBody");
+      const heading = document.getElementById("metrics-table");
+      if (heading) {
+        heading.textContent = isHighXhighSelection()
+          ? "Exact High & Xhigh Metrics"
+          : isAllEffortsSelection()
+            ? "Exact All-Effort Metrics"
+            : `Exact Metrics (${getSelectedEfforts().join(", ")})`;
+      }
+
       const rows = [];
       const activeModels = MODELS.filter(m => state.visible[m.id]);
+      const displayedPts = activeModels.flatMap(m => getFilteredPoints(m));
 
-      // Find best high/xhigh values among visible models
-      const hxPts = activeModels.flatMap(m => m.points.filter(p => p.effort === "high" || p.effort === "xhigh"));
-      const maxIntel = Math.max(...hxPts.map(p => p.intelligence));
-      const minCost = Math.min(...hxPts.map(p => p.costTotal));
-      const minTime = Math.min(...hxPts.map(p => p.timeMin));
+      if (!displayedPts.length) {
+        body.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted-fg);padding:20px">No data points match the currently selected models and effort levels.</td></tr>`;
+        return;
+      }
+
+      // Find best high/xhigh values among displayed points (or all displayed points when neither is selected)
+      const hxPts = displayedPts.filter(p => p.effort === "high" || p.effort === "xhigh");
+      const bestPool = hxPts.length ? hxPts : displayedPts;
+      const maxIntel = Math.max(...bestPool.map(p => p.intelligence));
+      const minCost = Math.min(...bestPool.map(p => p.costTotal));
+      const minTime = Math.min(...bestPool.map(p => p.timeMin));
 
       for (const m of activeModels) {
         const pts = getFilteredPoints(m);
@@ -2373,6 +2639,7 @@
 
     function renderAll() {
       renderModelChips();
+      renderEffortDropdown();
       renderEfficiencyCharts();
       renderCodingCharts();
       renderKpis();
@@ -2381,16 +2648,53 @@
     }
 
     // Wire up controls
-    document.getElementById("effHighXhigh").addEventListener("click", function () {
-      state.effortMode = "high-xhigh";
-      this.classList.add("active");
-      document.getElementById("effAll").classList.remove("active");
+    const effortDropdown = document.getElementById("effortDropdown");
+    const effortBtn = document.getElementById("effortBtn");
+    const effortMenu = document.getElementById("effortMenu");
+
+    function setEffortMenuOpen(open) {
+      effortMenu.hidden = !open;
+      effortBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        effortMenu.classList.remove("align-left");
+        const rect = effortMenu.getBoundingClientRect();
+        if (rect.left < 8) effortMenu.classList.add("align-left");
+      }
+    }
+
+    effortBtn.addEventListener("click", () => {
+      setEffortMenuOpen(effortMenu.hidden);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!effortMenu.hidden && !effortDropdown.contains(e.target)) {
+        setEffortMenuOpen(false);
+      }
+    });
+
+    document.getElementById("effortOptions").addEventListener("change", (e) => {
+      const cb = e.target.closest('input[type="checkbox"]');
+      if (!cb) return;
+      const eff = cb.value;
+      if (cb.checked) {
+        state.efforts.add(eff);
+      } else {
+        if (state.efforts.size <= 1) {
+          cb.checked = true;
+          return;
+        }
+        state.efforts.delete(eff);
+      }
       renderAll();
     });
-    document.getElementById("effAll").addEventListener("click", function () {
-      state.effortMode = "all";
-      this.classList.add("active");
-      document.getElementById("effHighXhigh").classList.remove("active");
+
+    document.getElementById("effortPresetHx").addEventListener("click", () => {
+      state.efforts = new Set(["high", "xhigh"]);
+      renderAll();
+    });
+
+    document.getElementById("effortPresetAll").addEventListener("click", () => {
+      state.efforts = new Set(EFFORT_LEVELS);
       renderAll();
     });
 
@@ -2460,19 +2764,16 @@
     function buildExportSubtitle(chartId, baseSubtitle) {
       if (chartId === "costChart") {
         const scaleLabel = state.costScale === "logarithmic" ? "Log scale" : "Linear scale";
-        const effLabel = state.effortMode === "high-xhigh" ? "High & Xhigh" : "All efforts";
-        return `${baseSubtitle} · ${scaleLabel} · ${effLabel}`;
+        return `${baseSubtitle} · ${scaleLabel} · ${formatEffortsLabel()}`;
       }
       if (chartId === "timeChart") {
         const scaleLabel = state.timeScale === "logarithmic" ? "Log scale" : "Linear scale";
-        const effLabel = state.effortMode === "high-xhigh" ? "High & Xhigh" : "All efforts";
-        return `${baseSubtitle} · ${scaleLabel} · ${effLabel}`;
+        return `${baseSubtitle} · ${scaleLabel} · ${formatEffortsLabel()}`;
       }
       if (chartId === "codingCostChart" || chartId === "codingTimeChart") {
         const scale = chartId === "codingCostChart" ? state.codingCostScale : state.codingTimeScale;
         const scaleLabel = scale === "logarithmic" ? "Log scale" : "Linear scale";
-        const effLabel = state.effortMode === "high-xhigh" ? "High & Xhigh" : "All efforts";
-        return `${baseSubtitle} · ${scaleLabel} · ${effLabel}`;
+        return `${baseSubtitle} · ${scaleLabel} · ${formatEffortsLabel()}`;
       }
       if (chartId === "benchChart") {
         return `${baseSubtitle} · Effort: ${state.benchEffort}`;
