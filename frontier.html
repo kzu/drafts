@@ -1297,8 +1297,8 @@
     }
 
     const SERIES = {
-      intel:  { getPoints: getFilteredPoints, yKey: "intelligence", chipLabel: m => m.shortName },
-      coding: { getPoints: getCodingPoints,   yKey: "index",        chipLabel: m => `${m.shortName} · ${m.coding.harness}` }
+      intel:  { getPoints: getFilteredPoints, yKey: "intelligence" },
+      coding: { getPoints: getCodingPoints,   yKey: "index" }
     };
 
     function computePareto(xKey, series) {
@@ -1843,7 +1843,7 @@
           label: model.name,
           modelRef: model,
           baseOrder,
-          chipLabel: series.chipLabel(model),
+          chipLabel: model.shortName,
           data,
           borderColor: color,
           backgroundColor: color,
