@@ -1026,8 +1026,38 @@
       codingCostScale: "logarithmic",
       codingTimeScale: "linear",
       showPareto: false,
-      benchEffort: "xhigh"
+      benchEffort: "xhigh",
+      hoveredModel: null,
+      pinnedModel: null,
+      suppressedHoverModel: null
     };
+
+    function getHighlightedModelId() {
+      const id = state.hoveredModel || state.pinnedModel;
+      return id && state.visible[id] ? id : null;
+    }
+
+    function withAlpha(color, alpha) {
+      const c = (color || "").trim();
+      if (c.startsWith("#")) {
+        let hex = c.slice(1);
+        if (hex.length === 3) hex = hex.split("").map(ch => ch + ch).join("");
+        if (hex.length === 6) {
+          const r = parseInt(hex.slice(0, 2), 16);
+          const g = parseInt(hex.slice(2, 4), 16);
+          const b = parseInt(hex.slice(4, 6), 16);
+          return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+      }
+      return color;
+    }
+
+    function basePointRadius(effort) {
+      if (effort === "xhigh") return 7.5;
+      if (effort === "high") return 6.5;
+      if (effort === "max") return 5.5;
+      return 4;
+    }
 
     function cssVar(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -1168,18 +1198,70 @@
     function makeEffortLabelPlugin(chartKind) {
       return {
         id: "effortLabels_" + chartKind,
+        beforeDatasetDraw(chart, args) {
+          const activeId = getHighlightedModelId();
+          const ds = chart.data.datasets[args.index];
+          if (!activeId || !ds) return;
+          const { ctx, chartArea } = chart;
+          ctx.save();
+          args.meta.$didSaveAlpha = true;
+          if (ds.isPareto) {
+            ctx.globalAlpha = 0.35;
+          } else if (ds.modelRef && ds.modelRef.id !== activeId) {
+            ctx.globalAlpha = 0.16;
+          } else if (ds.modelRef && ds.modelRef.id === activeId) {
+            const pts = args.meta.data;
+            if (pts && pts.length) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(
+                chartArea.left - 12,
+                chartArea.top - 12,
+                chartArea.right - chartArea.left + 24,
+                chartArea.bottom - chartArea.top + 24
+              );
+              ctx.clip();
+              ctx.strokeStyle = withAlpha(ds.borderColor, 0.25);
+              ctx.lineWidth = 11;
+              ctx.lineCap = "round";
+              ctx.lineJoin = "round";
+              if (pts.length > 1) {
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+                ctx.stroke();
+              }
+              ctx.fillStyle = withAlpha(ds.borderColor, 0.22);
+              for (let i = 0; i < pts.length; i++) {
+                const rad = (Array.isArray(ds.pointRadius) ? ds.pointRadius[i] : ds.pointRadius) || 6;
+                ctx.beginPath();
+                ctx.arc(pts[i].x, pts[i].y, rad + 4.5, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            }
+          }
+        },
+        afterDatasetDraw(chart, args) {
+          if (args.meta && args.meta.$didSaveAlpha) {
+            args.meta.$didSaveAlpha = false;
+            chart.ctx.restore();
+          }
+        },
         afterDatasetsDraw(chart) {
           const { ctx, chartArea } = chart;
           const isDark = document.documentElement.classList.contains("dark");
           const cardBg = cssVar("--card");
           const fg = cssVar("--fg");
           const border = cssVar("--border");
+          const activeId = getHighlightedModelId();
 
-          // 1. Collect all visible dots & segments as collision obstacles and draw directional arrows
+          // 1. Collect all visible dots & segments as collision obstacles and queue directional arrows
           const allDots = [];
           const allSegments = [];
           const visibleModels = [];
           const presentEfforts = new Set();
+          const arrows = [];
 
           chart.data.datasets.forEach((ds, dsIdx) => {
             if (ds.isPareto) return;
@@ -1202,25 +1284,42 @@
 
               const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
               if (dist > 34) {
-                const mx = (p1.x + p2.x) / 2;
-                const my = (p1.y + p2.y) / 2;
-                const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-                ctx.save();
-                ctx.translate(mx, my);
-                ctx.rotate(angle);
-                ctx.beginPath();
-                ctx.moveTo(5, 0);
-                ctx.lineTo(-3.5, -4);
-                ctx.lineTo(-3.5, 4);
-                ctx.closePath();
-                ctx.fillStyle = color;
-                ctx.fill();
-                ctx.restore();
+                arrows.push({
+                  modelId: ds.modelRef.id,
+                  mx: (p1.x + p2.x) / 2,
+                  my: (p1.y + p2.y) / 2,
+                  angle: Math.atan2(p2.y - p1.y, p2.x - p1.x),
+                  color
+                });
               }
             }
 
             visibleModels.push({ model: ds.modelRef, label: ds.chipLabel, color, pts, data: ds.data });
           });
+
+          const drawArrow = (a, isHi, isDim) => {
+            const scale = isHi ? 1.18 : 1;
+            ctx.save();
+            if (isDim) ctx.globalAlpha = 0.16;
+            ctx.translate(a.mx, a.my);
+            ctx.rotate(a.angle);
+            ctx.beginPath();
+            ctx.moveTo(5 * scale, 0);
+            ctx.lineTo(-3.5 * scale, -4 * scale);
+            ctx.lineTo(-3.5 * scale, 4 * scale);
+            ctx.closePath();
+            ctx.fillStyle = a.color;
+            ctx.fill();
+            ctx.restore();
+          };
+          for (const a of arrows) {
+            if (!activeId || a.modelId !== activeId) drawArrow(a, false, Boolean(activeId));
+          }
+          if (activeId) {
+            for (const a of arrows) {
+              if (a.modelId === activeId) drawArrow(a, true, false);
+            }
+          }
 
           // 2. Draw effort legend in the bottom-right corner only for effort levels present in plotted entries
           const lowerEfforts = ["minimal", "low", "medium"].filter(e => presentEfforts.has(e));
@@ -1361,6 +1460,7 @@
           ctx.save();
           ctx.font = "600 11px Geist, Inter, system-ui, sans-serif";
 
+          const placedEntries = [];
           for (const entry of visibleModels) {
             const { model, label, color, pts, data } = entry;
             if (!pts.length) continue;
@@ -1429,37 +1529,62 @@
 
             if (!bestRect) continue;
             placedChips.push(bestRect);
+            placedEntries.push({ model, label, color, rect: bestRect, swatchR, chipH });
+          }
 
-            // Draw sleek colored reference chip
+          // Store hit rects for hover/click highlighting
+          chart.$modelChips = placedEntries.map(e => ({ modelId: e.model.id, name: e.model.name, rect: e.rect }));
+
+          const drawChip = (e, isHi, isDim) => {
+            const { label, color, rect, swatchR, chipH } = e;
             const r = chipH / 2;
+            ctx.save();
+            if (isDim) ctx.globalAlpha = 0.26;
+
+            if (isHi) {
+              ctx.beginPath();
+              ctx.roundRect(rect.x - 1.5, rect.y - 1.5, rect.w + 3, rect.h + 3, r + 1.5);
+              ctx.strokeStyle = withAlpha(color, 0.35);
+              ctx.lineWidth = 3.5;
+              ctx.stroke();
+            }
+
             ctx.beginPath();
-            ctx.roundRect(bestRect.x, bestRect.y, bestRect.w, bestRect.h, r);
+            ctx.roundRect(rect.x, rect.y, rect.w, rect.h, r);
             ctx.fillStyle = cardBg;
             ctx.fill();
 
             ctx.save();
-            ctx.globalAlpha = isDark ? 0.16 : 0.10;
+            ctx.globalAlpha = (isDim ? 0.26 : 1) * (isHi ? (isDark ? 0.28 : 0.20) : (isDark ? 0.16 : 0.10));
             ctx.fillStyle = color;
             ctx.fill();
             ctx.restore();
 
-            ctx.lineWidth = 1.5;
+            ctx.lineWidth = isHi ? 2.2 : 1.5;
             ctx.strokeStyle = color;
             ctx.stroke();
 
-            // Swatch dot
-            const sx = bestRect.x + 8 + swatchR;
-            const sy = bestRect.y + chipH / 2;
+            const sx = rect.x + 8 + swatchR;
+            const sy = rect.y + chipH / 2;
             ctx.beginPath();
             ctx.arc(sx, sy, swatchR, 0, Math.PI * 2);
             ctx.fillStyle = color;
             ctx.fill();
 
-            // Model name (no high/xhigh text)
             ctx.fillStyle = fg;
             ctx.textAlign = "left";
             ctx.textBaseline = "middle";
             ctx.fillText(label, sx + swatchR + 6, sy + 0.5);
+            ctx.restore();
+          };
+
+          for (const e of placedEntries) {
+            if (!activeId || e.model.id !== activeId) drawChip(e, false, Boolean(activeId));
+          }
+          if (activeId) {
+            for (const e of placedEntries) {
+              if (e.model.id === activeId) drawChip(e, true, false);
+            }
           }
 
           ctx.restore();
@@ -1470,6 +1595,7 @@
     function buildDatasets(xKey, series = SERIES.intel) {
       const cardBg = cssVar("--card");
       const mutedFg = cssVar("--muted-fg");
+      const activeId = getHighlightedModelId();
       const datasets = [];
 
       if (state.showPareto) {
@@ -1480,7 +1606,7 @@
             isPareto: true,
             data: paretoPts,
             borderColor: mutedFg,
-            borderWidth: 1.5,
+            borderWidth: activeId ? 1.2 : 1.5,
             borderDash: [5, 5],
             showLine: true,
             pointRadius: paretoPts.length === 1 ? 5 : 0,
@@ -1505,24 +1631,23 @@
           modelRef: model
         }));
 
+        const baseOrder = model.id === "neon" ? 1 : 2;
+        const isHi = activeId === model.id;
+        const isDim = Boolean(activeId && !isHi);
+
         datasets.push({
           label: model.name,
           modelRef: model,
+          baseOrder,
           chipLabel: series.chipLabel(model),
           data,
           borderColor: color,
           backgroundColor: color,
-          borderWidth: 3,
+          borderWidth: isHi ? 4.2 : isDim ? 2.2 : 3,
           tension: 0,
           showLine: true,
           fill: false,
-          pointRadius: data.map(d => {
-            const e = d.pointRef.effort;
-            if (e === "xhigh") return 7.5;
-            if (e === "high") return 6.5;
-            if (e === "max") return 5.5;
-            return 4;
-          }),
+          pointRadius: data.map(d => basePointRadius(d.pointRef.effort) + (isHi ? 1.5 : isDim ? -0.5 : 0)),
           pointHoverRadius: data.map(d => (d.pointRef.effort === "xhigh" ? 10 : 9)),
           pointBackgroundColor: data.map(d => {
             const e = d.pointRef.effort;
@@ -1531,12 +1656,11 @@
           }),
           pointBorderColor: data.map(d => (d.pointRef.effort === "xhigh" ? cardBg : color)),
           pointBorderWidth: data.map(d => {
-            const e = d.pointRef.effort;
-            if (e === "high") return 3;
-            return 2;
+            const base = d.pointRef.effort === "high" ? 3 : 2;
+            return isHi ? base + 0.6 : base;
           }),
           pointStyle: data.map(d => (d.pointRef.effort === "max" ? "rectRot" : "circle")),
-          order: model.id === "neon" ? 1 : 2
+          order: isHi ? 0 : baseOrder
         });
       }
 
@@ -1837,9 +1961,28 @@
       });
     }
 
+    const benchHighlightPlugin = {
+      id: "benchHighlight",
+      beforeDatasetDraw(chart, args) {
+        const activeId = getHighlightedModelId();
+        const ds = chart.data.datasets[args.index];
+        if (!activeId || !ds || ds.modelId === activeId) return;
+        chart.ctx.save();
+        args.meta.$didSaveAlpha = true;
+        chart.ctx.globalAlpha = 0.16;
+      },
+      afterDatasetDraw(chart, args) {
+        if (args.meta && args.meta.$didSaveAlpha) {
+          args.meta.$didSaveAlpha = false;
+          chart.ctx.restore();
+        }
+      }
+    };
+
     function renderBenchChart() {
       const gridColor = cssVar("--grid");
       const mutedFg = cssVar("--muted-fg");
+      const fg = cssVar("--fg");
       const isDark = document.documentElement.classList.contains("dark");
       const eff = state.benchEffort;
 
@@ -1848,6 +1991,8 @@
         const pt = model.points.find(p => p.effort === eff) || model.points.find(p => p.effort === "high");
         const color = cssVar(model.colorVar);
         return {
+          modelId: model.id,
+          baseColor: color,
           label: `${model.shortName} (${pt.effort})`,
           data: BENCHMARKS.map(b => pt.benchmarks[b.key]),
           backgroundColor: color,
@@ -1863,6 +2008,7 @@
           labels: BENCHMARKS.map(b => b.label),
           datasets
         },
+        plugins: [benchHighlightPlugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
@@ -1872,7 +2018,42 @@
             legend: {
               position: "top",
               align: "end",
-              labels: { color: mutedFg, boxWidth: 11, boxHeight: 11, usePointStyle: true, pointStyle: "circle" }
+              onHover(e, legendItem) {
+                const ds = benchChart && benchChart.data.datasets[legendItem.datasetIndex];
+                if (e.native && e.native.target) e.native.target.style.cursor = "pointer";
+                if (ds && ds.modelId) setHoveredModel(ds.modelId);
+              },
+              onLeave(e) {
+                if (e.native && e.native.target) e.native.target.style.cursor = "";
+                setHoveredModel(null);
+              },
+              onClick(e, legendItem) {
+                const ds = benchChart && benchChart.data.datasets[legendItem.datasetIndex];
+                if (ds && ds.modelId) togglePinnedModel(ds.modelId);
+              },
+              labels: {
+                color: mutedFg,
+                boxWidth: 11,
+                boxHeight: 11,
+                usePointStyle: true,
+                pointStyle: "circle",
+                generateLabels(chart) {
+                  const items = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+                  const curActive = getHighlightedModelId();
+                  for (const item of items) {
+                    const ds = chart.data.datasets[item.datasetIndex];
+                    if (!ds) continue;
+                    if (curActive && ds.modelId !== curActive) {
+                      item.fontColor = withAlpha(mutedFg, 0.35);
+                      item.fillStyle = withAlpha(ds.baseColor, 0.18);
+                      item.strokeStyle = withAlpha(ds.baseColor, 0.18);
+                    } else if (curActive && ds.modelId === curActive) {
+                      item.fontColor = fg;
+                    }
+                  }
+                  return items;
+                }
+              }
             },
             tooltip: {
               backgroundColor: isDark ? "rgba(21, 21, 26, 0.96)" : "rgba(24, 24, 27, 0.95)",
@@ -1897,6 +2078,169 @@
       });
     }
 
+    let isUpdatingHighlights = false;
+
+    function syncScatterHighlight(chart) {
+      if (!chart) return;
+      const activeId = getHighlightedModelId();
+      chart.data.datasets.forEach((ds, idx) => {
+        const meta = chart.getDatasetMeta(idx);
+        if (ds.isPareto) {
+          ds.borderWidth = activeId ? 1.2 : 1.5;
+          ds.order = 99;
+          meta.order = 99;
+          return;
+        }
+        if (!ds.modelRef) return;
+        const isHi = activeId === ds.modelRef.id;
+        const isDim = Boolean(activeId && !isHi);
+        const order = isHi ? 0 : ds.baseOrder;
+        ds.borderWidth = isHi ? 4.2 : isDim ? 2.2 : 3;
+        ds.order = order;
+        meta.order = order;
+        ds.pointRadius = ds.data.map(d => basePointRadius(d.pointRef.effort) + (isHi ? 1.5 : isDim ? -0.5 : 0));
+        ds.pointBorderWidth = ds.data.map(d => {
+          const base = d.pointRef.effort === "high" ? 3 : 2;
+          return isHi ? base + 0.6 : base;
+        });
+      });
+      chart.update("none");
+    }
+
+    function syncBenchHighlight(chart) {
+      if (!chart) return;
+      chart.update("none");
+    }
+
+    function updateAllChartHighlights() {
+      if (isUpdatingHighlights) return;
+      isUpdatingHighlights = true;
+      try {
+        syncScatterHighlight(costChart);
+        syncScatterHighlight(timeChart);
+        syncScatterHighlight(codingCostChart);
+        syncScatterHighlight(codingTimeChart);
+        syncBenchHighlight(benchChart);
+      } finally {
+        isUpdatingHighlights = false;
+      }
+    }
+
+    function setHoveredModel(modelId) {
+      if (modelId && !state.visible[modelId]) modelId = null;
+      if (!modelId) {
+        state.suppressedHoverModel = null;
+      } else if (state.suppressedHoverModel && state.suppressedHoverModel !== modelId) {
+        state.suppressedHoverModel = null;
+      }
+      const nextHover = modelId && state.suppressedHoverModel === modelId ? null : modelId;
+      if (state.hoveredModel !== nextHover) {
+        state.hoveredModel = nextHover;
+        updateAllChartHighlights();
+      }
+    }
+
+    function togglePinnedModel(modelId) {
+      if (!modelId || !state.visible[modelId]) return;
+      if (state.pinnedModel === modelId) {
+        state.pinnedModel = null;
+        state.suppressedHoverModel = modelId;
+        state.hoveredModel = null;
+      } else {
+        state.pinnedModel = modelId;
+        state.suppressedHoverModel = null;
+        state.hoveredModel = modelId;
+      }
+      updateAllChartHighlights();
+    }
+
+    function hitChartModelChip(canvas, chart, clientX, clientY) {
+      if (!chart || !chart.$modelChips) return null;
+      const r = canvas.getBoundingClientRect();
+      const x = clientX - r.left;
+      const y = clientY - r.top;
+      for (let i = chart.$modelChips.length - 1; i >= 0; i--) {
+        const chip = chart.$modelChips[i];
+        const b = chip.rect;
+        if (x >= b.x - 2 && x <= b.x + b.w + 2 && y >= b.y - 2 && y <= b.y + b.h + 2) {
+          return chip;
+        }
+      }
+      return null;
+    }
+
+    function bindScatterChipEvents(canvasId, getChart) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      canvas.addEventListener("mousemove", (e) => {
+        const chip = hitChartModelChip(canvas, getChart(), e.clientX, e.clientY);
+        if (chip) {
+          canvas.style.cursor = "pointer";
+          canvas.title = state.pinnedModel === chip.modelId ? `Click to clear ${chip.name} highlight` : `Click to highlight ${chip.name}`;
+          setHoveredModel(chip.modelId);
+        } else {
+          canvas.style.cursor = "";
+          if (canvas.title) canvas.removeAttribute("title");
+          setHoveredModel(null);
+        }
+      });
+      canvas.addEventListener("mouseleave", () => {
+        canvas.style.cursor = "";
+        if (canvas.title) canvas.removeAttribute("title");
+        setHoveredModel(null);
+      });
+      canvas.addEventListener("click", (e) => {
+        const chart = getChart();
+        const chip = hitChartModelChip(canvas, chart, e.clientX, e.clientY);
+        if (chip) {
+          togglePinnedModel(chip.modelId);
+          canvas.title = state.pinnedModel === chip.modelId ? `Click to clear ${chip.name} highlight` : `Click to highlight ${chip.name}`;
+          return;
+        }
+        if (state.pinnedModel && chart) {
+          const hit = chart.getElementsAtEventForMode(e, "nearest", { intersect: true }, true);
+          if (!hit.length) {
+            state.pinnedModel = null;
+            state.suppressedHoverModel = null;
+            updateAllChartHighlights();
+          }
+        }
+      });
+    }
+
+    bindScatterChipEvents("costChart", () => costChart);
+    bindScatterChipEvents("timeChart", () => timeChart);
+    bindScatterChipEvents("codingCostChart", () => codingCostChart);
+    bindScatterChipEvents("codingTimeChart", () => codingTimeChart);
+
+    document.getElementById("benchChart").addEventListener("mouseleave", () => {
+      document.getElementById("benchChart").style.cursor = "";
+      setHoveredModel(null);
+    });
+    document.getElementById("benchChart").addEventListener("click", (e) => {
+      if (!state.pinnedModel || !benchChart) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      const lg = benchChart.legend;
+      if (lg && x >= lg.left && x <= lg.right && y >= lg.top && y <= lg.bottom) return;
+      const hit = benchChart.getElementsAtEventForMode(e, "nearest", { intersect: true }, true);
+      if (!hit.length) {
+        state.pinnedModel = null;
+        state.suppressedHoverModel = null;
+        updateAllChartHighlights();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && (state.pinnedModel || state.hoveredModel)) {
+        state.suppressedHoverModel = state.hoveredModel;
+        state.pinnedModel = null;
+        state.hoveredModel = null;
+        updateAllChartHighlights();
+      }
+    });
+
     // Family chips toggle every model of a family: all on → all off, otherwise all on.
     // At least one model stays visible, so the last visible family cannot be turned off.
     function renderFamilyChips() {
@@ -1919,6 +2263,8 @@
           const allOn = models.every(m => state.visible[m.id]);
           if (allOn && MODELS.every(m => m.creator === btn.dataset.creator || !state.visible[m.id])) return;
           for (const m of models) state.visible[m.id] = !allOn;
+          if (state.pinnedModel && !state.visible[state.pinnedModel]) state.pinnedModel = null;
+          if (state.hoveredModel && !state.visible[state.hoveredModel]) state.hoveredModel = null;
           renderAll();
         });
       });
@@ -1941,6 +2287,8 @@
           const activeCount = Object.values(state.visible).filter(Boolean).length;
           if (state.visible[id] && activeCount === 1) return; // keep at least one visible
           state.visible[id] = !state.visible[id];
+          if (state.pinnedModel && !state.visible[state.pinnedModel]) state.pinnedModel = null;
+          if (state.hoveredModel && !state.visible[state.hoveredModel]) state.hoveredModel = null;
           renderAll();
         });
       });
