@@ -126,11 +126,11 @@ window.DRAFTS = {
     },
     {
       "path": "frontier.html",
-      "title": "Frontier AI Models: Astra, Sol, Fable, Opus, Neon & Carbon — Intelligence vs. Cost & Time",
+      "title": "Frontier AI Models: GPT, Claude & Gemini — Intelligence vs. Cost & Time",
       "headings": [
         {
           "level": 1,
-          "text": "Frontier Model Efficiency: Astra, Sol, Fable, Opus, Neon & Carbon"
+          "text": "Frontier Model Efficiency: GPT, Claude & Gemini"
         },
         {
           "level": 2,
@@ -159,7 +159,7 @@ window.DRAFTS = {
         },
         {
           "level": 2,
-          "text": "Component Evaluations (Intelligence Index v5.0.2)",
+          "text": "Component Evaluations (Intelligence Index v5.1)",
           "id": "component-benchmarks"
         }
       ]
