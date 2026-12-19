@@ -309,6 +309,41 @@ window.DRAFTS = {
       ]
     },
     {
+      "path": "moq.html",
+      "title": "NuGet Mocking Libraries — Monthly Growth & Surpass Forecast",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Relative Growth Speed: Moq vs. NSubstitute vs. FakeItEasy vs. TUnit.Mocks"
+        },
+        {
+          "level": 2,
+          "text": "1. Monthly Delta Change % (Growth / Degrowth)"
+        },
+        {
+          "level": 3,
+          "text": "Monthly Download Velocity Change % (Growth / Degrowth)"
+        },
+        {
+          "level": 3,
+          "text": "Monthly Cumulative Base Growth %"
+        },
+        {
+          "level": 3,
+          "text": "Normalized Cumulative Growth Index (2026-06-15 = 100)"
+        },
+        {
+          "level": 2,
+          "text": "2. 6 / 12 / 24-Month Forecast & When Anyone Will Surpass the Others"
+        },
+        {
+          "level": 3,
+          "text": "Projected Weekly Download Velocity (Jun 2026 → Dec 2028)",
+          "id": "forecastChartTitle"
+        }
+      ]
+    },
+    {
       "path": "muse-jobs-connector.html",
       "title": "Jobs → Muse Connector — Draft",
       "headings": [
