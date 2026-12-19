@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NuGet Mocking Libraries — Monthly Growth &amp; Surpass Forecast</title>
+  <meta name="description" content="Last 6 months of NuGet Trends download velocity and cumulative growth rates for Moq, NSubstitute, FakeItEasy, and TUnit.Mocks, plus 6/12/24-month crossover forecasts.">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        var dark = theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --radius: 0.75rem;
+      --bg: #ffffff;
+      --fg: #18181b;
+      --card: #ffffff;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --border: #e4e4e7;
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.12);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.12);
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --good: #059669;
+      --good-soft: rgba(5, 150, 105, 0.12);
+      --bad: #dc2626;
+      --bad-soft: rgba(220, 38, 38, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.10);
+      --code-bg: #f4f4f5;
+      --grid: rgba(24, 24, 27, 0.08);
+      color-scheme: light;
+    }
+
+    html.dark {
+      --bg: #0b0b0f;
+      --fg: #fafafa;
+      --card: #14141b;
+      --muted: #1e1e28;
+      --muted-fg: #a1a1aa;
+      --border: #272734;
+      --accent: #a78bfa;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --good: #34d399;
+      --good-soft: rgba(52, 211, 153, 0.14);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --code-bg: #1c1c26;
+      --grid: rgba(250, 250, 250, 0.08);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 5px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 12px 24px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill:hover { border-color: var(--muted-fg); }
+    .pill.off { opacity: 0.42; background: transparent; }
+    .pill .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--muted-fg); }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    header.hero {
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted-fg);
+      max-width: 78ch;
+      font-size: 15px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-accent {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-name {
+      font-weight: 650;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-big {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted-fg);
+      margin-bottom: 12px;
+    }
+
+    .kpi-stats {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 12px;
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .kpi-stats dt { color: var(--muted-fg); }
+    .kpi-stats dd {
+      margin: 0;
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section {
+      margin-top: 34px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted-fg);
+      max-width: 74ch;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--muted);
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted-fg);
+      padding: 6px 11px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .seg button.active {
+      background: var(--card);
+      color: var(--fg);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .chk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .charts-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+    }
+
+    .chart-card {
+      padding: 18px 20px;
+    }
+
+    .chart-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chart-title {
+      margin: 0 0 2px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .chart-subtitle {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted-fg);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 310px;
+    }
+
+    .chart-wrap.tall {
+      height: 370px;
+    }
+
+    .callout {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--muted);
+      font-size: 13px;
+      color: var(--muted-fg);
+    }
+
+    .callout strong { color: var(--fg); }
+    .callout.warn {
+      background: var(--warn-soft);
+      border-color: color-mix(in srgb, var(--warn) 35%, transparent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+    tr:last-child td { border-bottom: 0; }
+    thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-fg);
+      background: var(--muted);
+    }
+
+    .pos { color: var(--good); font-weight: 600; }
+    .neg { color: var(--bad); font-weight: 600; }
+
+    .forecast-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .slider-group input[type="range"] {
+      width: 150px;
+      accent-color: var(--accent);
+    }
+
+    .crossover-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cross-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .cross-pair {
+      font-size: 13.5px;
+      font-weight: 650;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cross-time {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 3px;
+    }
+
+    .cross-detail {
+      font-size: 12.5px;
+      color: var(--muted-fg);
+    }
+
+    .tag-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .horizon-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted-fg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    @media (max-width: 640px) {
+      .charts-2col { grid-template-columns: 1fr; }
+      .topbar { padding: 10px 16px; }
+      .container { padding: 20px 16px 56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>NuGet Mocking Trends &middot; 6-Month Relative Growth</span>
+    </div>
+    <div class="topbar-right">
+      <div class="pills" id="pkgPills"></div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">NuGet Trends Snapshot &middot; Jun&ndash;Dec 2026</div>
+      <h1>Relative Growth Speed: Moq vs. NSubstitute vs. FakeItEasy vs. TUnit.Mocks</h1>
+      <p class="lead">
+        Comparing <strong>monthly growth and degrowth percentages</strong> over the last 6 months (weekly data from
+        <a href="https://www.nugettrends.com/packages?ids=Moq&ids=TUnit.Mocks&ids=FakeItEasy&ids=NSubstitute&months=6" target="_blank" rel="noopener">nugettrends.com</a>
+        through <code>2026-12-14</code>) to isolate how fast each library is accelerating regardless of total download base, followed by 6 / 12 / 24-month trend projections and overtake timelines.
+      </p>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- SECTION 1: MONTHLY DELTA CHANGE % -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>1. Monthly Delta Change % (Growth / Degrowth)</h2>
+          <p class="section-desc">
+            Two complementary scale-independent views: <strong>Monthly Velocity Change %</strong> (month-over-month acceleration/deceleration in weekly download rate — shows growth and degrowth) and <strong>Cumulative Base Growth %</strong> (% added to lifetime downloads each month).
+          </p>
+        </div>
+        <div class="controls">
+          <div class="seg" id="velModeSeg">
+            <button type="button" data-mode="normalized" class="active">Per-Week Rate MoM %</button>
+            <button type="button" data-mode="raw">Raw Monthly Delta MoM %</button>
+          </div>
+          <label class="chk-pill">
+            <input type="checkbox" id="includeDecChk">
+            <span>Include Dec MTD (2 wks, partial)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="charts-2col">
+        <div class="card chart-card">
+          <div class="chart-title-row">
+            <div>
+              <h3 class="chart-title">Monthly Download Velocity Change % (Growth / Degrowth)</h3>
+              <p class="chart-subtitle" id="velChartSub">MoM % change in average weekly new downloads (normalizes 4-wk vs 5-wk months)</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="velDeltaChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-title-row">
+            <div>
+              <h3 class="chart-title">Monthly Cumulative Base Growth %</h3>
+              <p class="chart-subtitle">New downloads added in month &divide; starting total (normalized to 30.44 days/mo)</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="cumGrowthChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card chart-card" style="margin-top: 16px;">
+        <div class="chart-title-row">
+          <div>
+            <h3 class="chart-title">Normalized Cumulative Growth Index (2026-06-15 = 100)</h3>
+            <p class="chart-subtitle">Every package indexed to 100 on June 15, 2026 &mdash; strips out total download scale completely</p>
+          </div>
+          <div class="seg" id="indexScaleSeg">
+            <button type="button" data-scale="linear" class="active">Linear</button>
+            <button type="button" data-scale="logarithmic">Log</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="indexChart"></canvas>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <div>&#9888;&#65039;</div>
+        <div>
+          <strong>Data notes from NuGet Trends API:</strong>
+          (1) <code>2026-10-05</code> and <code>2026-10-12</code> show an ingestion freeze across all four packages followed by a catch-up backfill on <code>2026-10-19</code> &amp; <code>2026-10-26</code>. Both the freeze and backfill land inside October, keeping October&rsquo;s total mostly intact (with a small ~2M late-September spillover into October).
+          (2) <code>2026-12</code> only contains 2 weekly points so far (<code>12-07</code> partial stall + <code>12-14</code>), so December MTD is excluded by default to avoid a false ~&minus;35% degrowth artifact.
+          (3) <code>months=9</code> was queried so May 2026 provides the baseline for June&rsquo;s monthly delta.
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="monthlyTable"></table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 6/12/24 MONTH FORECAST & CROSSOVERS -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>2. 6 / 12 / 24-Month Forecast &amp; When Anyone Will Surpass the Others</h2>
+          <p class="section-desc">
+            Log-linear exponential trend fitted to the last 6 months (<code>Jun&ndash;Dec 2026</code>), projected 6, 12, and 24 months forward from <strong>Dec 2026</strong>. Switch between <em>Weekly Download Velocity</em> (adoption run-rate) and <em>Cumulative Total Downloads</em>, or apply S-curve damping to model hyper-growth cooling.
+          </p>
+        </div>
+      </div>
+
+      <div class="forecast-bar">
+        <div class="controls">
+          <div class="seg" id="forecastMetricSeg">
+            <button type="button" data-metric="velocity" class="active">Weekly Velocity (Run-Rate)</button>
+            <button type="button" data-metric="cumulative">Cumulative Total Downloads</button>
+          </div>
+          <div class="seg" id="forecastWindowSeg">
+            <button type="button" data-win="6m" class="active">6-Mo Trend (Jun&ndash;Dec)</button>
+            <button type="button" data-win="3m">3-Mo Recent (Sep&ndash;Dec)</button>
+          </div>
+          <div class="seg" id="forecastScaleSeg">
+            <button type="button" data-scale="logarithmic" class="active">Log Scale</button>
+            <button type="button" data-scale="linear">Linear Scale</button>
+          </div>
+        </div>
+        <div class="slider-group">
+          <label for="dampingSlider"><strong>Hyper-growth decay:</strong></label>
+          <input type="range" id="dampingSlider" min="0" max="10" step="0.5" value="0">
+          <span id="dampingLabel" style="min-width: 110px; font-variant-numeric: tabular-nums;">0.0%/mo (pure trend)</span>
+        </div>
+      </div>
+
+      <div class="crossover-grid" id="crossoverGrid"></div>
+
+      <div class="card chart-card">
+        <div class="chart-title-row">
+          <div>
+            <h3 class="chart-title" id="forecastChartTitle">Projected Weekly Download Velocity (Jun 2026 &rarr; Dec 2028)</h3>
+            <p class="chart-subtitle" id="forecastChartSub">Solid: observed monthly run-rate &middot; Dashed: 6 / 12 / 24-month projection</p>
+          </div>
+        </div>
+        <div class="chart-wrap tall">
+          <canvas id="forecastChart"></canvas>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="forecastTable"></table>
+      </div>
+
+      <div class="callout" id="forecastNote"></div>
+    </section>
+
+    <footer>
+      <span>Source: NuGet Trends API (<code>/api/package/history/{id}?months=9</code>), captured 2026-12-19 (latest week <code>2026-12-14</code>).</span>
+      <span>Metrics: MoM weekly-normalized velocity change %, cumulative base % growth, OLS log-linear regression.</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const RAW_DATA = {
+        "Moq": [["2026-04-27",1083308121],["2026-05-04",1088860780],["2026-05-11",1097160175],["2026-05-18",1104672915],["2026-05-25",1111814724],["2026-06-01",1118977563],["2026-06-08",1126424393],["2026-06-15",1133998593],["2026-06-22",1141161858],["2026-06-29",1148743837],["2026-07-06",1155923487],["2026-07-13",1163185178],["2026-07-20",1170463158],["2026-07-27",1178375527],["2026-08-03",1185674423],["2026-08-10",1192894694],["2026-08-17",1201461622],["2026-08-24",1209500567],["2026-08-31",1216893667],["2026-09-07",1225740600],["2026-09-14",1234136303],["2026-09-21",1242636708],["2026-09-28",1248714436],["2026-10-05",1249123849],["2026-10-12",1249123849],["2026-10-19",1263685902],["2026-10-26",1289898791],["2026-11-02",1299485399],["2026-11-09",1308096919],["2026-11-16",1318416343],["2026-11-23",1330772230],["2026-11-30",1339141153],["2026-12-07",1340330879],["2026-12-14",1352164674]],
+        "NSubstitute": [["2026-04-27",251691209],["2026-05-04",253540853],["2026-05-11",256357260],["2026-05-18",258946783],["2026-05-25",261527239],["2026-06-01",264048644],["2026-06-08",266597269],["2026-06-15",269273732],["2026-06-22",271830966],["2026-06-29",274555776],["2026-07-06",277281012],["2026-07-13",279946533],["2026-07-20",282445636],["2026-07-27",285113541],["2026-08-03",287604255],["2026-08-10",290127006],["2026-08-17",293208880],["2026-08-24",296182152],["2026-08-31",299004231],["2026-09-07",302520894],["2026-09-14",306013069],["2026-09-21",309607138],["2026-09-28",312324753],["2026-10-05",312496183],["2026-10-12",312496183],["2026-10-19",318648470],["2026-10-26",329674727],["2026-11-02",333576539],["2026-11-09",336986310],["2026-11-16",341216045],["2026-11-23",346345061],["2026-11-30",349863704],["2026-12-07",350361915],["2026-12-14",355270717]],
+        "FakeItEasy": [["2026-04-27",71847748],["2026-05-04",72177781],["2026-05-11",72667284],["2026-05-18",73107641],["2026-05-25",73530934],["2026-06-01",73950510],["2026-06-08",74381751],["2026-06-15",74829071],["2026-06-22",75257169],["2026-06-29",75724215],["2026-07-06",76158765],["2026-07-13",76582423],["2026-07-20",76996121],["2026-07-27",77462492],["2026-08-03",77898492],["2026-08-10",78331579],["2026-08-17",78841536],["2026-08-24",79327578],["2026-08-31",79775288],["2026-09-07",80300896],["2026-09-14",80809474],["2026-09-21",81336539],["2026-09-28",81705617],["2026-10-05",81730157],["2026-10-12",81730157],["2026-10-19",82557429],["2026-10-26",84060177],["2026-11-02",84620782],["2026-11-09",85098347],["2026-11-16",85694931],["2026-11-23",86398938],["2026-11-30",86888469],["2026-12-07",86958957],["2026-12-14",87625218]],
+        "TUnit.Mocks": [["2026-04-27",21415],["2026-05-04",24778],["2026-05-11",29685],["2026-05-18",34012],["2026-05-25",37501],["2026-06-01",41036],["2026-06-08",44980],["2026-06-15",49730],["2026-06-22",54728],["2026-06-29",59210],["2026-07-06",63447],["2026-07-13",68580],["2026-07-20",74583],["2026-07-27",82201],["2026-08-03",89516],["2026-08-10",97026],["2026-08-17",105920],["2026-08-24",114302],["2026-08-31",122327],["2026-09-07",133157],["2026-09-14",144402],["2026-09-21",158124],["2026-09-28",170423],["2026-10-05",171395],["2026-10-12",171395],["2026-10-19",197675],["2026-10-26",246317],["2026-11-02",273320],["2026-11-09",294940],["2026-11-16",326280],["2026-11-23",366048],["2026-11-30",391596],["2026-12-07",394780],["2026-12-14",425330]]
+      };
+
+      const PACKAGES = [
+        { id: "TUnit.Mocks", light: "#7c3aed", dark: "#a78bfa", softVar: "--accent-soft" },
+        { id: "NSubstitute", light: "#0d9488", dark: "#2dd4bf", softVar: "--teal-soft" },
+        { id: "Moq",         light: "#2563eb", dark: "#60a5fa", softVar: "--blue-soft" },
+        { id: "FakeItEasy",  light: "#d97706", dark: "#fbbf24", softVar: "--amber-soft" }
+      ];
+
+      const WEEKS_PER_MONTH = 4.348214; // 365.25 / 12 / 7
+      const ALL_MONTHS = ["2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"];
+      const MONTH_LABELS = {
+        "2026-05": "May '26", "2026-06": "Jun '26", "2026-07": "Jul '26", "2026-08": "Aug '26",
+        "2026-09": "Sep '26", "2026-10": "Oct '26", "2026-11": "Nov '26", "2026-12": "Dec '26*"
+      };
+
+      const state = {
+        visible: new Set(PACKAGES.map(p => p.id)),
+        velMode: "normalized", // "normalized" | "raw"
+        includeDec: false,
+        indexScale: "linear", // "linear" | "logarithmic"
+        forecastMetric: "velocity", // "velocity" | "cumulative"
+        forecastWin: "6m", // "6m" | "3m"
+        forecastScale: "logarithmic", // "logarithmic" | "linear"
+        damping: 0
+      };
+
+      const charts = {};
+
+      function isDark() {
+        return document.documentElement.classList.contains("dark");
+      }
+
+      function pkgColor(pkg) {
+        return isDark() ? pkg.dark : pkg.light;
+      }
+
+      function cssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      function fmtCompact(n) {
+        if (!Number.isFinite(n)) return "—";
+        const abs = Math.abs(n);
+        if (abs >= 1e12) return (n / 1e12).toFixed(2) + "T";
+        if (abs >= 1e9)  return (n / 1e9).toFixed(2) + "B";
+        if (abs >= 1e6)  return (n / 1e6).toFixed(2) + "M";
+        if (abs >= 1e3)  return (n / 1e3).toFixed(1) + "K";
+        return Math.round(n).toLocaleString("en-US");
+      }
+
+      function fmtPct(v, digits = 2) {
+        if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+        return (v >= 0 ? "+" : "") + v.toFixed(digits) + "%";
+      }
+
+      function addMonthsLabel(ymOffset) {
+        // 0 = Dec 2026
+        const totalM = 2026 * 12 + 11 + Math.round(ymOffset);
+        const y = Math.floor(totalM / 12);
+        const m = totalM % 12;
+        const names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        return names[m] + " " + y;
+      }
+
+      function olsExpSlope(xs, ys) {
+        const n = xs.length;
+        const mx = xs.reduce((a, b) => a + b, 0) / n;
+        const my = ys.reduce((a, b) => a + b, 0) / n;
+        let num = 0, den = 0;
+        for (let i = 0; i < n; i++) {
+          num += (xs[i] - mx) * (ys[i] - my);
+          den += (xs[i] - mx) * (xs[i] - mx);
+        }
+        return num / den;
+      }
+
+      // Build monthly aggregates for every package
+      const MONTHLY = {};
+      const REGRESSION = {};
+
+      for (const pkg of PACKAGES) {
+        const pts = RAW_DATA[pkg.id];
+        const byMonth = {};
+        for (const [dt, cnt] of pts) {
+          const ym = dt.slice(0, 7);
+          if (!byMonth[ym]) byMonth[ym] = [];
+          byMonth[ym].push({ date: dt, count: cnt });
+        }
+
+        // 2026-04-27 acts as baseline for May
+        const aprEnd = byMonth["2026-04"][byMonth["2026-04"].length - 1].count;
+        const rows = [];
+        let prevEnd = aprEnd;
+        let prevNew = null;
+        let prevWk = null;
+
+        for (const ym of ALL_MONTHS) {
+          const wks = byMonth[ym];
+          const endCum = wks[wks.length - 1].count;
+          const newDls = endCum - prevEnd;
+          const nWks = wks.length;
+          const wkAvg = newDls / nWks;
+          const cumRawPct = (newDls / prevEnd) * 100;
+          const cumNormPct = (Math.pow(endCum / prevEnd, WEEKS_PER_MONTH / nWks) - 1) * 100;
+          const velRawMoM = prevNew !== null ? ((newDls - prevNew) / prevNew) * 100 : null;
+          const velNormMoM = prevWk !== null ? ((wkAvg - prevWk) / prevWk) * 100 : null;
+
+          rows.push({
+            ym,
+            label: MONTH_LABELS[ym],
+            weeks: nWks,
+            partial: ym === "2026-12",
+            startCum: prevEnd,
+            endCum,
+            newDls,
+            wkAvg,
+            cumRawPct,
+            cumNormPct,
+            velRawMoM,
+            velNormMoM
+          });
+
+          prevEnd = endCum;
+          prevNew = newDls;
+          prevWk = wkAvg;
+        }
+        MONTHLY[pkg.id] = rows;
+
+        // Compute log-linear regression rates for 6m (Jun 15..Dec 14) and 3m (Sep 14..Dec 14)
+        const jun15Idx = pts.findIndex(p => p[0] === "2026-06-15");
+        const pts6m = pts.slice(jun15Idx); // 27 weeks
+        const pts3m = pts.slice(-14); // 14 weeks (Sep 14..Dec 14)
+
+        const cumRate6m = Math.exp(olsExpSlope(pts6m.map((_, i) => i), pts6m.map(p => Math.log(p[1]))) * WEEKS_PER_MONTH) - 1;
+        const cumRate3m = Math.exp(olsExpSlope(pts3m.map((_, i) => i), pts3m.map(p => Math.log(p[1]))) * WEEKS_PER_MONTH) - 1;
+
+        // Velocity regression on monthly wkAvg: 6m = Jun..Nov (rows 1..6), 3m = Aug..Nov (rows 3..6)
+        const vRows6m = rows.slice(1, 7);
+        const vRows3m = rows.slice(3, 7);
+        const velRate6m = Math.exp(olsExpSlope(vRows6m.map((_, i) => i), vRows6m.map(r => Math.log(r.wkAvg)))) - 1;
+        const velRate3m = Math.exp(olsExpSlope(vRows3m.map((_, i) => i), vRows3m.map(r => Math.log(r.wkAvg)))) - 1;
+
+        const novWk = rows[6].wkAvg;
+        const dec14Cum = pts[pts.length - 1][1];
+        const jun15Cum = pts[jun15Idx][1];
+
+        REGRESSION[pkg.id] = {
+          jun15Cum,
+          dec14Cum,
+          mult6m: dec14Cum / jun15Cum,
+          pct6m: (dec14Cum / jun15Cum - 1) * 100,
+          novWk,
+          decVelBase6m: novWk * (1 + velRate6m),
+          decVelBase3m: novWk * (1 + velRate3m),
+          cumRate6m,
+          cumRate3m,
+          velRate6m,
+          velRate3m
+        };
+      }
+
+      // Render top package filter pills
+      function renderPills() {
+        const host = document.getElementById("pkgPills");
+        host.innerHTML = "";
+        for (const pkg of PACKAGES) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill" + (state.visible.has(pkg.id) ? "" : " off");
+          btn.innerHTML = `<span class="swatch" style="background:${pkgColor(pkg)}"></span><span>${pkg.id}</span>`;
+          btn.addEventListener("click", () => {
+            if (state.visible.has(pkg.id) && state.visible.size === 1) return;
+            if (state.visible.has(pkg.id)) state.visible.delete(pkg.id);
+            else state.visible.add(pkg.id);
+            renderAll();
+          });
+          host.appendChild(btn);
+        }
+      }
+
+      // Render KPI Cards
+      function renderKPIs() {
+        const host = document.getElementById("kpiGrid");
+        host.innerHTML = "";
+        for (const pkg of PACKAGES) {
+          const reg = REGRESSION[pkg.id];
+          const color = pkgColor(pkg);
+          const card = document.createElement("div");
+          card.className = "card kpi-card";
+          card.style.opacity = state.visible.has(pkg.id) ? "1" : "0.45";
+          card.innerHTML = `
+            <div class="kpi-accent" style="background:${color}"></div>
+            <div class="kpi-head">
+              <div class="kpi-name"><span class="swatch" style="width:10px;height:10px;border-radius:50%;background:${color};display:inline-block"></span>${pkg.id}</div>
+              <span class="kpi-badge" style="color:${color};background:var(${pkg.softVar})">${reg.mult6m.toFixed(2)}&times; in 6mo</span>
+            </div>
+            <div class="kpi-big">${reg.dec14Cum.toLocaleString("en-US")}</div>
+            <div class="kpi-sub">Total downloads on 2026-12-14 (up from ${fmtCompact(reg.jun15Cum)} on Jun 15)</div>
+            <dl class="kpi-stats">
+              <dt>6-mo cumulative growth</dt><dd class="pos">${fmtPct(reg.pct6m)}</dd>
+              <dt>Cum. trend rate (6m OLS)</dt><dd>${fmtPct(reg.cumRate6m * 100)}/mo</dd>
+              <dt>Nov weekly velocity</dt><dd>${fmtCompact(reg.novWk)}/wk</dd>
+              <dt>Velocity trend (6m OLS)</dt><dd class="pos">${fmtPct(reg.velRate6m * 100)}/mo</dd>
+            </dl>
+          `;
+          host.appendChild(card);
+        }
+      }
+
+      // Render Section 1 charts & table
+      function renderGrowthSection() {
+        const endSlice = state.includeDec ? 8 : 7; // rows 1..6 = Jun..Nov, 7 = Dec
+        const displayRows = MONTHLY["Moq"].slice(1, endSlice);
+        const labels = displayRows.map(r => r.label);
+        const fg = cssVar("--fg");
+        const mutedFg = cssVar("--muted-fg");
+        const grid = cssVar("--grid");
+
+        document.getElementById("velChartSub").textContent =
+          state.velMode === "normalized"
+            ? "MoM % change in average weekly new downloads (normalizes 4-wk vs 5-wk months)"
+            : "MoM % change in raw calendar-month new downloads (affected by 4-wk vs 5-wk months)";
+
+        // 1A: Monthly Velocity Change %
+        const velDatasets = PACKAGES.filter(p => state.visible.has(p.id)).map(pkg => {
+          const rows = MONTHLY[pkg.id].slice(1, endSlice);
+          return {
+            label: pkg.id,
+            data: rows.map(r => +(state.velMode === "normalized" ? r.velNormMoM : r.velRawMoM).toFixed(2)),
+            borderColor: pkgColor(pkg),
+            backgroundColor: pkgColor(pkg) + "28",
+            borderWidth: pkg.id === "TUnit.Mocks" ? 3 : 2.2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            tension: 0.22
+          };
+        });
+
+        if (charts.velDelta) charts.velDelta.destroy();
+        charts.velDelta = new Chart(document.getElementById("velDeltaChart"), {
+          type: "line",
+          data: { labels, datasets: velDatasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { labels: { color: fg, boxWidth: 12, usePointStyle: true } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y >= 0 ? "+" : ""}${ctx.parsed.y.toFixed(2)}%`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { color: mutedFg }, grid: { color: grid } },
+              y: {
+                ticks: { color: mutedFg, callback: v => (v >= 0 ? "+" : "") + v + "%" },
+                grid: {
+                  color: ctx => ctx.tick.value === 0 ? mutedFg : grid,
+                  lineWidth: ctx => ctx.tick.value === 0 ? 1.5 : 1
+                }
+              }
+            }
+          }
+        });
+
+        // 1B: Cumulative Base Growth %
+        const cumDatasets = PACKAGES.filter(p => state.visible.has(p.id)).map(pkg => {
+          const rows = MONTHLY[pkg.id].slice(1, endSlice);
+          return {
+            label: pkg.id,
+            data: rows.map(r => +r.cumNormPct.toFixed(2)),
+            borderColor: pkgColor(pkg),
+            backgroundColor: pkgColor(pkg) + "28",
+            borderWidth: pkg.id === "TUnit.Mocks" ? 3 : 2.2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            tension: 0.22
+          };
+        });
+
+        if (charts.cumGrowth) charts.cumGrowth.destroy();
+        charts.cumGrowth = new Chart(document.getElementById("cumGrowthChart"), {
+          type: "line",
+          data: { labels, datasets: cumDatasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { labels: { color: fg, boxWidth: 12, usePointStyle: true } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: +${ctx.parsed.y.toFixed(2)}%/mo`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { color: mutedFg }, grid: { color: grid } },
+              y: {
+                ticks: { color: mutedFg, callback: v => "+" + v + "%" },
+                grid: { color: grid }
+              }
+            }
+          }
+        });
+
+        // 1C: Normalized Weekly Index (2026-06-15 = 100)
+        const basePts = RAW_DATA["Moq"];
+        const jun15Idx = basePts.findIndex(p => p[0] === "2026-06-15");
+        const idxLabels = basePts.slice(jun15Idx).map(p => p[0].slice(5));
+        const idxDatasets = PACKAGES.filter(p => state.visible.has(p.id)).map(pkg => {
+          const pts = RAW_DATA[pkg.id].slice(jun15Idx);
+          const base = pts[0][1];
+          return {
+            label: pkg.id,
+            data: pts.map(p => +(p[1] / base * 100).toFixed(2)),
+            borderColor: pkgColor(pkg),
+            backgroundColor: pkgColor(pkg),
+            borderWidth: pkg.id === "TUnit.Mocks" ? 3 : 2,
+            pointRadius: 2,
+            pointHoverRadius: 5,
+            tension: 0.15
+          };
+        });
+
+        if (charts.index) charts.index.destroy();
+        charts.index = new Chart(document.getElementById("indexChart"), {
+          type: "line",
+          data: { labels: idxLabels, datasets: idxDatasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { labels: { color: fg, boxWidth: 12, usePointStyle: true } },
+              tooltip: {
+                callbacks: {
+                  label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} (${(ctx.parsed.y / 100).toFixed(2)}×)`
+                }
+              }
+            },
+            scales: {
+              x: { ticks: { color: mutedFg, maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }, grid: { color: grid } },
+              y: {
+                type: state.indexScale,
+                ticks: { color: mutedFg, callback: v => v.toLocaleString("en-US") },
+                grid: { color: grid }
+              }
+            }
+          }
+        });
+
+        // Monthly table
+        const tbl = document.getElementById("monthlyTable");
+        const visPkgs = PACKAGES.filter(p => state.visible.has(p.id));
+        const tblRows = MONTHLY["Moq"].slice(0, endSlice); // include May baseline
+        let html = `<thead><tr>
+          <th>Month</th><th>Wks</th>`;
+        for (const p of visPkgs) {
+          html += `<th>${p.id} New / Wk</th><th>${p.id} Vel MoM %</th><th>${p.id} Cum %/mo</th>`;
+        }
+        html += `</tr></thead><tbody>`;
+
+        for (let rIdx = 0; rIdx < tblRows.length; rIdx++) {
+          const mInfo = tblRows[rIdx];
+          html += `<tr><td><strong>${mInfo.label}</strong>${mInfo.ym === "2026-05" ? " <span style='color:var(--muted-fg);font-weight:400'>(base)</span>" : ""}${mInfo.partial ? " <span style='color:var(--warn);font-weight:500'>(partial)</span>" : ""}</td><td>${mInfo.weeks}</td>`;
+          for (const p of visPkgs) {
+            const row = MONTHLY[p.id][rIdx];
+            const velVal = state.velMode === "normalized" ? row.velNormMoM : row.velRawMoM;
+            const velCls = velVal === null ? "" : (velVal >= 0 ? "pos" : "neg");
+            html += `<td>${Math.round(row.wkAvg).toLocaleString("en-US")}</td>
+                     <td class="${velCls}">${fmtPct(velVal)}</td>
+                     <td class="pos">${fmtPct(row.cumNormPct)}</td>`;
+          }
+          html += `</tr>`;
+        }
+        html += `</tbody>`;
+        tbl.innerHTML = html;
+      }
+
+      // Projection simulation helper
+      // Returns monthly series for m = 0..maxM where m=0 is Dec 2026 baseline
+      function simulateSeries(pkgId, metric, win, dampingPct, maxMonths = 120) {
+        const reg = REGRESSION[pkgId];
+        const v0 = metric === "velocity"
+          ? (win === "6m" ? reg.decVelBase6m : reg.decVelBase3m)
+          : reg.dec14Cum;
+        const r0 = metric === "velocity"
+          ? (win === "6m" ? reg.velRate6m : reg.velRate3m)
+          : (win === "6m" ? reg.cumRate6m : reg.cumRate3m);
+        const matureFloor = metric === "velocity" ? 0.05 : 0.03;
+        const d = dampingPct / 100;
+
+        const vals = [v0];
+        let cur = v0;
+        for (let m = 1; m <= maxMonths; m++) {
+          let rm = r0;
+          if (d > 0 && r0 > matureFloor) {
+            rm = matureFloor + (r0 - matureFloor) * Math.pow(1 - d, m);
+          }
+          cur = cur * (1 + rm);
+          vals.push(cur);
+        }
+        return { v0, r0, vals };
+      }
+
+      function findCrossover(seriesA, seriesB) {
+        // Check if A < B at m=0 and A > B later (or vice versa)
+        const a0 = seriesA.vals[0], b0 = seriesB.vals[0];
+        if (a0 === b0) return null;
+        const aStartsLower = a0 < b0;
+        for (let m = 1; m < seriesA.vals.length; m++) {
+          const prevDiff = seriesA.vals[m - 1] - seriesB.vals[m - 1];
+          const currDiff = seriesA.vals[m] - seriesB.vals[m];
+          if ((aStartsLower && currDiff >= 0) || (!aStartsLower && currDiff <= 0)) {
+            // Exact analytical if damping == 0, else log-linear interpolation within month
+            let frac;
+            if (state.damping === 0) {
+              const ra = seriesA.r0, rb = seriesB.r0;
+              const exactM = Math.log(b0 / a0) / Math.log((1 + ra) / (1 + rb));
+              const val = a0 * Math.pow(1 + ra, exactM);
+              return { winner: aStartsLower ? seriesA.id : seriesB.id, loser: aStartsLower ? seriesB.id : seriesA.id, months: exactM, value: val };
+            } else {
+              const lPrev = Math.log(seriesA.vals[m - 1] / seriesB.vals[m - 1]);
+              const lCurr = Math.log(seriesA.vals[m] / seriesB.vals[m]);
+              frac = Math.abs(lPrev) / (Math.abs(lPrev) + Math.abs(lCurr));
+              const exactM = (m - 1) + frac;
+              const val = seriesA.vals[m - 1] * Math.pow(seriesA.vals[m] / seriesA.vals[m - 1], frac);
+              return { winner: aStartsLower ? seriesA.id : seriesB.id, loser: aStartsLower ? seriesB.id : seriesA.id, months: exactM, value: val };
+            }
+          }
+        }
+        return null;
+      }
+
+      function renderForecastSection() {
+        const { forecastMetric: metric, forecastWin: win, forecastScale: scale, damping } = state;
+        const unitSuffix = metric === "velocity" ? "/wk" : " total";
+
+        document.getElementById("dampingLabel").textContent =
+          damping === 0 ? "0.0%/mo (pure trend)" : `-${damping.toFixed(1)}%/mo decay`;
+
+        document.getElementById("forecastChartTitle").textContent =
+          (metric === "velocity" ? "Projected Weekly Download Velocity" : "Projected Cumulative Total Downloads") +
+          " (Jun 2026 \u2192 Dec 2028)";
+
+        document.getElementById("forecastChartSub").textContent =
+          `Basis: ${win === "6m" ? "6-month" : "3-month"} log-linear trend` +
+          (damping > 0 ? ` with ${damping.toFixed(1)}%/mo hyper-growth decay toward mature baseline` : " (constant monthly % rate if trends continue)");
+
+        const sim = {};
+        for (const pkg of PACKAGES) {
+          sim[pkg.id] = { id: pkg.id, ...simulateSeries(pkg.id, metric, win, damping, 120) };
+        }
+
+        // Compute all crossovers (within 10 years)
+        const crossovers = [];
+        for (let i = 0; i < PACKAGES.length; i++) {
+          for (let j = i + 1; j < PACKAGES.length; j++) {
+            const a = PACKAGES[i].id, b = PACKAGES[j].id;
+            const c = findCrossover(sim[a], sim[b]);
+            if (c) crossovers.push(c);
+          }
+        }
+        crossovers.sort((x, y) => x.months - y.months);
+
+        const crossHost = document.getElementById("crossoverGrid");
+        if (crossovers.length === 0) {
+          crossHost.innerHTML = `<div class="cross-card" style="grid-column:1/-1"><div class="cross-pair">No crossovers within 10 years</div><div class="cross-detail">Under the current damping setting (${damping.toFixed(1)}%/mo), growth rates converge before any library overtakes another within 120 months.</div></div>`;
+        } else {
+          crossHost.innerHTML = crossovers.map(c => {
+            const wPkg = PACKAGES.find(p => p.id === c.winner);
+            const lPkg = PACKAGES.find(p => p.id === c.loser);
+            const within24 = c.months <= 24;
+            const badge = c.months <= 6
+              ? `<span class="horizon-pill" style="background:var(--good-soft);color:var(--good)">&le; 6 mo</span>`
+              : c.months <= 12
+                ? `<span class="horizon-pill" style="background:var(--accent-soft);color:var(--accent)">6&ndash;12 mo</span>`
+                : c.months <= 24
+                  ? `<span class="horizon-pill" style="background:var(--warn-soft);color:var(--warn)">12&ndash;24 mo</span>`
+                  : `<span class="horizon-pill" style="background:var(--muted);color:var(--muted-fg)">&gt; 24 mo</span>`;
+            return `
+              <div class="cross-card" style="${within24 ? `border-color:color-mix(in srgb, ${pkgColor(wPkg)} 45%, var(--border))` : ""}">
+                <div class="cross-pair">
+                  <span class="tag-dot" style="background:${pkgColor(wPkg)}"></span>
+                  <span>${c.winner}</span>
+                  <span style="color:var(--muted-fg)">surpasses</span>
+                  <span class="tag-dot" style="background:${pkgColor(lPkg)}"></span>
+                  <span>${c.loser}</span>
+                  ${badge}
+                </div>
+                <div class="cross-time">${c.months.toFixed(1)} mo <span style="font-size:14px;font-weight:500;color:var(--muted-fg)">(~${addMonthsLabel(c.months)})</span></div>
+                <div class="cross-detail">Crossover at ~<strong>${fmtCompact(c.value)}${unitSuffix}</strong> (${(c.months / 12).toFixed(2)} yrs from Dec 2026)</div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        // Chart: 6 months historical (Jun..Nov + Dec) + 24 months forecast (Jan 2027..Dec 2028)
+        // Historical month labels: Jun..Nov (6 points) + Dec 2026 (m=0) + m=1..24
+        const histMonths = ["2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"];
+        const histLabels = histMonths.map(m => MONTH_LABELS[m]);
+        const projLabels = Array.from({ length: 25 }, (_, m) => addMonthsLabel(m)); // Dec 2026 .. Dec 2028
+        const fullLabels = histLabels.concat(projLabels); // 6 + 25 = 31 points; m=0 is index 6 (Dec 2026)
+
+        const fg = cssVar("--fg");
+        const mutedFg = cssVar("--muted-fg");
+        const grid = cssVar("--grid");
+
+        const datasets = [];
+        for (const pkg of PACKAGES.filter(p => state.visible.has(p.id))) {
+          const color = pkgColor(pkg);
+          const rows = MONTHLY[pkg.id]; // 0=May, 1=Jun..6=Nov, 7=Dec
+          const histVals = [];
+          for (let idx = 1; idx <= 6; idx++) {
+            histVals.push(metric === "velocity" ? Math.round(rows[idx].wkAvg) : rows[idx].endCum);
+          }
+          // Connect seamlessly into Dec 2026 (sim[pkg.id].vals[0])
+          const decObservedOrBase = metric === "velocity" ? sim[pkg.id].vals[0] : REGRESSION[pkg.id].dec14Cum;
+
+          const observedSeries = histVals.concat([Math.round(decObservedOrBase)]).concat(Array(24).fill(null));
+          const projSeries = Array(6).fill(null).concat(sim[pkg.id].vals.slice(0, 25).map(v => Math.round(v)));
+
+          datasets.push({
+            label: pkg.id,
+            data: observedSeries,
+            borderColor: color,
+            backgroundColor: color,
+            borderWidth: 2.5,
+            pointRadius: 2.5,
+            tension: 0.15
+          });
+          datasets.push({
+            label: pkg.id + " (proj)",
+            data: projSeries,
+            borderColor: color,
+            backgroundColor: color,
+            borderWidth: 2.2,
+            borderDash: [6, 4],
+            pointRadius: ctx => [0, 6, 12, 24].includes(ctx.dataIndex - 6) ? 4.5 : 0,
+            pointHoverRadius: 5,
+            tension: 0.15
+          });
+        }
+
+        if (charts.forecast) charts.forecast.destroy();
+        charts.forecast = new Chart(document.getElementById("forecastChart"), {
+          type: "line",
+          data: { labels: fullLabels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: {
+                labels: {
+                  color: fg,
+                  boxWidth: 14,
+                  filter: item => !item.text.endsWith("(proj)")
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  title: items => {
+                    const idx = items[0].dataIndex;
+                    const offset = idx - 6;
+                    if (offset === 0) return `${items[0].label} (Baseline)`;
+                    if (offset > 0) return `${items[0].label} (+${offset} mo)`;
+                    return `${items[0].label} (Observed)`;
+                  },
+                  label: ctx => {
+                    if (ctx.parsed.y === null) return null;
+                    const name = ctx.dataset.label.replace(" (proj)", "");
+                    const tag = ctx.dataset.label.endsWith("(proj)") && ctx.dataIndex > 6 ? " proj" : "";
+                    return `${name}${tag}: ${fmtCompact(ctx.parsed.y)}${unitSuffix}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                ticks: { color: mutedFg, maxRotation: 0, autoSkip: true, maxTicksLimit: 11 },
+                grid: {
+                  color: ctx => [6, 12, 18, 30].includes(ctx.index) ? mutedFg + "55" : grid
+                }
+              },
+              y: {
+                type: scale,
+                ticks: { color: mutedFg, callback: v => fmtCompact(v) },
+                grid: { color: grid }
+              }
+            }
+          }
+        });
+
+        // Forecast Table at 0, +6, +12, +24 months
+        const horizons = [0, 6, 12, 24];
+        const fTbl = document.getElementById("forecastTable");
+        const visPkgs = PACKAGES.filter(p => state.visible.has(p.id));
+        const ordered = [...visPkgs].sort((a, b) => sim[b.id].vals[24] - sim[a.id].vals[24]);
+
+        let tHtml = `<thead><tr>
+          <th>Package</th>
+          <th>Trend Rate (${win})</th>
+          <th>Dec 2026 (Now)</th>
+          <th>+6 Mo (Jun 2027)</th>
+          <th>+12 Mo (Dec 2027)</th>
+          <th>+24 Mo (Dec 2028)</th>
+          <th>24-Mo Rank</th>
+        </tr></thead><tbody>`;
+
+        const rank24 = [...PACKAGES].sort((a, b) => sim[b.id].vals[24] - sim[a.id].vals[24]);
+
+        for (const pkg of ordered) {
+          const s = sim[pkg.id];
+          const rIdx = rank24.findIndex(p => p.id === pkg.id) + 1;
+          tHtml += `<tr>
+            <td><span class="tag-dot" style="background:${pkgColor(pkg)};margin-right:7px"></span><strong>${pkg.id}</strong></td>
+            <td class="pos">${fmtPct(s.r0 * 100)}/mo</td>
+            ${horizons.map(h => `<td>${fmtCompact(s.vals[h])}${unitSuffix}</td>`).join("")}
+            <td><strong>#${rIdx}</strong></td>
+          </tr>`;
+        }
+        tHtml += `</tbody>`;
+        fTbl.innerHTML = tHtml;
+
+        // Contextual interpretation note
+        document.getElementById("forecastNote").innerHTML = `
+          <div>&#128161;</div>
+          <div>
+            <strong>How to read the two lenses:</strong>
+            <strong>Weekly Velocity</strong> measures current developer adoption (downloads per week). At 6-month trends (<code>+47.0%/mo</code> vs <code>+6.6&ndash;11.7%/mo</code>), <strong>TUnit.Mocks</strong> crosses FakeItEasy&rsquo;s weekly rate first (<strong>~8.2 mo / Aug 2027</strong>) and would catch NSubstitute and Moq in <strong>~17&ndash;17.5 mo</strong> if exponential growth kept compounding unchanged.
+            <strong>Cumulative Total Downloads</strong> reflects historical inertia: Moq has a <code>1.35B</code> head start, so even at <code>+43.8%/mo</code> TUnit.Mocks wouldn&rsquo;t pass FakeItEasy in all-time total until <strong>~15.8 mo</strong> or Moq until <strong>~24.1 mo</strong> &mdash; and real-world S-curve saturation means small-base hyper-growth always moderates as adoption scales (use the <em>Hyper-growth decay</em> slider above to model that cooling).
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        renderPills();
+        renderKPIs();
+        renderGrowthSection();
+        renderForecastSection();
+      }
+
+      // Wire controls
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const dark = !isDark();
+        document.documentElement.classList.toggle("dark", dark);
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+        renderAll();
+      });
+
+      document.getElementById("velModeSeg").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-mode]");
+        if (!btn) return;
+        state.velMode = btn.dataset.mode;
+        e.currentTarget.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+        renderGrowthSection();
+      });
+
+      document.getElementById("includeDecChk").addEventListener("change", e => {
+        state.includeDec = e.target.checked;
+        renderGrowthSection();
+      });
+
+      document.getElementById("indexScaleSeg").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-scale]");
+        if (!btn) return;
+        state.indexScale = btn.dataset.scale;
+        e.currentTarget.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+        renderGrowthSection();
+      });
+
+      document.getElementById("forecastMetricSeg").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-metric]");
+        if (!btn) return;
+        state.forecastMetric = btn.dataset.metric;
+        e.currentTarget.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+        renderForecastSection();
+      });
+
+      document.getElementById("forecastWindowSeg").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-win]");
+        if (!btn) return;
+        state.forecastWin = btn.dataset.win;
+        e.currentTarget.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+        renderForecastSection();
+      });
+
+      document.getElementById("forecastScaleSeg").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-scale]");
+        if (!btn) return;
+        state.forecastScale = btn.dataset.scale;
+        e.currentTarget.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+        renderForecastSection();
+      });
+
+      document.getElementById("dampingSlider").addEventListener("input", e => {
+        state.damping = parseFloat(e.target.value);
+        renderForecastSection();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
