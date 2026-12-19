@@ -387,6 +387,54 @@
       margin-bottom: 12px;
     }
 
+    .chart-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+
+    .copy-png-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted-fg);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .copy-png-btn:hover {
+      background: var(--muted);
+      color: var(--fg);
+      border-color: var(--muted-fg);
+    }
+
+    .copy-png-btn.copied {
+      border-color: color-mix(in srgb, var(--good) 55%, var(--border));
+      background: var(--good-soft);
+      color: var(--good);
+      font-weight: 600;
+    }
+
+    .copy-png-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
     .chart-title {
       margin: 0 0 2px;
       font-size: 15px;
@@ -612,6 +660,12 @@
               <h3 class="chart-title">Monthly Download Velocity Change % (Growth / Degrowth)</h3>
               <p class="chart-subtitle" id="velChartSub">MoM % change in average weekly new downloads (normalizes 4-wk vs 5-wk months)</p>
             </div>
+            <div class="chart-actions">
+              <button type="button" class="copy-png-btn" data-chart="velDeltaChart" data-filename="nuget-velocity-delta.png" title="Copy chart as PNG">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy PNG</span>
+              </button>
+            </div>
           </div>
           <div class="chart-wrap">
             <canvas id="velDeltaChart"></canvas>
@@ -623,6 +677,12 @@
             <div>
               <h3 class="chart-title">Monthly Cumulative Base Growth %</h3>
               <p class="chart-subtitle">New downloads added in month &divide; starting total (normalized to 30.44 days/mo)</p>
+            </div>
+            <div class="chart-actions">
+              <button type="button" class="copy-png-btn" data-chart="cumGrowthChart" data-filename="nuget-cumulative-growth.png" title="Copy chart as PNG">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy PNG</span>
+              </button>
             </div>
           </div>
           <div class="chart-wrap">
@@ -637,9 +697,15 @@
             <h3 class="chart-title">Normalized Cumulative Growth Index (2026-06-15 = 100)</h3>
             <p class="chart-subtitle">Every package indexed to 100 on June 15, 2026 &mdash; strips out total download scale completely</p>
           </div>
-          <div class="seg" id="indexScaleSeg">
-            <button type="button" data-scale="linear" class="active">Linear</button>
-            <button type="button" data-scale="logarithmic">Log</button>
+          <div class="chart-actions">
+            <div class="seg" id="indexScaleSeg">
+              <button type="button" data-scale="linear" class="active">Linear</button>
+              <button type="button" data-scale="logarithmic">Log</button>
+            </div>
+            <button type="button" class="copy-png-btn" data-chart="indexChart" data-filename="nuget-growth-index.png" title="Copy chart as PNG">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy PNG</span>
+            </button>
           </div>
         </div>
         <div class="chart-wrap">
@@ -702,6 +768,12 @@
           <div>
             <h3 class="chart-title" id="forecastChartTitle">Projected Weekly Download Velocity (Jun 2026 &rarr; Dec 2028)</h3>
             <p class="chart-subtitle" id="forecastChartSub">Solid: observed monthly run-rate &middot; Dashed: 6 / 12 / 24-month projection</p>
+          </div>
+          <div class="chart-actions">
+            <button type="button" class="copy-png-btn" data-chart="forecastChart" data-filename="nuget-forecast.png" title="Copy chart as PNG">
+              <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy PNG</span>
+            </button>
           </div>
         </div>
         <div class="chart-wrap tall">
@@ -1433,6 +1505,132 @@
         state.damping = parseFloat(e.target.value);
         renderForecastSection();
       });
+
+      const COPY_ICON_SVG = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      const CHECK_ICON_SVG = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      function renderChartExportCanvas(chartId, title, subtitle) {
+        const src = document.getElementById(chartId);
+        if (!src) return null;
+
+        const rect = src.getBoundingClientRect();
+        const chartW = Math.max(Math.round(rect.width), 320);
+        const chartH = Math.max(Math.round(rect.height), 240);
+
+        const padX = 24;
+        const padTop = 22;
+        const headerH = 54;
+        const footerH = 30;
+        const padBottom = 16;
+
+        const totalW = chartW + padX * 2;
+        const totalH = padTop + headerH + chartH + footerH + padBottom;
+        const dpr = Math.max(window.devicePixelRatio || 1, 2);
+
+        const out = document.createElement("canvas");
+        out.width = Math.round(totalW * dpr);
+        out.height = Math.round(totalH * dpr);
+
+        const ctx = out.getContext("2d");
+        ctx.scale(dpr, dpr);
+
+        const bgColor = cssVar("--card") || "#14141b";
+        const borderColor = cssVar("--border") || "#272734";
+        const textColor = cssVar("--fg") || "#fafafa";
+        const mutedColor = cssVar("--muted-fg") || "#a1a1aa";
+
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, totalW, totalH);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(0.5, 0.5, totalW - 1, totalH - 1);
+
+        ctx.textBaseline = "top";
+        ctx.textAlign = "left";
+        ctx.fillStyle = textColor;
+        ctx.font = "600 16px Geist, ui-sans-serif, system-ui, -apple-system, sans-serif";
+        ctx.fillText(title, padX, padTop, chartW);
+
+        ctx.fillStyle = mutedColor;
+        ctx.font = "400 12px Geist, ui-sans-serif, system-ui, -apple-system, sans-serif";
+        ctx.fillText(subtitle, padX, padTop + 24, chartW);
+
+        ctx.drawImage(src, padX, padTop + headerH, chartW, chartH);
+
+        const footerY = padTop + headerH + chartH + 12;
+        ctx.fillStyle = mutedColor;
+        ctx.font = "500 11px Geist, ui-sans-serif, system-ui, -apple-system, sans-serif";
+        ctx.fillText("Source: NuGet Trends (Moq, NSubstitute, FakeItEasy, TUnit.Mocks · Jun–Dec 2026)", padX, footerY, chartW);
+
+        return out;
+      }
+
+      function canvasToPngBlob(canvas) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob(blob => {
+            if (blob) resolve(blob);
+            else reject(new Error("Failed to encode PNG blob"));
+          }, "image/png");
+        });
+      }
+
+      function downloadPngBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename || "chart.png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function flashCopyButton(btn, label) {
+        if (btn._resetTimer) clearTimeout(btn._resetTimer);
+        btn.classList.add("copied");
+        btn.innerHTML = `${CHECK_ICON_SVG}<span>${label}</span>`;
+        btn._resetTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.innerHTML = `${COPY_ICON_SVG}<span>Copy PNG</span>`;
+          btn._resetTimer = null;
+        }, 2000);
+      }
+
+      document.querySelectorAll(".copy-png-btn").forEach(btn => {
+        btn.addEventListener("click", async function () {
+          const chartId = this.dataset.chart;
+          const filename = this.dataset.filename || `${chartId}.png`;
+          const card = this.closest(".chart-card");
+          const title = card?.querySelector(".chart-title")?.textContent?.trim() || "Chart";
+          const subtitle = card?.querySelector(".chart-subtitle")?.textContent?.trim() || "";
+
+          const exportCanvas = renderChartExportCanvas(chartId, title, subtitle);
+          if (!exportCanvas) return;
+
+          let blob;
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof ClipboardItem !== "undefined") {
+              const blobPromise = canvasToPngBlob(exportCanvas);
+              await navigator.clipboard.write([new ClipboardItem({ "image/png": blobPromise })]);
+              flashCopyButton(this, "Copied");
+              return;
+            }
+            blob = await canvasToPngBlob(exportCanvas);
+            downloadPngBlob(blob, filename);
+            flashCopyButton(this, "Saved PNG");
+          } catch (err) {
+            try {
+              blob = blob || await canvasToPngBlob(exportCanvas);
+              downloadPngBlob(blob, filename);
+              flashCopyButton(this, "Saved PNG");
+            } catch (fallbackErr) {
+              console.error("PNG export failed:", fallbackErr);
+            }
+          }
+        });
+      });
+
+      window.renderChartExportCanvas = renderChartExportCanvas;
 
       renderAll();
     })();
