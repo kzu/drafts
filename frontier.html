@@ -797,6 +797,9 @@
         <button type="button" id="paretoBtn" class="toggle-btn" title="Overlay Pareto efficiency frontier">
           <span>Pareto frontier</span>
         </button>
+        <button type="button" id="fitAxesBtn" class="toggle-btn" title="Fit scatter chart axes to currently visible data">
+          <span>Fit axes</span>
+        </button>
       </div>
     </div>
 
@@ -1206,6 +1209,7 @@
       codingCostScale: "logarithmic",
       codingTimeScale: "linear",
       showPareto: false,
+      fitAxes: false,
       benchEffort: "xhigh",
       hoveredModel: null,
       pinnedModel: null,
@@ -1990,11 +1994,265 @@
       };
     }
 
+    function formatCostTick(val) {
+      if (val === 0) return "$0";
+      if (val < 1) return "$" + val.toFixed(2);
+      return Number.isInteger(val) ? "$" + val : "$" + Number(val.toFixed(2));
+    }
+
+    function formatTimeTick(val) {
+      return (Number.isInteger(val) ? val : Number(val.toFixed(1))) + "m";
+    }
+
+    function niceStep(span, targetTicks = 6) {
+      const rough = Math.max(span, 1e-6) / targetTicks;
+      const pow = Math.pow(10, Math.floor(Math.log10(rough)));
+      const frac = rough / pow;
+      let nice;
+      if (frac <= 1.2) nice = 1;
+      else if (frac <= 2.5) nice = 2;
+      else if (frac <= 5.5) nice = 5;
+      else nice = 10;
+      return Number((nice * pow).toPrecision(10));
+    }
+
+    function computeLinearBounds(dataMin, dataMax, {
+      clampZero = false,
+      minSpan = 8,
+      padLowFrac = 0.12,
+      padHighFrac = 0.12,
+      minPadLow = 2,
+      minPadHigh = 2
+    }) {
+      let lo = dataMin;
+      let hi = dataMax;
+      if (hi - lo < minSpan) {
+        const mid = (lo + hi) / 2;
+        lo = mid - minSpan / 2;
+        hi = mid + minSpan / 2;
+        if (clampZero && lo < 0) {
+          hi += -lo;
+          lo = 0;
+        }
+      }
+      const span = Math.max(hi - lo, minSpan);
+      const padLow = Math.max(minPadLow, span * padLowFrac);
+      const padHigh = Math.max(minPadHigh, span * padHighFrac);
+
+      let rawMin = lo - padLow;
+      if (clampZero && rawMin < 0) rawMin = 0;
+      const rawMax = hi + padHigh;
+
+      const step = niceStep(rawMax - rawMin, 6);
+      const round = (v) => Number(v.toPrecision(10));
+
+      let axisMin;
+      if (clampZero && rawMin <= step * 0.65) {
+        axisMin = 0;
+      } else {
+        const floorTick = round(Math.floor(rawMin / step) * step);
+        axisMin = (rawMin - floorTick <= step * 0.4)
+          ? floorTick
+          : round(Math.floor(rawMin / (step / 2)) * (step / 2));
+        if (clampZero && axisMin < 0) axisMin = 0;
+      }
+
+      const ceilTick = round(Math.ceil(rawMax / step) * step);
+      const axisMax = (ceilTick - rawMax <= step * 0.4)
+        ? ceilTick
+        : round(Math.ceil(rawMax / (step / 2)) * (step / 2));
+
+      const firstTick = round(Math.ceil((axisMin - 1e-9) / step) * step);
+      const ticks = [];
+      for (let v = firstTick; v <= axisMax + 1e-9; v = round(v + step)) {
+        ticks.push(v);
+      }
+      return { min: axisMin, max: axisMax, ticks };
+    }
+
+    function computeLogBounds(dataMin, dataMax) {
+      const safeMin = Math.max(dataMin, 1e-4);
+      const safeMax = Math.max(dataMax, safeMin);
+      let logLo = Math.log10(safeMin);
+      let logHi = Math.log10(safeMax);
+      const minLogSpan = 0.45;
+      if (logHi - logLo < minLogSpan) {
+        const mid = (logLo + logHi) / 2;
+        logLo = mid - minLogSpan / 2;
+        logHi = mid + minLogSpan / 2;
+      }
+      const logSpan = logHi - logLo;
+      const padLow = Math.max(0.14, logSpan * 0.12);
+      const padHigh = Math.max(0.14, logSpan * 0.12);
+
+      const axisMin = Math.pow(10, logLo - padLow);
+      const axisMax = Math.pow(10, logHi + padHigh);
+      const totalDecades = (logHi + padHigh) - (logLo - padLow);
+
+      const mults = totalDecades >= 1.1
+        ? [1, 2, 5]
+        : totalDecades >= 0.65
+          ? [1, 1.5, 2, 3, 5, 7]
+          : [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9];
+
+      const minPow = Math.floor(Math.log10(axisMin));
+      const maxPow = Math.ceil(Math.log10(axisMax));
+      const ticks = [];
+      for (let p = minPow; p <= maxPow; p++) {
+        const base = Math.pow(10, p);
+        for (const m of mults) {
+          const val = Number((m * base).toPrecision(10));
+          if (val >= axisMin * 0.999 && val <= axisMax * 1.001) {
+            ticks.push(val);
+          }
+        }
+      }
+      const filteredTicks = [];
+      for (const t of ticks) {
+        if (!filteredTicks.length || Math.log10(t) - Math.log10(filteredTicks[filteredTicks.length - 1]) >= 0.08) {
+          filteredTicks.push(t);
+        }
+      }
+      return { min: axisMin, max: axisMax, ticks: filteredTicks };
+    }
+
+    function getScatterChartSpec(chartId) {
+      switch (chartId) {
+        case "codingCostChart":
+          return {
+            getChart: () => codingCostChart,
+            xKey: "costTotal",
+            series: SERIES.coding,
+            xScale: state.codingCostScale,
+            kind: "cost",
+            xTitle: scale => `Cost per Task (USD, ${scale === "logarithmic" ? "Log" : "Linear"} Scale)`,
+            yTitle: "Coding Agent Index (v2.1)"
+          };
+        case "codingTimeChart":
+          return {
+            getChart: () => codingTimeChart,
+            xKey: "timeMin",
+            series: SERIES.coding,
+            xScale: state.codingTimeScale,
+            kind: "time",
+            xTitle: scale => `Execution Time per Task (Minutes, ${scale === "logarithmic" ? "Log" : "Linear"} Scale)`,
+            yTitle: "Coding Agent Index (v2.1)"
+          };
+        case "costChart":
+          return {
+            getChart: () => costChart,
+            xKey: "costTotal",
+            series: SERIES.intel,
+            xScale: state.costScale,
+            kind: "cost",
+            xTitle: scale => `Cost per Task (USD, ${scale === "logarithmic" ? "Log" : "Linear"} Scale)`,
+            yTitle: "Intelligence Index (v5.1)"
+          };
+        case "timeChart":
+          return {
+            getChart: () => timeChart,
+            xKey: "timeMin",
+            series: SERIES.intel,
+            xScale: state.timeScale,
+            kind: "time",
+            xTitle: scale => scale === "logarithmic" ? "Time per Task (Minutes, Log Scale)" : "Time per Task (Minutes)",
+            yTitle: "Intelligence Index (v5.1)"
+          };
+        default:
+          return null;
+      }
+    }
+
+    function buildFittedScatterScales(spec) {
+      if (!spec) return null;
+      const pts = [];
+      for (const m of MODELS) {
+        if (!state.visible[m.id]) continue;
+        for (const p of spec.series.getPoints(m)) {
+          const x = p[spec.xKey];
+          const y = p[spec.series.yKey];
+          if (Number.isFinite(x) && Number.isFinite(y)) pts.push({ x, y });
+        }
+      }
+      if (!pts.length) return null;
+
+      const xMin = Math.min(...pts.map(p => p.x));
+      const xMax = Math.max(...pts.map(p => p.x));
+      const yMin = Math.min(...pts.map(p => p.y));
+      const yMax = Math.max(...pts.map(p => p.y));
+
+      const isLogX = spec.xScale === "logarithmic";
+      const xb = isLogX
+        ? computeLogBounds(xMin, xMax)
+        : computeLinearBounds(xMin, xMax, {
+            clampZero: true,
+            minSpan: spec.kind === "cost" ? 1 : 5,
+            padLowFrac: 0.10,
+            padHighFrac: 0.10,
+            minPadLow: spec.kind === "cost" ? 0.25 : 1.5,
+            minPadHigh: spec.kind === "cost" ? 0.25 : 1.5
+          });
+
+      const yOpts = {
+        clampZero: false,
+        minSpan: 8,
+        padLowFrac: 0.14,
+        padHighFrac: 0.13,
+        minPadLow: 2.5,
+        minPadHigh: 2.5
+      };
+      let yb = computeLinearBounds(yMin, yMax, yOpts);
+
+      // Keep points clear of the bottom-right effort legend box
+      const normX = (xv) => isLogX
+        ? (Math.log10(Math.max(xv, 1e-4)) - Math.log10(xb.min)) / (Math.log10(xb.max) - Math.log10(xb.min))
+        : (xv - xb.min) / (xb.max - xb.min);
+      const legendColliders = pts.filter(pt => normX(pt.x) > 0.52 && ((pt.y - yb.min) / (yb.max - yb.min)) < 0.17);
+      if (legendColliders.length) {
+        const neededMin = Math.min(...legendColliders.map(pt => (pt.y - 0.17 * yb.max) / 0.83));
+        if (neededMin < yb.min) {
+          yb = computeLinearBounds(yMin, yMax, {
+            ...yOpts,
+            minPadLow: Math.max(yOpts.minPadLow, yMin - neededMin)
+          });
+        }
+      }
+
+      const mutedFg = cssVar("--muted-fg");
+      const gridColor = cssVar("--grid");
+      const fmtX = spec.kind === "cost" ? formatCostTick : formatTimeTick;
+
+      return {
+        x: {
+          type: spec.xScale,
+          min: xb.min,
+          max: xb.max,
+          title: { display: true, text: spec.xTitle(spec.xScale), color: mutedFg, font: { size: 12, weight: "600" } },
+          grid: { color: gridColor },
+          afterBuildTicks(axis) {
+            axis.ticks = xb.ticks.map(v => ({ value: v }));
+          },
+          ticks: { color: mutedFg, callback: fmtX }
+        },
+        y: {
+          type: "linear",
+          min: yb.min,
+          max: yb.max,
+          title: { display: true, text: spec.yTitle, color: mutedFg, font: { size: 12, weight: "600" } },
+          grid: { color: gridColor },
+          afterBuildTicks(axis) {
+            axis.ticks = yb.ticks.map(v => ({ value: v }));
+          },
+          ticks: { color: mutedFg }
+        }
+      };
+    }
+
     function renderCodingCharts() {
       const mutedFg = cssVar("--muted-fg");
       const hx = isTightHighXhighBounds();
       const yTicks = hx ? [30, 35, 40, 45, 50, 55, 60] : [10, 20, 30, 40, 50, 60];
-      const y = {
+      const makeDefaultY = () => ({
         min: hx ? 27 : 10,
         max: hx ? 61 : 62,
         title: { display: true, text: "Coding Agent Index (v2.1)", color: mutedFg, font: { size: 12, weight: "600" } },
@@ -2003,7 +2261,7 @@
           axis.ticks = yTicks.map(v => ({ value: v }));
         },
         ticks: { color: mutedFg }
-      };
+      });
 
       const costX = xAxis(state.codingCostScale, {
         min: 0, max: hx ? 17 : 46,
@@ -2023,21 +2281,28 @@
         fmt: val => val + "m"
       });
 
+      const fittedCost = state.fitAxes ? buildFittedScatterScales(getScatterChartSpec("codingCostChart")) : null;
+      const fittedTime = state.fitAxes ? buildFittedScatterScales(getScatterChartSpec("codingTimeChart")) : null;
+      const codingCostScales = { x: fittedCost ? fittedCost.x : costX, y: fittedCost ? fittedCost.y : makeDefaultY() };
+      const codingTimeScales = { x: fittedTime ? fittedTime.x : timeX, y: fittedTime ? fittedTime.y : makeDefaultY() };
+
       if (codingCostChart) codingCostChart.destroy();
       codingCostChart = new Chart(document.getElementById("codingCostChart"), {
         type: "scatter",
         data: { datasets: buildDatasets("costTotal", SERIES.coding) },
-        options: scatterOptions(codingTooltipConfig(), costX, y),
+        options: scatterOptions(codingTooltipConfig(), codingCostScales.x, codingCostScales.y),
         plugins: [makeEffortLabelPlugin("codingCost")]
       });
+      codingCostChart.$baseScales = codingCostScales;
 
       if (codingTimeChart) codingTimeChart.destroy();
       codingTimeChart = new Chart(document.getElementById("codingTimeChart"), {
         type: "scatter",
         data: { datasets: buildDatasets("timeMin", SERIES.coding) },
-        options: scatterOptions(codingTooltipConfig(), timeX, y),
+        options: scatterOptions(codingTooltipConfig(), codingTimeScales.x, codingTimeScales.y),
         plugins: [makeEffortLabelPlugin("codingTime")]
       });
+      codingTimeChart.$baseScales = codingTimeScales;
     }
 
     function renderEfficiencyCharts() {
@@ -2113,7 +2378,7 @@
             }
           };
 
-      const commonY = {
+      const makeCommonY = () => ({
         min: yb.min,
         max: yb.max,
         title: { display: true, text: "Intelligence Index (v5.1)", color: mutedFg, font: { size: 12, weight: "600" } },
@@ -2122,7 +2387,12 @@
           axis.ticks = yb.ticks.map(v => ({ value: v }));
         },
         ticks: { color: mutedFg }
-      };
+      });
+
+      const fittedCost = state.fitAxes ? buildFittedScatterScales(getScatterChartSpec("costChart")) : null;
+      const fittedTime = state.fitAxes ? buildFittedScatterScales(getScatterChartSpec("timeChart")) : null;
+      const intelCostScales = { x: fittedCost ? fittedCost.x : costXConfig, y: fittedCost ? fittedCost.y : makeCommonY() };
+      const intelTimeScales = { x: fittedTime ? fittedTime.x : timeXConfig, y: fittedTime ? fittedTime.y : makeCommonY() };
 
       if (costChart) costChart.destroy();
       costChart = new Chart(document.getElementById("costChart"), {
@@ -2139,10 +2409,11 @@
             legend: { display: false },
             tooltip: tooltipConfig("costTotal")
           },
-          scales: { x: costXConfig, y: commonY }
+          scales: { x: intelCostScales.x, y: intelCostScales.y }
         },
         plugins: [makeEffortLabelPlugin("cost")]
       });
+      costChart.$baseScales = intelCostScales;
 
       if (timeChart) timeChart.destroy();
       timeChart = new Chart(document.getElementById("timeChart"), {
@@ -2159,10 +2430,11 @@
             legend: { display: false },
             tooltip: tooltipConfig("timeMin")
           },
-          scales: { x: timeXConfig, y: commonY }
+          scales: { x: intelTimeScales.x, y: intelTimeScales.y }
         },
         plugins: [makeEffortLabelPlugin("time")]
       });
+      timeChart.$baseScales = intelTimeScales;
     }
 
     const benchHighlightPlugin = {
@@ -2705,6 +2977,13 @@
       renderCodingCharts();
     });
 
+    document.getElementById("fitAxesBtn").addEventListener("click", function () {
+      state.fitAxes = !state.fitAxes;
+      this.classList.toggle("active", state.fitAxes);
+      renderEfficiencyCharts();
+      renderCodingCharts();
+    });
+
     // Log/linear toggle pairs of the Coding Agent charts
     for (const [key, ids] of [["codingCostScale", ["codingCostLog", "codingCostLinear"]], ["codingTimeScale", ["codingTimeLog", "codingTimeLinear"]]]) {
       ids.forEach((id, i) => {
@@ -2830,8 +3109,25 @@
       ctx.font = "400 12.5px Inter, system-ui, -apple-system, sans-serif";
       ctx.fillText(subtitle, padX, padTop + 24);
 
-      // Chart canvas content
-      ctx.drawImage(src, padX, padTop + headerH, chartW, chartH);
+      // Chart canvas content: for scatter charts, temporarily redraw with data-fitted axes when not already fitted
+      const spec = getScatterChartSpec(chartId);
+      const chart = spec ? spec.getChart() : null;
+      const fitted = (chart && chart.$baseScales && !state.fitAxes) ? buildFittedScatterScales(spec) : null;
+      if (fitted) {
+        const base = chart.$baseScales;
+        try {
+          chart.options.scales.x = fitted.x;
+          chart.options.scales.y = fitted.y;
+          chart.update("none");
+          ctx.drawImage(src, padX, padTop + headerH, chartW, chartH);
+        } finally {
+          chart.options.scales.x = base.x;
+          chart.options.scales.y = base.y;
+          chart.update("none");
+        }
+      } else {
+        ctx.drawImage(src, padX, padTop + headerH, chartW, chartH);
+      }
 
       // Footer attribution
       const footerY = padTop + headerH + chartH + 12;
