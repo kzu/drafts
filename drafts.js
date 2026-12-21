@@ -577,11 +577,11 @@ window.DRAFTS = {
     },
     {
       "path": "stunts-benchmark-evolution.html",
-      "title": "Stunts Benchmark Evolution — 1.0.0-alpha to 1.0.0-rc",
+      "title": "Stunts Benchmark Evolution — 1.0.0-alpha to 1.0.0-rc.3",
       "headings": [
         {
           "level": 1,
-          "text": "Evolution of Stunts: 1.0.0-alpha → 1.0.0-rc"
+          "text": "Evolution of Stunts: 1.0.0-alpha → 1.0.0-rc.3"
         },
         {
           "level": 2,
@@ -602,7 +602,7 @@ window.DRAFTS = {
         },
         {
           "level": 4,
-          "text": "Dec 2026 DirectEmit Era (1.0.0-rc)"
+          "text": "Dec 2026 DirectEmit & Compact RC Era (rc – rc.3)"
         },
         {
           "level": 2,
@@ -611,11 +611,11 @@ window.DRAFTS = {
         },
         {
           "level": 3,
-          "text": "1,000-Stunt Compatible Subset (beta.1 → 1.0.0-rc)"
+          "text": "1,000-Stunt Compatible Subset (beta.1 → 1.0.0-rc.3)"
         },
         {
           "level": 3,
-          "text": "Full Acceptance Suite (6,293 Concrete Stunts, alpha → 1.0.0-rc)"
+          "text": "Full Acceptance Suite (6,293 Concrete Stunts, alpha → 1.0.0-rc.3)"
         },
         {
           "level": 2,
@@ -654,7 +654,7 @@ window.DRAFTS = {
         },
         {
           "level": 3,
-          "text": "Per-Analyzer Breakdown (beta.4 → 1.0.0-rc, Cache Off)"
+          "text": "Per-Analyzer Breakdown (beta.4 → 1.0.0-rc.3, Cache Off)"
         },
         {
           "level": 2,
@@ -671,16 +671,16 @@ window.DRAFTS = {
         },
         {
           "level": 2,
-          "text": "7. Generated Source, Output DLL & Cache Footprint",
+          "text": "7. Generated Source, Output DLL, Warnings & Cache Footprint",
           "id": "output-footprint"
         },
         {
           "level": 3,
-          "text": "1,000-Stunt Subset: Generated Source (MB), Output DLL (MB) & Warnings"
+          "text": "1,000-Stunt Subset: Source (MB), DLL (MB), Cache (MB) & Warnings"
         },
         {
           "level": 3,
-          "text": "Full Acceptance (beta.4 → 1.0.0-rc): Source MB, LOC, DLL MB & Disk Cache"
+          "text": "Full Acceptance (beta.4 → 1.0.0-rc.3): Source MB, LOC, DLL MB & Disk Cache"
         },
         {
           "level": 2,
