@@ -2657,3 +2657,8 @@ U({"ts":"2026-12-22T06:00:00.386Z","provider":"claude","limit":"week:all models"
 U({"ts":"2026-12-22T06:00:00.386Z","provider":"claude","limit":"week:Fable","label":"Weekly · Fable","window":10080,"used":0,"resetsAt":"2026-12-29T00:00:00.000Z"});
 U({"ts":"2026-12-22T06:00:00.386Z","provider":"codex","limit":"week:codex","label":"Weekly","window":10080,"used":19,"resetsAt":"2026-12-27T21:10:39.000Z"});
 U({"ts":"2026-12-22T06:00:00.386Z","provider":"copilot","limit":"month:premium_interactions","label":"Monthly · premium requests","window":44640,"used":12.8,"count":891,"of":7000,"resetsAt":"2027-01-01T00:00:00.000Z"});
+U({"ts":"2026-12-22T07:00:00.347Z","provider":"claude","limit":"session:session","label":"session","window":300,"used":5,"resetsAt":"2026-12-22T11:20:00.000Z"});
+U({"ts":"2026-12-22T07:00:00.347Z","provider":"claude","limit":"week:all models","label":"Weekly","window":10080,"used":1,"resetsAt":"2026-12-29T00:00:00.000Z"});
+U({"ts":"2026-12-22T07:00:00.347Z","provider":"claude","limit":"week:Fable","label":"Weekly · Fable","window":10080,"used":0,"resetsAt":"2026-12-29T00:00:00.000Z"});
+U({"ts":"2026-12-22T07:00:00.347Z","provider":"codex","limit":"week:codex","label":"Weekly","window":10080,"used":19,"resetsAt":"2026-12-27T21:10:39.000Z"});
+U({"ts":"2026-12-22T07:00:00.347Z","provider":"copilot","limit":"month:premium_interactions","label":"Monthly · premium requests","window":44640,"used":12.8,"count":891,"of":7000,"resetsAt":"2027-01-01T00:00:00.000Z"});
