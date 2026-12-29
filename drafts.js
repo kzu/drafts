@@ -506,6 +506,151 @@ window.DRAFTS = {
       ]
     },
     {
+      "path": "puk-parlante-inteligente.html",
+      "title": "Parlante inteligente de bajo costo para puk",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Parlante inteligente de bajo costo para puk"
+        },
+        {
+          "level": 2,
+          "text": "1. Objetivo",
+          "id": "1-objetivo"
+        },
+        {
+          "level": 3,
+          "text": "Datos",
+          "id": "datos"
+        },
+        {
+          "level": 3,
+          "text": "Comparación general (estimaciones)",
+          "id": "comparacion-general-estimaciones"
+        },
+        {
+          "level": 2,
+          "text": "2. Opción XVF3800 + XIAO S3 con transductores Dayton o Peerless",
+          "id": "2-opcion-xvf3800-xiao-s3-con-transductores-dayton-o-peerless"
+        },
+        {
+          "level": 3,
+          "text": "Datos",
+          "id": "datos"
+        },
+        {
+          "level": 3,
+          "text": "Costos y evaluación (estimaciones)",
+          "id": "costos-y-evaluacion-estimaciones"
+        },
+        {
+          "level": 3,
+          "text": "Primer relevamiento de productos existentes (datos)",
+          "id": "primer-relevamiento-de-productos-existentes-datos"
+        },
+        {
+          "level": 2,
+          "text": "3. Fabricación a medida con un ODM",
+          "id": "3-fabricacion-a-medida-con-un-odm"
+        },
+        {
+          "level": 3,
+          "text": "Antecedentes (datos)",
+          "id": "antecedentes-datos"
+        },
+        {
+          "level": 3,
+          "text": "Candidatos (datos publicados)",
+          "id": "candidatos-datos-publicados"
+        },
+        {
+          "level": 3,
+          "text": "Costos (estimaciones)",
+          "id": "costos-estimaciones"
+        },
+        {
+          "level": 3,
+          "text": "Especificación resumida para pedir cotizaciones",
+          "id": "especificacion-resumida-para-pedir-cotizaciones"
+        },
+        {
+          "level": 2,
+          "text": "4. Reacondicionamiento de Nest Mini 2 con Onju Voice",
+          "id": "4-reacondicionamiento-de-nest-mini-2-con-onju-voice"
+        },
+        {
+          "level": 3,
+          "text": "Desarmado (datos)",
+          "id": "desarmado-datos"
+        },
+        {
+          "level": 3,
+          "text": "Placa Onju Voice (datos)",
+          "id": "placa-onju-voice-datos"
+        },
+        {
+          "level": 3,
+          "text": "Riesgos de la placa",
+          "id": "riesgos-de-la-placa"
+        },
+        {
+          "level": 3,
+          "text": "Precio de la placa armada por fabricante (estimaciones)",
+          "id": "precio-de-la-placa-armada-por-fabricante-estimaciones"
+        },
+        {
+          "level": 3,
+          "text": "Costo por unidad terminada e importación",
+          "id": "costo-por-unidad-terminada-e-importacion"
+        },
+        {
+          "level": 4,
+          "text": "Datos de importación en Argentina",
+          "id": "datos-de-importacion-en-argentina"
+        },
+        {
+          "level": 4,
+          "text": "Costo estimado por unidad",
+          "id": "costo-estimado-por-unidad"
+        },
+        {
+          "level": 3,
+          "text": "Fuentes de unidades donantes",
+          "id": "fuentes-de-unidades-donantes"
+        },
+        {
+          "level": 3,
+          "text": "Estado de MiciMike (datos)",
+          "id": "estado-de-micimike-datos"
+        },
+        {
+          "level": 3,
+          "text": "Adaptación de puk a Onju (datos)",
+          "id": "adaptacion-de-puk-a-onju-datos"
+        },
+        {
+          "level": 2,
+          "text": "5. Regulación de ENACOM",
+          "id": "5-regulacion-de-enacom"
+        },
+        {
+          "level": 2,
+          "text": "6. Recomendación y decisiones pendientes",
+          "id": "6-recomendacion-y-decisiones-pendientes"
+        },
+        {
+          "level": 3,
+          "text": "Recomendación",
+          "id": "recomendacion"
+        },
+        {
+          "level": 3,
+          "text": "Decisiones pendientes",
+          "id": "decisiones-pendientes"
+        }
+      ]
+    },
+    {
       "path": "puk-personal.html",
       "title": "What makes the puk personal? — The train test",
       "headings": [
