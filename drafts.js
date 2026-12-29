@@ -506,151 +506,6 @@ window.DRAFTS = {
       ]
     },
     {
-      "path": "puk-parlante-inteligente.html",
-      "title": "Parlante inteligente de bajo costo para puk",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Parlante inteligente de bajo costo para puk"
-        },
-        {
-          "level": 2,
-          "text": "1. Objetivo",
-          "id": "1-objetivo"
-        },
-        {
-          "level": 3,
-          "text": "Datos",
-          "id": "datos"
-        },
-        {
-          "level": 3,
-          "text": "Comparación general (estimaciones)",
-          "id": "comparacion-general-estimaciones"
-        },
-        {
-          "level": 2,
-          "text": "2. Opción XVF3800 + XIAO S3 con transductores Dayton o Peerless",
-          "id": "2-opcion-xvf3800-xiao-s3-con-transductores-dayton-o-peerless"
-        },
-        {
-          "level": 3,
-          "text": "Datos",
-          "id": "datos"
-        },
-        {
-          "level": 3,
-          "text": "Costos y evaluación (estimaciones)",
-          "id": "costos-y-evaluacion-estimaciones"
-        },
-        {
-          "level": 3,
-          "text": "Primer relevamiento de productos existentes (datos)",
-          "id": "primer-relevamiento-de-productos-existentes-datos"
-        },
-        {
-          "level": 2,
-          "text": "3. Fabricación a medida con un ODM",
-          "id": "3-fabricacion-a-medida-con-un-odm"
-        },
-        {
-          "level": 3,
-          "text": "Antecedentes (datos)",
-          "id": "antecedentes-datos"
-        },
-        {
-          "level": 3,
-          "text": "Candidatos (datos publicados)",
-          "id": "candidatos-datos-publicados"
-        },
-        {
-          "level": 3,
-          "text": "Costos (estimaciones)",
-          "id": "costos-estimaciones"
-        },
-        {
-          "level": 3,
-          "text": "Especificación resumida para pedir cotizaciones",
-          "id": "especificacion-resumida-para-pedir-cotizaciones"
-        },
-        {
-          "level": 2,
-          "text": "4. Reacondicionamiento de Nest Mini 2 con Onju Voice",
-          "id": "4-reacondicionamiento-de-nest-mini-2-con-onju-voice"
-        },
-        {
-          "level": 3,
-          "text": "Desarmado (datos)",
-          "id": "desarmado-datos"
-        },
-        {
-          "level": 3,
-          "text": "Placa Onju Voice (datos)",
-          "id": "placa-onju-voice-datos"
-        },
-        {
-          "level": 3,
-          "text": "Riesgos de la placa",
-          "id": "riesgos-de-la-placa"
-        },
-        {
-          "level": 3,
-          "text": "Precio de la placa armada por fabricante (estimaciones)",
-          "id": "precio-de-la-placa-armada-por-fabricante-estimaciones"
-        },
-        {
-          "level": 3,
-          "text": "Costo por unidad terminada e importación",
-          "id": "costo-por-unidad-terminada-e-importacion"
-        },
-        {
-          "level": 4,
-          "text": "Datos de importación en Argentina",
-          "id": "datos-de-importacion-en-argentina"
-        },
-        {
-          "level": 4,
-          "text": "Costo estimado por unidad",
-          "id": "costo-estimado-por-unidad"
-        },
-        {
-          "level": 3,
-          "text": "Fuentes de unidades donantes",
-          "id": "fuentes-de-unidades-donantes"
-        },
-        {
-          "level": 3,
-          "text": "Estado de MiciMike (datos)",
-          "id": "estado-de-micimike-datos"
-        },
-        {
-          "level": 3,
-          "text": "Adaptación de puk a Onju (datos)",
-          "id": "adaptacion-de-puk-a-onju-datos"
-        },
-        {
-          "level": 2,
-          "text": "5. Regulación de ENACOM",
-          "id": "5-regulacion-de-enacom"
-        },
-        {
-          "level": 2,
-          "text": "6. Recomendación y decisiones pendientes",
-          "id": "6-recomendacion-y-decisiones-pendientes"
-        },
-        {
-          "level": 3,
-          "text": "Recomendación",
-          "id": "recomendacion"
-        },
-        {
-          "level": 3,
-          "text": "Decisiones pendientes",
-          "id": "decisiones-pendientes"
-        }
-      ]
-    },
-    {
       "path": "puk-personal.html",
       "title": "What makes the puk personal? — The train test",
       "headings": [
@@ -669,6 +524,136 @@ window.DRAFTS = {
         {
           "level": 2,
           "text": "What Google still needs to open up"
+        }
+      ]
+    },
+    {
+      "path": "puk-smart-speaker.html",
+      "title": "Low-cost smart speaker for puk",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Low-cost smart speaker for puk"
+        },
+        {
+          "level": 2,
+          "text": "1. Goal",
+          "id": "1-goal"
+        },
+        {
+          "level": 3,
+          "text": "Facts",
+          "id": "facts"
+        },
+        {
+          "level": 3,
+          "text": "Overview (estimates)",
+          "id": "overview-estimates"
+        },
+        {
+          "level": 2,
+          "text": "2. XVF3800 + XIAO S3 with Dayton or Peerless drivers",
+          "id": "2-xvf3800-xiao-s3-with-dayton-or-peerless-drivers"
+        },
+        {
+          "level": 3,
+          "text": "Facts",
+          "id": "facts"
+        },
+        {
+          "level": 3,
+          "text": "Costs and assessment (estimates)",
+          "id": "costs-and-assessment-estimates"
+        },
+        {
+          "level": 3,
+          "text": "Initial survey of existing products (facts)",
+          "id": "initial-survey-of-existing-products-facts"
+        },
+        {
+          "level": 2,
+          "text": "3. Custom manufacturing with an ODM",
+          "id": "3-custom-manufacturing-with-an-odm"
+        },
+        {
+          "level": 3,
+          "text": "Background (facts)",
+          "id": "background-facts"
+        },
+        {
+          "level": 3,
+          "text": "Candidates (published facts)",
+          "id": "candidates-published-facts"
+        },
+        {
+          "level": 3,
+          "text": "Costs (estimates)",
+          "id": "costs-estimates"
+        },
+        {
+          "level": 3,
+          "text": "Summary specification for requesting quotes",
+          "id": "summary-specification-for-requesting-quotes"
+        },
+        {
+          "level": 2,
+          "text": "4. Refurbishing Nest Mini 2 units with Onju Voice",
+          "id": "4-refurbishing-nest-mini-2-units-with-onju-voice"
+        },
+        {
+          "level": 3,
+          "text": "Disassembly (facts)",
+          "id": "disassembly-facts"
+        },
+        {
+          "level": 3,
+          "text": "Onju Voice board (facts)",
+          "id": "onju-voice-board-facts"
+        },
+        {
+          "level": 3,
+          "text": "Board risks",
+          "id": "board-risks"
+        },
+        {
+          "level": 3,
+          "text": "Assembled board price by manufacturer (estimates)",
+          "id": "assembled-board-price-by-manufacturer-estimates"
+        },
+        {
+          "level": 3,
+          "text": "Cost per finished unit (estimates)",
+          "id": "cost-per-finished-unit-estimates"
+        },
+        {
+          "level": 3,
+          "text": "Donor unit sources",
+          "id": "donor-unit-sources"
+        },
+        {
+          "level": 3,
+          "text": "MiciMike status (facts)",
+          "id": "micimike-status-facts"
+        },
+        {
+          "level": 3,
+          "text": "Porting puk to Onju (facts)",
+          "id": "porting-puk-to-onju-facts"
+        },
+        {
+          "level": 2,
+          "text": "5. Recommendation and open decisions",
+          "id": "5-recommendation-and-open-decisions"
+        },
+        {
+          "level": 3,
+          "text": "Recommendation",
+          "id": "recommendation"
+        },
+        {
+          "level": 3,
+          "text": "Open decisions",
+          "id": "open-decisions"
         }
       ]
     },
