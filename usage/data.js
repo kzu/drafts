@@ -3266,3 +3266,8 @@ U({"ts":"2026-12-30T00:00:00.680Z","provider":"claude","limit":"week:all models"
 U({"ts":"2026-12-30T00:00:00.680Z","provider":"claude","limit":"week:Fable","label":"Weekly · Fable","window":10080,"used":0,"resetsAt":"2027-01-05T00:00:00.000Z"});
 U({"ts":"2026-12-30T00:00:00.680Z","provider":"codex","limit":"week:codex","label":"Weekly","window":10080,"used":38,"resetsAt":"2027-01-04T23:24:32.000Z"});
 U({"ts":"2026-12-30T00:00:00.680Z","provider":"copilot","limit":"month:premium_interactions","label":"Monthly · premium requests","window":44640,"used":19.8,"count":1385,"of":7000,"resetsAt":"2027-01-01T00:00:00.000Z"});
+U({"ts":"2026-12-30T01:00:00.875Z","provider":"claude","limit":"session:session","label":"session","window":300,"used":72,"resetsAt":"2026-12-30T01:10:00.000Z"});
+U({"ts":"2026-12-30T01:00:00.875Z","provider":"claude","limit":"week:all models","label":"Weekly","window":10080,"used":10,"resetsAt":"2027-01-05T00:00:00.000Z"});
+U({"ts":"2026-12-30T01:00:00.875Z","provider":"claude","limit":"week:Fable","label":"Weekly · Fable","window":10080,"used":0,"resetsAt":"2027-01-05T00:00:00.000Z"});
+U({"ts":"2026-12-30T01:00:00.875Z","provider":"codex","limit":"week:codex","label":"Weekly","window":10080,"used":41,"resetsAt":"2027-01-04T23:24:32.000Z"});
+U({"ts":"2026-12-30T01:00:00.875Z","provider":"copilot","error":"gh api /copilot_internal/user: gh: API rate limit exceeded for user ID 169707. If you reach out to GitHub Support for help, please include the request ID C508:1ED099:1007F12:1AA787D:6B345792 and timestamp 2026-12-30 01:00:02 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (ht"});
