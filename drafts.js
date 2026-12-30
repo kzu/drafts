@@ -309,6 +309,50 @@ window.DRAFTS = {
       ]
     },
     {
+      "path": "moq-migration-corpus.html",
+      "title": "Moq 4 to 5 · Migration results across 11 repositories",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Moq 4 to 5"
+        },
+        {
+          "level": 2,
+          "text": "Migration success rate by model",
+          "id": "success"
+        },
+        {
+          "level": 2,
+          "text": "Test execution time",
+          "id": "timing"
+        },
+        {
+          "level": 2,
+          "text": "Test outcomes",
+          "id": "outcomes"
+        },
+        {
+          "level": 3,
+          "text": "Differences in recorded test cases"
+        },
+        {
+          "level": 2,
+          "text": "Moq 4 baseline",
+          "id": "baseline"
+        },
+        {
+          "level": 2,
+          "text": "Project details",
+          "id": "evidence"
+        },
+        {
+          "level": 2,
+          "text": "Method and limitations",
+          "id": "method"
+        }
+      ]
+    },
+    {
       "path": "moq.html",
       "title": "NuGet Mocking Libraries — Monthly Growth & Surpass Forecast",
       "headings": [
