@@ -323,6 +323,11 @@ window.DRAFTS = {
         },
         {
           "level": 2,
+          "text": "Migration skill review",
+          "id": "skill"
+        },
+        {
+          "level": 2,
           "text": "Test execution time",
           "id": "timing"
         },
