@@ -1,314 +1,6 @@
 window.DRAFTS = {
   "files": [
     {
-      "path": "brk-withdrawal-simulator.html",
-      "title": "Living off Berkshire Hathaway — Withdrawal & Cash Buffer Simulator",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Living off Berkshire Hathaway: withdrawals with a cash buffer"
-        },
-        {
-          "level": 2,
-          "text": "Inputs"
-        },
-        {
-          "level": 3,
-          "text": "Investment"
-        },
-        {
-          "level": 3,
-          "text": "Spending"
-        },
-        {
-          "level": 3,
-          "text": "Amounts"
-        },
-        {
-          "level": 3,
-          "text": "Your plan"
-        },
-        {
-          "level": 2,
-          "text": "Every start date, played back"
-        },
-        {
-          "level": 2,
-          "text": "Portfolio over time"
-        },
-        {
-          "level": 2,
-          "text": "Same plan, each asset"
-        },
-        {
-          "level": 2,
-          "text": "All at once, or spread over 1 or 2 years?"
-        },
-        {
-          "level": 2,
-          "text": "Buffer size compared"
-        },
-        {
-          "level": 2,
-          "text": "Invested, withdrawn and what’s left"
-        },
-        {
-          "level": 2,
-          "text": "Berkshire Hathaway price and all-time high",
-          "id": "priceTitle"
-        },
-        {
-          "level": 2,
-          "text": "Annual return: actual vs. smoothed"
-        },
-        {
-          "level": 2,
-          "text": "Year by year"
-        },
-        {
-          "level": 2,
-          "text": "How it works"
-        },
-        {
-          "level": 3,
-          "text": "The rules"
-        },
-        {
-          "level": 3,
-          "text": "Assumptions and limits"
-        },
-        {
-          "level": 3,
-          "text": "Data"
-        }
-      ]
-    },
-    {
-      "path": "estado.html",
-      "title": "Size of the State in the 33 Freest Economies — 2026 Economic Freedom Index",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Size of the State in the 33 Freest Economies"
-        },
-        {
-          "level": 2,
-          "text": "Government Spending as % of GDP — Top 33 Freest Economies",
-          "id": "chartTitle"
-        },
-        {
-          "level": 2,
-          "text": "Growth vs. Size of the State (2000–2025)",
-          "id": "gmTitle"
-        },
-        {
-          "level": 2,
-          "text": "Interactive Country Cards (33)",
-          "id": "cardsHeading"
-        },
-        {
-          "level": 2,
-          "text": "Methodology & Data Sources"
-        },
-        {
-          "level": 3,
-          "text": "Size of the State (% of GDP)"
-        },
-        {
-          "level": 3,
-          "text": "Population, GDP per Capita & Human Development Index"
-        },
-        {
-          "level": 3,
-          "text": "Growth vs. Size of the State Time Series (2000–2025)"
-        }
-      ]
-    },
-    {
-      "path": "frontier.html",
-      "title": "Frontier AI Models: GPT, Claude & Gemini — Intelligence vs. Cost & Time",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Frontier Model Efficiency: GPT, Claude & Gemini"
-        },
-        {
-          "level": 2,
-          "text": "Coding Agent Index vs. Cost per Task",
-          "id": "coding-vs-cost"
-        },
-        {
-          "level": 2,
-          "text": "Coding Agent Index vs. Execution Time",
-          "id": "coding-vs-time"
-        },
-        {
-          "level": 2,
-          "text": "Intelligence Index vs. Cost per Task",
-          "id": "intelligence-vs-cost"
-        },
-        {
-          "level": 2,
-          "text": "Intelligence Index vs. Time per Task",
-          "id": "intelligence-vs-time"
-        },
-        {
-          "level": 2,
-          "text": "Exact High & Xhigh Metrics",
-          "id": "metrics-table"
-        },
-        {
-          "level": 2,
-          "text": "Component Evaluations (Intelligence Index v5.1)",
-          "id": "component-benchmarks"
-        }
-      ]
-    },
-    {
-      "path": "jobs-api.html",
-      "title": "Jobs API — Design",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Jobs API"
-        },
-        {
-          "level": 2,
-          "text": "1 Purpose"
-        },
-        {
-          "level": 2,
-          "text": "2 Technical names"
-        },
-        {
-          "level": 2,
-          "text": "3 Parts"
-        },
-        {
-          "level": 2,
-          "text": "4 Routes"
-        },
-        {
-          "level": 2,
-          "text": "5 Flows"
-        },
-        {
-          "level": 3,
-          "text": "5.1 Upload the input files"
-        },
-        {
-          "level": 3,
-          "text": "5.2 Start the job"
-        },
-        {
-          "level": 3,
-          "text": "5.3 Read inputs and write outputs"
-        },
-        {
-          "level": 3,
-          "text": "5.4 Report status"
-        },
-        {
-          "level": 3,
-          "text": "5.5 Wait, then download"
-        },
-        {
-          "level": 2,
-          "text": "6 Key decisions"
-        },
-        {
-          "level": 2,
-          "text": "7 The row"
-        },
-        {
-          "level": 2,
-          "text": "8 Access"
-        }
-      ]
-    },
-    {
-      "path": "jobs-mercadopago-qr.html",
-      "title": "Jobs API — MercadoPago QR Payment",
-      "headings": [
-        {
-          "level": 1,
-          "text": "MercadoPago QR for paid jobs"
-        },
-        {
-          "level": 2,
-          "text": "1. Summary"
-        },
-        {
-          "level": 2,
-          "text": "2. Status model"
-        },
-        {
-          "level": 2,
-          "text": "3. Flows"
-        },
-        {
-          "level": 4,
-          "text": "Free job (no amount)"
-        },
-        {
-          "level": 4,
-          "text": "Paid job (ARS amount)"
-        },
-        {
-          "level": 3,
-          "text": "Paid path in detail"
-        },
-        {
-          "level": 2,
-          "text": "4. API surface"
-        },
-        {
-          "level": 3,
-          "text": "Start job — POST /jobs/{id}"
-        },
-        {
-          "level": 3,
-          "text": "Public status"
-        },
-        {
-          "level": 3,
-          "text": "Webhook — POST /webhooks/mercadopago"
-        },
-        {
-          "level": 3,
-          "text": "MCP gate"
-        },
-        {
-          "level": 2,
-          "text": "5. What shipped in the repo"
-        },
-        {
-          "level": 2,
-          "text": "6. Your MercadoPago checklist"
-        },
-        {
-          "level": 3,
-          "text": "Still on you — not done in code"
-        },
-        {
-          "level": 2,
-          "text": "7. Cloudflare / D1 you still need"
-        },
-        {
-          "level": 2,
-          "text": "8. How to test locally"
-        },
-        {
-          "level": 3,
-          "text": "Manual smoke after deploy"
-        },
-        {
-          "level": 2,
-          "text": "9. Caveats"
-        }
-      ]
-    },
-    {
       "path": "moq-migration-corpus.html",
       "title": "Moq 4 to 5 · Migration results across 11 repositories",
       "headings": [
@@ -358,221 +50,40 @@ window.DRAFTS = {
       ]
     },
     {
-      "path": "moq.html",
-      "title": "NuGet Mocking Libraries — Monthly Growth & Surpass Forecast",
+      "path": "strc-simulator.html",
+      "title": "STRC simulator — Stretch preferred at $100 with daily dividends",
       "headings": [
         {
           "level": 1,
-          "text": "Relative Growth Speed: Moq vs. NSubstitute vs. FakeItEasy vs. TUnit.Mocks"
+          "text": "STRC simulator: Stretch preferred with daily dividends"
         },
         {
           "level": 2,
-          "text": "1. Monthly Delta Change % (Growth / Degrowth)"
+          "text": "Growth of the investment"
+        },
+        {
+          "level": 2,
+          "text": "Dividends earned each month"
+        },
+        {
+          "level": 2,
+          "text": "Year by year"
+        },
+        {
+          "level": 2,
+          "text": "How it works"
         },
         {
           "level": 3,
-          "text": "Monthly Download Velocity Change % (Growth / Degrowth)"
+          "text": "The rules"
         },
         {
           "level": 3,
-          "text": "Monthly Cumulative Base Growth %"
+          "text": "Assumptions and limits"
         },
         {
           "level": 3,
-          "text": "Normalized Cumulative Growth Index (2026-06-15 = 100)"
-        },
-        {
-          "level": 2,
-          "text": "2. 6 / 12 / 24-Month Forecast & When Anyone Will Surpass the Others"
-        },
-        {
-          "level": 3,
-          "text": "Projected Weekly Download Velocity (Jun 2026 → Dec 2028)",
-          "id": "forecastChartTitle"
-        }
-      ]
-    },
-    {
-      "path": "muse-jobs-connector.html",
-      "title": "Jobs → Muse Connector — Draft",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Jobs processing as a Muse connector"
-        },
-        {
-          "level": 2,
-          "text": "1. The scene we’re aiming for"
-        },
-        {
-          "level": 2,
-          "text": "2. What we already have"
-        },
-        {
-          "level": 4,
-          "text": "Jobs engine"
-        },
-        {
-          "level": 4,
-          "text": "IPC+3 product shell"
-        },
-        {
-          "level": 2,
-          "text": "3. What Muse’s platform demands"
-        },
-        {
-          "level": 2,
-          "text": "4. The gap map"
-        },
-        {
-          "level": 2,
-          "text": "5. Proposed Muse-facing tool surface"
-        },
-        {
-          "level": 3,
-          "text": "Happy path as Muse sees it"
-        },
-        {
-          "level": 2,
-          "text": "6. Payment: three realistic tracks"
-        },
-        {
-          "level": 4,
-          "text": "Keep Mercado Pago for the web"
-        },
-        {
-          "level": 4,
-          "text": "A second pay rail for Muse"
-        },
-        {
-          "level": 4,
-          "text": "Paid job, caller finishes the work"
-        },
-        {
-          "level": 2,
-          "text": "7. Build plan (what it would take)"
-        },
-        {
-          "level": 3,
-          "text": "Phase 0 — Decide the product border"
-        },
-        {
-          "level": 3,
-          "text": "Phase 1 — Consumer MCP in front of jobs"
-        },
-        {
-          "level": 3,
-          "text": "Phase 2 — A pay gate Muse is allowed to finish"
-        },
-        {
-          "level": 3,
-          "text": "Phase 3 — Platform intake"
-        },
-        {
-          "level": 3,
-          "text": "Phase 4 — Hardening that review will poke"
-        },
-        {
-          "level": 2,
-          "text": "8. Open questions to settle before coding"
-        },
-        {
-          "level": 3,
-          "text": "Bottom line"
-        }
-      ]
-    },
-    {
-      "path": "nativevalidation-format-message.html",
-      "title": "FormatMessage in NativeValidation",
-      "headings": [
-        {
-          "level": 1,
-          "text": "FormatMessage in NativeValidation",
-          "id": "format-message"
-        },
-        {
-          "level": 2,
-          "text": "The runtime method",
-          "id": "runtime"
-        },
-        {
-          "level": 2,
-          "text": "Why NativeValidation does not call it",
-          "id": "why-not-call"
-        },
-        {
-          "level": 2,
-          "text": "The placeholder contract",
-          "id": "contract"
-        },
-        {
-          "level": 3,
-          "text": "StringLength and Length",
-          "id": "length-order"
-        },
-        {
-          "level": 3,
-          "text": "StringLength"
-        },
-        {
-          "level": 3,
-          "text": "Length"
-        },
-        {
-          "level": 3,
-          "text": "File extensions",
-          "id": "extensions"
-        },
-        {
-          "level": 3,
-          "text": "Raw property"
-        },
-        {
-          "level": 3,
-          "text": "What {1} receives"
-        },
-        {
-          "level": 2,
-          "text": "Choosing the template",
-          "id": "template"
-        },
-        {
-          "level": 2,
-          "text": "Generated checks",
-          "id": "generator"
-        },
-        {
-          "level": 2,
-          "text": "What stays out",
-          "id": "limits"
-        },
-        {
-          "level": 2,
-          "text": "How it was checked",
-          "id": "evidence"
-        }
-      ]
-    },
-    {
-      "path": "puk-personal.html",
-      "title": "What makes the puk personal? — The train test",
-      "headings": [
-        {
-          "level": 1,
-          "text": "What makes the puk personal?"
-        },
-        {
-          "level": 2,
-          "text": "One subscription, one conversation"
-        },
-        {
-          "level": 2,
-          "text": "What setup should feel like"
-        },
-        {
-          "level": 2,
-          "text": "What Google still needs to open up"
+          "text": "Data"
         }
       ]
     },
@@ -707,50 +218,42 @@ window.DRAFTS = {
       ]
     },
     {
-      "path": "quarantime.html",
-      "title": "QuaranTime now — ticks, milliseconds, seconds and minutes in Base62",
+      "path": "frontier.html",
+      "title": "Frontier AI Models: GPT, Claude & Gemini — Intelligence vs. Cost & Time",
       "headings": [
         {
           "level": 1,
-          "text": "QuaranTime, right now"
-        }
-      ]
-    },
-    {
-      "path": "strc-simulator.html",
-      "title": "STRC simulator — Stretch preferred at $100 with daily dividends",
-      "headings": [
-        {
-          "level": 1,
-          "text": "STRC simulator: Stretch preferred with daily dividends"
+          "text": "Frontier Model Efficiency: GPT, Claude & Gemini"
         },
         {
           "level": 2,
-          "text": "Growth of the investment"
+          "text": "Coding Agent Index vs. Cost per Task",
+          "id": "coding-vs-cost"
         },
         {
           "level": 2,
-          "text": "Dividends earned each month"
+          "text": "Coding Agent Index vs. Execution Time",
+          "id": "coding-vs-time"
         },
         {
           "level": 2,
-          "text": "Year by year"
+          "text": "Intelligence Index vs. Cost per Task",
+          "id": "intelligence-vs-cost"
         },
         {
           "level": 2,
-          "text": "How it works"
+          "text": "Intelligence Index vs. Time per Task",
+          "id": "intelligence-vs-time"
         },
         {
-          "level": 3,
-          "text": "The rules"
+          "level": 2,
+          "text": "Exact High & Xhigh Metrics",
+          "id": "metrics-table"
         },
         {
-          "level": 3,
-          "text": "Assumptions and limits"
-        },
-        {
-          "level": 3,
-          "text": "Data"
+          "level": 2,
+          "text": "Component Evaluations (Intelligence Index v5.1)",
+          "id": "component-benchmarks"
         }
       ]
     },
@@ -887,6 +390,63 @@ window.DRAFTS = {
       ]
     },
     {
+      "path": "moq.html",
+      "title": "NuGet Mocking Libraries — Monthly Growth & Surpass Forecast",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Relative Growth Speed: Moq vs. NSubstitute vs. FakeItEasy vs. TUnit.Mocks"
+        },
+        {
+          "level": 2,
+          "text": "1. Monthly Delta Change % (Growth / Degrowth)"
+        },
+        {
+          "level": 3,
+          "text": "Monthly Download Velocity Change % (Growth / Degrowth)"
+        },
+        {
+          "level": 3,
+          "text": "Monthly Cumulative Base Growth %"
+        },
+        {
+          "level": 3,
+          "text": "Normalized Cumulative Growth Index (2026-06-15 = 100)"
+        },
+        {
+          "level": 2,
+          "text": "2. 6 / 12 / 24-Month Forecast & When Anyone Will Surpass the Others"
+        },
+        {
+          "level": 3,
+          "text": "Projected Weekly Download Velocity (Jun 2026 → Dec 2028)",
+          "id": "forecastChartTitle"
+        }
+      ]
+    },
+    {
+      "path": "puk-personal.html",
+      "title": "What makes the puk personal? — The train test",
+      "headings": [
+        {
+          "level": 1,
+          "text": "What makes the puk personal?"
+        },
+        {
+          "level": 2,
+          "text": "One subscription, one conversation"
+        },
+        {
+          "level": 2,
+          "text": "What setup should feel like"
+        },
+        {
+          "level": 2,
+          "text": "What Google still needs to open up"
+        }
+      ]
+    },
+    {
       "path": "usage.html",
       "title": "AI subscription usage: Claude, Codex, Copilot",
       "headings": [
@@ -897,220 +457,136 @@ window.DRAFTS = {
       ]
     },
     {
-      "path": "chebot/comparison.html",
-      "title": "CheBot vs CodeAlta vs Claude Cowork",
+      "path": "brk-withdrawal-simulator.html",
+      "title": "Living off Berkshire Hathaway — Withdrawal & Cash Buffer Simulator",
       "headings": [
         {
           "level": 1,
-          "text": "Tres productos, un solo motor"
+          "text": "Living off Berkshire Hathaway: withdrawals with a cash buffer"
         },
         {
           "level": 2,
-          "text": "CodeAlta"
+          "text": "Inputs"
+        },
+        {
+          "level": 3,
+          "text": "Investment"
+        },
+        {
+          "level": 3,
+          "text": "Spending"
+        },
+        {
+          "level": 3,
+          "text": "Amounts"
+        },
+        {
+          "level": 3,
+          "text": "Your plan"
         },
         {
           "level": 2,
-          "text": "Claude Cowork"
+          "text": "Every start date, played back"
         },
         {
           "level": 2,
-          "text": "CheBot"
-        },
-        {
-          "level": 3,
-          "text": "El wedge de CheBot contra Cowork"
+          "text": "Portfolio over time"
         },
         {
           "level": 2,
-          "text": "Mapeo escenario por escenario"
+          "text": "Same plan, each asset"
         },
         {
           "level": 2,
-          "text": "Dimensión por dimensión"
+          "text": "All at once, or spread over 1 or 2 years?"
+        },
+        {
+          "level": 2,
+          "text": "Buffer size compared"
+        },
+        {
+          "level": 2,
+          "text": "Invested, withdrawn and what’s left"
+        },
+        {
+          "level": 2,
+          "text": "Berkshire Hathaway price and all-time high",
+          "id": "priceTitle"
+        },
+        {
+          "level": 2,
+          "text": "Annual return: actual vs. smoothed"
+        },
+        {
+          "level": 2,
+          "text": "Year by year"
+        },
+        {
+          "level": 2,
+          "text": "How it works"
         },
         {
           "level": 3,
-          "text": "Qué se queda el fork de CodeAlta"
+          "text": "The rules"
         },
         {
           "level": 3,
-          "text": "Qué hace distinto de Cowork"
+          "text": "Assumptions and limits"
         },
         {
           "level": 3,
-          "text": "Dónde CheBot pierde contra Cowork"
-        },
-        {
-          "level": 3,
-          "text": "Dónde se podrían encontrar"
+          "text": "Data"
         }
       ]
     },
     {
-      "path": "chebot/concept-1-helpers.html",
-      "title": "CheBot — estantería de bots",
+      "path": "estado.html",
+      "title": "Size of the State in the 33 Freest Economies — 2026 Economic Freedom Index",
       "headings": [
         {
           "level": 1,
-          "text": "Buenas, Marina"
+          "text": "Size of the State in the 33 Freest Economies"
+        },
+        {
+          "level": 2,
+          "text": "Government Spending as % of GDP — Top 33 Freest Economies",
+          "id": "chartTitle"
+        },
+        {
+          "level": 2,
+          "text": "Growth vs. Size of the State (2000–2025)",
+          "id": "gmTitle"
+        },
+        {
+          "level": 2,
+          "text": "Interactive Country Cards (33)",
+          "id": "cardsHeading"
+        },
+        {
+          "level": 2,
+          "text": "Methodology & Data Sources"
+        },
+        {
+          "level": 3,
+          "text": "Size of the State (% of GDP)"
+        },
+        {
+          "level": 3,
+          "text": "Population, GDP per Capita & Human Development Index"
+        },
+        {
+          "level": 3,
+          "text": "Growth vs. Size of the State Time Series (2000–2025)"
         }
       ]
     },
     {
-      "path": "chebot/concept-2-feed.html",
-      "title": "CheBot — feed del día",
+      "path": "quarantime.html",
+      "title": "QuaranTime now — ticks, milliseconds, seconds and minutes in Base62",
       "headings": [
         {
           "level": 1,
-          "text": "Martes, 10 de nov."
-        },
-        {
-          "level": 3,
-          "text": "Esperan tu OK"
-        },
-        {
-          "level": 3,
-          "text": "Tus bots"
-        }
-      ]
-    },
-    {
-      "path": "chebot/concept-3-dashboard.html",
-      "title": "CheBot — tablero de la familia",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Finanzas del hogar · noviembre"
-        },
-        {
-          "level": 4,
-          "text": "Gastos por rubro — noviembre"
-        },
-        {
-          "level": 4,
-          "text": "Créditos CheBot — este mes"
-        }
-      ]
-    },
-    {
-      "path": "chebot/index.html",
-      "title": "CheBot — galería de conceptos",
-      "headings": [
-        {
-          "level": 1,
-          "text": "CheBot"
-        },
-        {
-          "level": 2,
-          "text": "La estantería de bots"
-        },
-        {
-          "level": 2,
-          "text": "El feed del día"
-        },
-        {
-          "level": 2,
-          "text": "Tablero"
-        },
-        {
-          "level": 2,
-          "text": "Mercado de bots"
-        },
-        {
-          "level": 2,
-          "text": "Créditos por uso"
-        },
-        {
-          "level": 2,
-          "text": "CheBot vs. CodeAlta vs. Claude Cowork"
-        },
-        {
-          "level": 3,
-          "text": "Cero código en pantalla"
-        },
-        {
-          "level": 3,
-          "text": "Personas, no procesos"
-        },
-        {
-          "level": 3,
-          "text": "Aprobación por defecto"
-        },
-        {
-          "level": 3,
-          "text": "Tienda primero"
-        }
-      ]
-    },
-    {
-      "path": "chebot/marketplace.html",
-      "title": "CheBot — tienda de bots",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Tienda"
-        },
-        {
-          "level": 2,
-          "text": "Tomás — AFIP y Monotributo"
-        },
-        {
-          "level": 3,
-          "text": "Popular con anfitriones de Airbnb"
-        },
-        {
-          "level": 3,
-          "text": "Popular con abogadas y abogados independientes"
-        },
-        {
-          "level": 3,
-          "text": "Popular con familias"
-        }
-      ]
-    },
-    {
-      "path": "chebot/pricing.html",
-      "title": "CheBot — precios y créditos",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Precios y créditos"
-        },
-        {
-          "level": 3,
-          "text": "Una unidad, igual en toda la tienda"
-        },
-        {
-          "level": 2,
-          "text": "Créditos por acción"
-        },
-        {
-          "level": 2,
-          "text": "Lo que ves en tu página de uso"
-        },
-        {
-          "level": 2,
-          "text": "Economía del publicador"
-        },
-        {
-          "level": 4,
-          "text": "El usuario no apuesta \"¿me conviene este bot?\""
-        },
-        {
-          "level": 4,
-          "text": "Los publicadores compiten por eficiencia, no por marketing"
-        },
-        {
-          "level": 4,
-          "text": "Las aprobaciones son el lugar ideal para mostrar costo"
-        },
-        {
-          "level": 4,
-          "text": "Los créditos son la unidad justa para avisos del celu"
-        },
-        {
-          "level": 4,
-          "text": "Nada drena en silencio"
+          "text": "QuaranTime, right now"
         }
       ]
     },
@@ -1193,6 +669,69 @@ window.DRAFTS = {
         {
           "level": 3,
           "text": "Versions"
+        }
+      ]
+    },
+    {
+      "path": "cowork/index.html",
+      "title": "Cowork task app: four UX mockups",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Four ways to find, run and schedule tasks"
+        },
+        {
+          "level": 2,
+          "text": "Shelf"
+        },
+        {
+          "level": 2,
+          "text": "Launchpad"
+        },
+        {
+          "level": 2,
+          "text": "Thread"
+        },
+        {
+          "level": 2,
+          "text": "Canvas"
+        },
+        {
+          "level": 2,
+          "text": "Making and changing a task",
+          "id": "authoring"
+        },
+        {
+          "level": 2,
+          "text": "A new task"
+        },
+        {
+          "level": 2,
+          "text": "Changing it later"
+        },
+        {
+          "level": 2,
+          "text": "How they differ"
+        },
+        {
+          "level": 2,
+          "text": "Decided and still open"
+        },
+        {
+          "level": 3,
+          "text": "Shared decisions"
+        },
+        {
+          "level": 3,
+          "text": "Still open"
+        },
+        {
+          "level": 3,
+          "text": "Making tasks: decided for the mockup"
+        },
+        {
+          "level": 3,
+          "text": "Making tasks: still open"
         }
       ]
     },
@@ -1649,65 +1188,526 @@ window.DRAFTS = {
       ]
     },
     {
-      "path": "cowork/index.html",
-      "title": "Cowork task app: four UX mockups",
+      "path": "chebot/comparison.html",
+      "title": "CheBot vs CodeAlta vs Claude Cowork",
       "headings": [
         {
           "level": 1,
-          "text": "Four ways to find, run and schedule tasks"
+          "text": "Tres productos, un solo motor"
         },
         {
           "level": 2,
-          "text": "Shelf"
+          "text": "CodeAlta"
         },
         {
           "level": 2,
-          "text": "Launchpad"
+          "text": "Claude Cowork"
         },
         {
           "level": 2,
-          "text": "Thread"
-        },
-        {
-          "level": 2,
-          "text": "Canvas"
-        },
-        {
-          "level": 2,
-          "text": "Making and changing a task",
-          "id": "authoring"
-        },
-        {
-          "level": 2,
-          "text": "A new task"
-        },
-        {
-          "level": 2,
-          "text": "Changing it later"
-        },
-        {
-          "level": 2,
-          "text": "How they differ"
-        },
-        {
-          "level": 2,
-          "text": "Decided and still open"
+          "text": "CheBot"
         },
         {
           "level": 3,
-          "text": "Shared decisions"
+          "text": "El wedge de CheBot contra Cowork"
+        },
+        {
+          "level": 2,
+          "text": "Mapeo escenario por escenario"
+        },
+        {
+          "level": 2,
+          "text": "Dimensión por dimensión"
         },
         {
           "level": 3,
-          "text": "Still open"
+          "text": "Qué se queda el fork de CodeAlta"
         },
         {
           "level": 3,
-          "text": "Making tasks: decided for the mockup"
+          "text": "Qué hace distinto de Cowork"
         },
         {
           "level": 3,
-          "text": "Making tasks: still open"
+          "text": "Dónde CheBot pierde contra Cowork"
+        },
+        {
+          "level": 3,
+          "text": "Dónde se podrían encontrar"
+        }
+      ]
+    },
+    {
+      "path": "chebot/concept-1-helpers.html",
+      "title": "CheBot — estantería de bots",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Buenas, Marina"
+        }
+      ]
+    },
+    {
+      "path": "chebot/concept-2-feed.html",
+      "title": "CheBot — feed del día",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Martes, 10 de nov."
+        },
+        {
+          "level": 3,
+          "text": "Esperan tu OK"
+        },
+        {
+          "level": 3,
+          "text": "Tus bots"
+        }
+      ]
+    },
+    {
+      "path": "chebot/concept-3-dashboard.html",
+      "title": "CheBot — tablero de la familia",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Finanzas del hogar · noviembre"
+        },
+        {
+          "level": 4,
+          "text": "Gastos por rubro — noviembre"
+        },
+        {
+          "level": 4,
+          "text": "Créditos CheBot — este mes"
+        }
+      ]
+    },
+    {
+      "path": "chebot/index.html",
+      "title": "CheBot — galería de conceptos",
+      "headings": [
+        {
+          "level": 1,
+          "text": "CheBot"
+        },
+        {
+          "level": 2,
+          "text": "La estantería de bots"
+        },
+        {
+          "level": 2,
+          "text": "El feed del día"
+        },
+        {
+          "level": 2,
+          "text": "Tablero"
+        },
+        {
+          "level": 2,
+          "text": "Mercado de bots"
+        },
+        {
+          "level": 2,
+          "text": "Créditos por uso"
+        },
+        {
+          "level": 2,
+          "text": "CheBot vs. CodeAlta vs. Claude Cowork"
+        },
+        {
+          "level": 3,
+          "text": "Cero código en pantalla"
+        },
+        {
+          "level": 3,
+          "text": "Personas, no procesos"
+        },
+        {
+          "level": 3,
+          "text": "Aprobación por defecto"
+        },
+        {
+          "level": 3,
+          "text": "Tienda primero"
+        }
+      ]
+    },
+    {
+      "path": "chebot/marketplace.html",
+      "title": "CheBot — tienda de bots",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tienda"
+        },
+        {
+          "level": 2,
+          "text": "Tomás — AFIP y Monotributo"
+        },
+        {
+          "level": 3,
+          "text": "Popular con anfitriones de Airbnb"
+        },
+        {
+          "level": 3,
+          "text": "Popular con abogadas y abogados independientes"
+        },
+        {
+          "level": 3,
+          "text": "Popular con familias"
+        }
+      ]
+    },
+    {
+      "path": "chebot/pricing.html",
+      "title": "CheBot — precios y créditos",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Precios y créditos"
+        },
+        {
+          "level": 3,
+          "text": "Una unidad, igual en toda la tienda"
+        },
+        {
+          "level": 2,
+          "text": "Créditos por acción"
+        },
+        {
+          "level": 2,
+          "text": "Lo que ves en tu página de uso"
+        },
+        {
+          "level": 2,
+          "text": "Economía del publicador"
+        },
+        {
+          "level": 4,
+          "text": "El usuario no apuesta \"¿me conviene este bot?\""
+        },
+        {
+          "level": 4,
+          "text": "Los publicadores compiten por eficiencia, no por marketing"
+        },
+        {
+          "level": 4,
+          "text": "Las aprobaciones son el lugar ideal para mostrar costo"
+        },
+        {
+          "level": 4,
+          "text": "Los créditos son la unidad justa para avisos del celu"
+        },
+        {
+          "level": 4,
+          "text": "Nada drena en silencio"
+        }
+      ]
+    },
+    {
+      "path": "muse-jobs-connector.html",
+      "title": "Jobs → Muse Connector — Draft",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Jobs processing as a Muse connector"
+        },
+        {
+          "level": 2,
+          "text": "1. The scene we’re aiming for"
+        },
+        {
+          "level": 2,
+          "text": "2. What we already have"
+        },
+        {
+          "level": 4,
+          "text": "Jobs engine"
+        },
+        {
+          "level": 4,
+          "text": "IPC+3 product shell"
+        },
+        {
+          "level": 2,
+          "text": "3. What Muse’s platform demands"
+        },
+        {
+          "level": 2,
+          "text": "4. The gap map"
+        },
+        {
+          "level": 2,
+          "text": "5. Proposed Muse-facing tool surface"
+        },
+        {
+          "level": 3,
+          "text": "Happy path as Muse sees it"
+        },
+        {
+          "level": 2,
+          "text": "6. Payment: three realistic tracks"
+        },
+        {
+          "level": 4,
+          "text": "Keep Mercado Pago for the web"
+        },
+        {
+          "level": 4,
+          "text": "A second pay rail for Muse"
+        },
+        {
+          "level": 4,
+          "text": "Paid job, caller finishes the work"
+        },
+        {
+          "level": 2,
+          "text": "7. Build plan (what it would take)"
+        },
+        {
+          "level": 3,
+          "text": "Phase 0 — Decide the product border"
+        },
+        {
+          "level": 3,
+          "text": "Phase 1 — Consumer MCP in front of jobs"
+        },
+        {
+          "level": 3,
+          "text": "Phase 2 — A pay gate Muse is allowed to finish"
+        },
+        {
+          "level": 3,
+          "text": "Phase 3 — Platform intake"
+        },
+        {
+          "level": 3,
+          "text": "Phase 4 — Hardening that review will poke"
+        },
+        {
+          "level": 2,
+          "text": "8. Open questions to settle before coding"
+        },
+        {
+          "level": 3,
+          "text": "Bottom line"
+        }
+      ]
+    },
+    {
+      "path": "jobs-api.html",
+      "title": "Jobs API — Design",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Jobs API"
+        },
+        {
+          "level": 2,
+          "text": "1 Purpose"
+        },
+        {
+          "level": 2,
+          "text": "2 Technical names"
+        },
+        {
+          "level": 2,
+          "text": "3 Parts"
+        },
+        {
+          "level": 2,
+          "text": "4 Routes"
+        },
+        {
+          "level": 2,
+          "text": "5 Flows"
+        },
+        {
+          "level": 3,
+          "text": "5.1 Upload the input files"
+        },
+        {
+          "level": 3,
+          "text": "5.2 Start the job"
+        },
+        {
+          "level": 3,
+          "text": "5.3 Read inputs and write outputs"
+        },
+        {
+          "level": 3,
+          "text": "5.4 Report status"
+        },
+        {
+          "level": 3,
+          "text": "5.5 Wait, then download"
+        },
+        {
+          "level": 2,
+          "text": "6 Key decisions"
+        },
+        {
+          "level": 2,
+          "text": "7 The row"
+        },
+        {
+          "level": 2,
+          "text": "8 Access"
+        }
+      ]
+    },
+    {
+      "path": "jobs-mercadopago-qr.html",
+      "title": "Jobs API — MercadoPago QR Payment",
+      "headings": [
+        {
+          "level": 1,
+          "text": "MercadoPago QR for paid jobs"
+        },
+        {
+          "level": 2,
+          "text": "1. Summary"
+        },
+        {
+          "level": 2,
+          "text": "2. Status model"
+        },
+        {
+          "level": 2,
+          "text": "3. Flows"
+        },
+        {
+          "level": 4,
+          "text": "Free job (no amount)"
+        },
+        {
+          "level": 4,
+          "text": "Paid job (ARS amount)"
+        },
+        {
+          "level": 3,
+          "text": "Paid path in detail"
+        },
+        {
+          "level": 2,
+          "text": "4. API surface"
+        },
+        {
+          "level": 3,
+          "text": "Start job — POST /jobs/{id}"
+        },
+        {
+          "level": 3,
+          "text": "Public status"
+        },
+        {
+          "level": 3,
+          "text": "Webhook — POST /webhooks/mercadopago"
+        },
+        {
+          "level": 3,
+          "text": "MCP gate"
+        },
+        {
+          "level": 2,
+          "text": "5. What shipped in the repo"
+        },
+        {
+          "level": 2,
+          "text": "6. Your MercadoPago checklist"
+        },
+        {
+          "level": 3,
+          "text": "Still on you — not done in code"
+        },
+        {
+          "level": 2,
+          "text": "7. Cloudflare / D1 you still need"
+        },
+        {
+          "level": 2,
+          "text": "8. How to test locally"
+        },
+        {
+          "level": 3,
+          "text": "Manual smoke after deploy"
+        },
+        {
+          "level": 2,
+          "text": "9. Caveats"
+        }
+      ]
+    },
+    {
+      "path": "nativevalidation-format-message.html",
+      "title": "FormatMessage in NativeValidation",
+      "headings": [
+        {
+          "level": 1,
+          "text": "FormatMessage in NativeValidation",
+          "id": "format-message"
+        },
+        {
+          "level": 2,
+          "text": "The runtime method",
+          "id": "runtime"
+        },
+        {
+          "level": 2,
+          "text": "Why NativeValidation does not call it",
+          "id": "why-not-call"
+        },
+        {
+          "level": 2,
+          "text": "The placeholder contract",
+          "id": "contract"
+        },
+        {
+          "level": 3,
+          "text": "StringLength and Length",
+          "id": "length-order"
+        },
+        {
+          "level": 3,
+          "text": "StringLength"
+        },
+        {
+          "level": 3,
+          "text": "Length"
+        },
+        {
+          "level": 3,
+          "text": "File extensions",
+          "id": "extensions"
+        },
+        {
+          "level": 3,
+          "text": "Raw property"
+        },
+        {
+          "level": 3,
+          "text": "What {1} receives"
+        },
+        {
+          "level": 2,
+          "text": "Choosing the template",
+          "id": "template"
+        },
+        {
+          "level": 2,
+          "text": "Generated checks",
+          "id": "generator"
+        },
+        {
+          "level": 2,
+          "text": "What stays out",
+          "id": "limits"
+        },
+        {
+          "level": 2,
+          "text": "How it was checked",
+          "id": "evidence"
         }
       ]
     }

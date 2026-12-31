@@ -275,16 +275,6 @@
       white-space: nowrap;
     }
 
-    .group + .group { margin-top: 2rem; }
-
-    .group > h2 {
-      margin: 0 0 0.75rem;
-      color: var(--muted-foreground);
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
     .grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -439,7 +429,7 @@
       </button>
     </div>
 
-    <div id="list"></div>
+    <div id="list" class="grid"></div>
     <p id="empty" class="empty" hidden></p>
   </main>
 
@@ -484,31 +474,12 @@
         return id ? url + "#" + encodeURIComponent(id) : url;
       }
 
-      function directory(path) {
-        var slash = String(path).lastIndexOf("/");
-        return slash === -1 ? "" : String(path).slice(0, slash);
-      }
-
       function matches(file, q) {
         if (!q) return true;
         var haystack = [file.title, file.path].concat((file.headings || []).map(function (heading) {
           return heading.text;
         })).join("\n").toLowerCase();
         return haystack.indexOf(q) !== -1;
-      }
-
-      function sections(matched) {
-        var groups = [];
-        var index = {};
-        matched.forEach(function (file) {
-          var dir = directory(file.path);
-          if (index[dir] == null) {
-            index[dir] = groups.length;
-            groups.push({ dir: dir, files: [] });
-          }
-          groups[index[dir]].files.push(file);
-        });
-        return groups;
       }
 
       function outline(file) {
@@ -524,13 +495,12 @@
         }).join("") + "</ul>";
       }
 
-      function card(file, nested) {
-        var tag = nested ? "h3" : "h2";
+      function card(file) {
         var body = outline(file);
         return '<article class="card" data-slot="card">' +
           '<div class="card-header" data-slot="card-header">' +
             "<div>" +
-              "<" + tag + ' class="card-title" data-slot="card-title"><a href="' + esc(href(file.path)) + '">' + esc(file.title) + "</a></" + tag + ">" +
+              '<h2 class="card-title" data-slot="card-title"><a href="' + esc(href(file.path)) + '">' + esc(file.title) + "</a></h2>" +
               '<p class="card-description" data-slot="card-description">' + esc(file.path) + "</p>" +
             "</div>" +
             '<div class="card-actions">' +
@@ -552,15 +522,7 @@
         var q = query.value.trim().toLowerCase();
         var pool = files.filter(function (file) { return !hidden(file); });
         var matched = pool.filter(function (file) { return matches(file, q); });
-        var grouped = sections(matched);
-        var showTitles = grouped.length > 1 || (grouped[0] && grouped[0].dir);
-        list.innerHTML = grouped.map(function (group) {
-          var heading = showTitles && group.dir ? "<h2>" + esc(group.dir) + "</h2>" : "";
-          var cards = group.files.map(function (file) {
-            return card(file, Boolean(showTitles && group.dir));
-          }).join("");
-          return '<section class="group">' + heading + '<div class="grid">' + cards + "</div></section>";
-        }).join("");
+        list.innerHTML = matched.map(card).join("");
 
         var noun = matched.length === 1 ? "page" : "pages";
         count.textContent = q && matched.length !== pool.length

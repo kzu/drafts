@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -77,9 +78,14 @@ def html_files() -> list[Path]:
             continue
         files.append(path)
 
-    def sort_key(path: Path) -> tuple[bool, str, str]:
-        parent, _, name = path.relative_to(ROOT).as_posix().rpartition("/")
-        return (parent != "", parent.lower(), name.lower())
+    def sort_key(path: Path) -> tuple[float, str, str]:
+        relative = path.relative_to(ROOT).as_posix()
+        timestamp = subprocess.check_output(
+            ["git", "--literal-pathspecs", "log", "-1", "--format=%ct", "--", relative],
+            cwd=ROOT,
+            text=True,
+        ).strip()
+        return (-int(timestamp) if timestamp else float("inf"), relative.casefold(), relative)
 
     return sorted(files, key=sort_key)
 
