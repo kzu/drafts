@@ -1,6 +1,84 @@
 window.DRAFTS = {
   "files": [
     {
+      "path": "frontier.html",
+      "title": "Frontier AI Models: GPT, Claude & Gemini — Intelligence vs. Cost & Time",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Frontier Model Efficiency: GPT, Claude & Gemini"
+        },
+        {
+          "level": 2,
+          "text": "Coding Agent Index vs. Cost per Task",
+          "id": "coding-vs-cost"
+        },
+        {
+          "level": 2,
+          "text": "Coding Agent Index vs. Execution Time",
+          "id": "coding-vs-time"
+        },
+        {
+          "level": 2,
+          "text": "Intelligence Index vs. Cost per Task",
+          "id": "intelligence-vs-cost"
+        },
+        {
+          "level": 2,
+          "text": "Intelligence Index vs. Time per Task",
+          "id": "intelligence-vs-time"
+        },
+        {
+          "level": 2,
+          "text": "Exact High & Xhigh Metrics",
+          "id": "metrics-table"
+        },
+        {
+          "level": 2,
+          "text": "Component Evaluations (Intelligence Index v5.1.1)",
+          "id": "component-benchmarks"
+        }
+      ]
+    },
+    {
+      "path": "strc-simulator.html",
+      "title": "STRC simulator — Stretch preferred at $100 with daily dividends",
+      "headings": [
+        {
+          "level": 1,
+          "text": "STRC simulator: Stretch preferred with daily dividends"
+        },
+        {
+          "level": 2,
+          "text": "Growth of the investment"
+        },
+        {
+          "level": 2,
+          "text": "Dividends earned each month"
+        },
+        {
+          "level": 2,
+          "text": "Year by year"
+        },
+        {
+          "level": 2,
+          "text": "How it works"
+        },
+        {
+          "level": 3,
+          "text": "The rules"
+        },
+        {
+          "level": 3,
+          "text": "Assumptions and limits"
+        },
+        {
+          "level": 3,
+          "text": "Data"
+        }
+      ]
+    },
+    {
       "path": "moq-migration-corpus.html",
       "title": "Moq 4 to 5 · Migration results across 11 repositories",
       "headings": [
@@ -46,44 +124,6 @@ window.DRAFTS = {
           "level": 2,
           "text": "Method and limitations",
           "id": "method"
-        }
-      ]
-    },
-    {
-      "path": "strc-simulator.html",
-      "title": "STRC simulator — Stretch preferred at $100 with daily dividends",
-      "headings": [
-        {
-          "level": 1,
-          "text": "STRC simulator: Stretch preferred with daily dividends"
-        },
-        {
-          "level": 2,
-          "text": "Growth of the investment"
-        },
-        {
-          "level": 2,
-          "text": "Dividends earned each month"
-        },
-        {
-          "level": 2,
-          "text": "Year by year"
-        },
-        {
-          "level": 2,
-          "text": "How it works"
-        },
-        {
-          "level": 3,
-          "text": "The rules"
-        },
-        {
-          "level": 3,
-          "text": "Assumptions and limits"
-        },
-        {
-          "level": 3,
-          "text": "Data"
         }
       ]
     },
@@ -214,46 +254,6 @@ window.DRAFTS = {
           "level": 3,
           "text": "Open decisions",
           "id": "open-decisions"
-        }
-      ]
-    },
-    {
-      "path": "frontier.html",
-      "title": "Frontier AI Models: GPT, Claude & Gemini — Intelligence vs. Cost & Time",
-      "headings": [
-        {
-          "level": 1,
-          "text": "Frontier Model Efficiency: GPT, Claude & Gemini"
-        },
-        {
-          "level": 2,
-          "text": "Coding Agent Index vs. Cost per Task",
-          "id": "coding-vs-cost"
-        },
-        {
-          "level": 2,
-          "text": "Coding Agent Index vs. Execution Time",
-          "id": "coding-vs-time"
-        },
-        {
-          "level": 2,
-          "text": "Intelligence Index vs. Cost per Task",
-          "id": "intelligence-vs-cost"
-        },
-        {
-          "level": 2,
-          "text": "Intelligence Index vs. Time per Task",
-          "id": "intelligence-vs-time"
-        },
-        {
-          "level": 2,
-          "text": "Exact High & Xhigh Metrics",
-          "id": "metrics-table"
-        },
-        {
-          "level": 2,
-          "text": "Component Evaluations (Intelligence Index v5.1)",
-          "id": "component-benchmarks"
         }
       ]
     },
