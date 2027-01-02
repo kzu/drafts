@@ -2,11 +2,11 @@ window.DRAFTS = {
   "files": [
     {
       "path": "frontier.html",
-      "title": "Frontier AI Models: GPT, Claude & Gemini — Intelligence vs. Cost & Time",
+      "title": "Frontier AI Models: GPT, Claude, Gemini & Grok — Intelligence vs. Cost & Time",
       "headings": [
         {
           "level": 1,
-          "text": "Frontier Model Efficiency: GPT, Claude & Gemini"
+          "text": "Frontier Model Efficiency: GPT, Claude, Gemini & Grok"
         },
         {
           "level": 2,
